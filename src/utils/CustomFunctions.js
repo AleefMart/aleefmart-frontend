@@ -446,6 +446,18 @@ export const getConvertDiscount = (dis, disType, price, restaurantDiscount) => {
     return price - (price * restaurantDiscount) / 100;
   }
 };
+export const getTotalRewardPoint = (items) => {
+    let totalRewardPoint = 0;
+    if (items?.length > 0) {
+        items.map((item) => {
+            console.log(item?.quantity, item?.coin, item?.coin * item?.quantity);
+            totalRewardPoint += (item?.coin * item?.quantity)
+        });
+        return totalRewardPoint;
+    }
+    return totalRewardPoint;
+
+}
 export const getFinalTotalPrice = (
   items,
   couponDiscount,

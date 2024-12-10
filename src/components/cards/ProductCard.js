@@ -1,4 +1,4 @@
-import DeleteIcon from "@mui/icons-material/Delete";
+import { DeleteIcon } from "@mui/icons-material/Delete";
 import {
   alpha,
   Card,
@@ -76,6 +76,7 @@ import ModuleModal from "./ModuleModal";
 import ProductsUnavailable from "./ProductsUnavailable";
 import QuickView, { PrimaryToolTip } from "./QuickView";
 import SpecialCard, { FoodHalalHaram, FoodVegNonVegFlag } from "./SpecialCard";
+import PointEarnComponent from "components/PointEarnComponent";
 
 export const CardWrapper = styled(Card)(
   ({
@@ -628,6 +629,9 @@ const ProductCard = (props) => {
             {getAmountWithSign(item?.price)}
           </Typography>
         </Stack>
+
+            <PointEarnComponent coin={item?.coin} />
+
         <CustomStackFullWidth
           direction="row"
           alignItems="flex-start"
@@ -881,6 +885,7 @@ const ProductCard = (props) => {
           )}
 
           <AmountWithDiscountedAmount item={item} />
+                <PointEarnComponent coin={item?.coin} />
         </CustomStackFullWidth>
       </CustomStackFullWidth>
     );

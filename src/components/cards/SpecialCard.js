@@ -19,6 +19,7 @@ import Body2 from "../typographies/Body2";
 import AddWithIncrementDecrement from "./AddWithIncrementDecrement";
 import { CustomOverLay } from "./Card.style";
 import QuickView, { PrimaryToolTip } from "./QuickView";
+import PointEarnComponent from "components/PointEarnComponent";
 
 const VegNonVegFlag = styled(Box)(({ theme, veg, rounded }) => ({
   height: "14px",
@@ -225,6 +226,7 @@ const SpecialCard = (props) => {
             <CustomRatingBox rating={item?.avg_rating} />
           </Grid>
         </Grid>
+              <PointEarnComponent coin={item?.coin} />
       </CustomBoxFullWidth>
     </CustomStackFullWidth>
   );

@@ -28,10 +28,12 @@ import {
   getProductDiscount,
   getSubTotalPrice,
   getTaxableTotalPrice,
+    getTotalRewardPoint,
   handlePurchasedAmount,
 } from "utils/CustomFunctions";
 import CustomDivider from "../../CustomDivider";
 import { CalculationGrid, TotalGrid } from "../CheckOut.style";
+import PointEarnComponent from "components/PointEarnComponent";
 
 const OrderCalculation = (props) => {
   const {
@@ -530,6 +532,24 @@ const OrderCalculation = (props) => {
             </Box>
           </Grid>
         )}
+
+              <>
+                  <Grid item md={8} xs={8} color="tomato">
+                      {t("Total Reward Point")}
+                  </Grid>
+                  <Grid item md={4} xs={4} align="right">
+                      <Stack
+                          direction="row"
+                          alignItems="center"
+                          justifyContent="flex-end"
+                          spacing={0.5}
+                      >
+                          <Typography>
+                              <PointEarnComponent coin={getTotalRewardPoint(cartList)} />
+                          </Typography>
+                      </Stack>
+                  </Grid>
+              </>
       </CalculationGrid>
     </>
   );

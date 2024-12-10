@@ -12,6 +12,7 @@ import {
 	OrderFoodName,
 	OrderFoodSubtitle,
 } from "../CheckOut.style";
+import PointEarnComponent from "components/PointEarnComponent";
 
 export const VegNonveg = ({ theme, item, t }) => {
 	return (
@@ -99,7 +100,9 @@ const RegularOrders = (props) => {
 										)}
 									</Box>
 									<VariationContent cartItem={item} />
+
 								</Stack>
+                                <PointEarnComponent coin={item?.coin * item?.quantity} />
 							</Stack>
 							<OrderFoodAmount>
 								{getAmountWithSign(
