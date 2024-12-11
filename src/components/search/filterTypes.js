@@ -11,6 +11,11 @@ export const filterTypeItems = [
     value: "top_rated",
     checked: false,
   },
+    {
+        label: "Affiliate",
+        value: "affiliate",
+        checked: false,
+    },
   { label: "Discounted", value: "discounted", checked: false },
   //{ label: "From Campaign", value: "from_campaign", checked: false },
   {
@@ -46,6 +51,11 @@ export const filterTypeStores = [
     value: "top_rated",
     checked: false,
   },
+    {
+        label: "Affiliate",
+        value: "affiliate",
+        checked: false,
+    },
   { label: "Discounted", value: "discounted", checked: false },
   // { label: "From Campaign", value: "from_campaign", checked: false },
   {

@@ -718,7 +718,7 @@ const ProductCard = (props) => {
             {t("No unit type")}
           </Typography>
         )}
-
+            <PointEarnComponent coin={item?.coin} />
         <CustomStackFullWidth
           direction="row"
           alignItems="flex-start"

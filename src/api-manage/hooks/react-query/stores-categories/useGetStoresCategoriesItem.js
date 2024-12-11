@@ -15,17 +15,18 @@ const getData = async (pageParams) => {
     minMax,
     moduleId,
     storeZoneId,
+      is_affiliate,
   } = pageParams;
   const categoryId = categoryIdEr?.length === 0 ? [0] : categoryIdEr;
   if (getCurrentModuleType()) {
     if (minMax[0] !== 0 && minMax[1] !== 1) {
       const { data } = await MainApi.get(
-        `${latest_items_api}?store_id=${storeId}&category_id=${categoryId}&offset=${offset}&limit=${limit}&type=${type}&min_price=${minMax[0]}&max_price=${minMax[1]}`
+          `${latest_items_api}?store_id=${storeId}&category_id=${categoryId}&offset=${offset}&limit=${limit}&type=${type}&min_price=${minMax[0]}&max_price=${minMax[1]}&is_affiliate=${is_affiliate}`
       );
       return data;
     } else {
       const { data } = await MainApi.get(
-        `${latest_items_api}?store_id=${storeId}&category_id=${categoryId}&offset=${offset}&limit=${limit}&type=${type}`
+          `${latest_items_api}?store_id=${storeId}&category_id=${categoryId}&offset=${offset}&limit=${limit}&type=${type}&is_affiliate=${is_affiliate}`
       );
       return data;
     }

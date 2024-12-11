@@ -7,6 +7,7 @@ export const initialState = {
   minMax: [0, 1],
   type: "all",
   sortBy: "Default",
+    isAffiliate: false
 };
 export const reducer = (state, action) => {
   switch (action.type) {
@@ -50,6 +51,11 @@ export const reducer = (state, action) => {
         ...state,
         sortBy: action.payload,
       };
+      case "setAffiliate":
+          return {
+              ...state,
+              isAffiliate: action.payload,
+          };
     default:
       return state;
   }
@@ -63,4 +69,5 @@ export const ACTION = {
   setMinMax: "setMinMax",
   setType: "setType",
   setSortBy: "setSortBy",
+    setAffiliate: "setAffiliate"
 };

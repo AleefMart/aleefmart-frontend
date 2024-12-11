@@ -9,16 +9,16 @@ import { getCurrentModuleType } from "../../../../helper-functions/getCurrentMod
 import axios from "axios";
 
 const getData = async (pageParams) => {
-  const { storeId, searchKey, offset, limit, type, moduleId, storeZoneId } =
+    const { storeId, searchKey, offset, limit, type, moduleId, storeZoneId, is_affiliate } =
     pageParams;
   if (getCurrentModuleType()) {
     const { data } = await MainApi.get(
-      `${store_item_search_api}?store_id=${storeId}&name=${searchKey}&offset=${offset}&limit=${limit}&type=${type}`
+        `${store_item_search_api}?store_id=${storeId}&name=${searchKey}&offset=${offset}&limit=${limit}&type=${type}&is_affiliate=${is_affiliate}`
     );
     return data;
   } else {
     const { data } = await axios.get(
-      `${process.env.NEXT_PUBLIC_BASE_URL}${store_item_search_api}?store_id=${storeId}&name=${searchKey}&offset=${offset}&limit=${limit}&type=${type}`,
+        `${process.env.NEXT_PUBLIC_BASE_URL}${store_item_search_api}?store_id=${storeId}&name=${searchKey}&offset=${offset}&limit=${limit}&type=${type}&is_affiliate=${is_affiliate}`,
       {
         headers: {
           "Content-Type": "application/json",

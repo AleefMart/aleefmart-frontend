@@ -35,6 +35,7 @@ import { useInView } from "react-intersection-observer";
 import { removeDuplicates } from "utils/CustomFunctions";
 import DotSpin from "../../DotSpin";
 import SearchIcon from "@mui/icons-material/Search";
+import AffiliateCheckbox from "components/group-buttons/AffiliateCheckbox";
 
 export const handleShimmerProducts = () => {
   return (
@@ -140,6 +141,7 @@ const MiddleSection = (props) => {
   const [checkState, setCheckState] = React.useState({
     veg: false,
     non_veg: false,
+      is_affiliate: false
   });
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
@@ -157,6 +159,7 @@ const MiddleSection = (props) => {
     minMax: state.minMax,
     type: state.type,
     limit: limit,
+      is_affiliate: checkState?.is_affiliate,
     ...storeShare,
   };
   const searchPageParams = {
@@ -165,6 +168,7 @@ const MiddleSection = (props) => {
     offset: offset,
     type: "all",
     limit: limit,
+      is_affiliate: checkState?.is_affiliate,
     ...storeShare,
   };
   const handleSearchSuccess = (res) => {
@@ -297,7 +301,7 @@ const MiddleSection = (props) => {
     if (state.searchKey === "" || !state.searchKey) {
       refetch();
     }
-  }, [state.categoryId, state.type, id]);
+  }, [state.categoryId, state.type, id, state.isAffiliate]);
 
   useEffect(() => {
     if (state.searchKey) {
@@ -404,6 +408,14 @@ const MiddleSection = (props) => {
     handleSelection();
     setOffset(1);
   }, [checkState?.veg, checkState.non_veg]);
+
+    useEffect(() => {
+        dispatch({
+            type: ACTION.setAffiliate,
+            payload: checkState?.is_affiliate,
+        });
+        setOffset(1);
+    }, [checkState?.is_affiliate]);
 
   let moduleId = getModuleId()
     ? getModuleId()
@@ -558,6 +570,7 @@ const MiddleSection = (props) => {
                       >
                         <MenuOpenIcon />
                       </IconButton>
+                                          <AffiliateCheckbox checkState={checkState} setCheckState={setCheckState} />
                       {getCurrentModuleType() === "food" && !isSmall && (
                         <VegNonVegCheckBox
                           selected={state.type}
@@ -571,6 +584,7 @@ const MiddleSection = (props) => {
                 ) : (
                   <>
                     <Grid item xs={7} md={7.5}>
+                                              <AffiliateCheckbox checkState={checkState} setCheckState={setCheckState} />
                       {getCurrentModuleType() === ModuleTypes.FOOD ? (
                         <VegNonVegCheckBox
                           selected={state.type}
