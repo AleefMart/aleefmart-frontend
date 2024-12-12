@@ -6,11 +6,19 @@ import { useSelector } from "react-redux";
 import SEO from "../../src/components/seo";
 import CustomContainer from "../../src/components/container";
 import useScrollToTop from "api-manage/hooks/custom-hooks/useScrollToTop";
+import MainApi from "../../src/api-manage/MainApi";
+import { useRouter } from "next/router";
 
-const Index = ({ configData, productDetailsData, landingPageData }) => {
+const Index = ({ configData, productDetailsData, landingPageData, productId }) => {
   useScrollToTop();
   const { cartList, campaignItem } = useSelector((state) => state.cart);
   const [productDetails, setProductDetails] = useState([]);
+    const { query } = useRouter();
+    useEffect(() => {
+
+        MainApi.get(`/api/v1/track/link/${productId}?code=${query.code ?? ''}`);
+
+    }, [])
 
   useEffect(() => {
     handleProductDetails();
@@ -122,6 +130,7 @@ export const getServerSideProps = async (context) => {
       configData: config,
       productDetailsData: !productType ? productDetailsData : null,
       landingPageData: landingPageData,
+          productId: productId
     },
   };
 };
