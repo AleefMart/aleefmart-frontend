@@ -34,7 +34,7 @@ import MainApi from 'api-manage/MainApi';
 
 const AffiliateLinkLists = () => {
     const [page, setPage] = useState(1);
-    const [rowsPerPage, setRowsPerPage] = useState(3);
+    const [rowsPerPage, setRowsPerPage] = useState(10);
 
     const { data, isLoading, isError, refetch } = useGetAffiliateLinkList({ page, rowsPerPage })
 
@@ -86,6 +86,14 @@ const AffiliateLinkLists = () => {
             <Typography variant="h6" gutterBottom>
                 Affiliate Links
             </Typography>
+            <TablePagination
+                component="div"
+                count={meta.total}
+                rowsPerPage={rowsPerPage}
+                page={meta.current_page - 1} // Zero-based index
+                onPageChange={handleChangePage}
+                onRowsPerPageChange={handleChangeRowsPerPage}
+            />
             <TableContainer>
                 <Table>
                     <TableHead>
@@ -159,7 +167,7 @@ const AffiliateLinkLists = () => {
                                 <TableCell>
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                                         <MoneyIcon color="success" fontSize="small" />
-                                        {link.commission_rate}%
+                                        {link.commission_rate} {link.commission_type == "discount" && "%"}
                                     </Box>
                                 </TableCell>
                                 <TableCell>
@@ -187,14 +195,6 @@ const AffiliateLinkLists = () => {
                     </TableBody>
                 </Table>
             </TableContainer>
-            <TablePagination
-                component="div"
-                count={meta.total}
-                rowsPerPage={rowsPerPage}
-                page={meta.current_page - 1} // Zero-based index
-                onPageChange={handleChangePage}
-                onRowsPerPageChange={handleChangeRowsPerPage}
-            />
         </Paper>
     );
 };

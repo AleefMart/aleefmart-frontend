@@ -227,8 +227,12 @@ const SpecialCard = (props) => {
             <CustomRatingBox rating={item?.avg_rating} />
           </Grid>
         </Grid>
-              <PointEarnComponent coin={item?.coin} />
-              <GenerateLink generateByProductId={item?.id} />
+        <Box display="flex" alignItems="center" gap={2}>
+            <PointEarnComponent coin={item?.coin} />
+            {item?.is_affiliate === 1 && (
+                <GenerateLink generateByProductId={item?.id} />
+            )}
+        </Box>
       </CustomBoxFullWidth>
     </CustomStackFullWidth>
   );

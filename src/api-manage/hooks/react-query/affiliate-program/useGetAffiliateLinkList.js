@@ -4,7 +4,7 @@ import { useQuery } from "react-query";
 
 // Function to fetch data
 const getData = async ({ queryKey }) => {
-    const [_key, { page, rowsPerPage = 10 }] = queryKey;
+    const [_key, { page = 1, rowsPerPage = 10 }] = queryKey;
     const { data } = await MainApi.get(
         `${AFFILIATE_LINK_LISTS}?page=${page}&per_page=${rowsPerPage}`
     );
@@ -17,7 +17,7 @@ export default function useGetAffiliateLinkList({ page, rowsPerPage }) {
         ["affiliate-link-list", { page, rowsPerPage }], // Include parameters in query key
         getData, // Fetch function
         {
-            keepPreviousData: true, // Keep previous data while fetching new data
+            keepPreviousData: false, // Keep previous data while fetching new data
         }
     );
 }

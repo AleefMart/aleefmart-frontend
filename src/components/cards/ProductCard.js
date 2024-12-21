@@ -634,9 +634,13 @@ const ProductCard = (props) => {
           </Typography>
         </Stack>
 
+        <Box display="flex" alignItems="center" gap={2}>
             <PointEarnComponent coin={item?.coin} />
-            <GenerateLink generateByProductId={item?.id} />
-
+            {item?.is_affiliate === 1 && (
+                <GenerateLink generateByProductId={item?.id} />
+            )}
+        </Box>
+           
         <CustomStackFullWidth
           direction="row"
           alignItems="flex-start"
@@ -723,8 +727,12 @@ const ProductCard = (props) => {
             {t("No unit type")}
           </Typography>
         )}
+        <Box display="flex" alignItems="center" gap={2}>
             <PointEarnComponent coin={item?.coin} />
-            <GenerateLink generateByProductId={item?.id} />
+            {item?.is_affiliate === 1 && (
+                <GenerateLink generateByProductId={item?.id} />
+            )}
+        </Box>
         <CustomStackFullWidth
           direction="row"
           alignItems="flex-start"
@@ -891,8 +899,12 @@ const ProductCard = (props) => {
           )}
 
           <AmountWithDiscountedAmount item={item} />
+          <Box display="flex" alignItems="center" gap={2}>
                 <PointEarnComponent coin={item?.coin} />
-                <GenerateLink generateByProductId={item?.id} />
+                {item?.is_affiliate === 1 && (
+                    <GenerateLink generateByProductId={item?.id} />
+                )}
+          </Box>
         </CustomStackFullWidth>
       </CustomStackFullWidth>
     );

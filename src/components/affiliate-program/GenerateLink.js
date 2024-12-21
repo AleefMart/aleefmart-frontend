@@ -12,6 +12,7 @@ import useGetAffiliateLinkList from 'api-manage/hooks/react-query/affiliate-prog
 import usePostGenerateAffiliateLink from 'api-manage/hooks/react-query/affiliate-program/usePostGenerateAffiliateLink';
 import useGetProfile from 'api-manage/hooks/react-query/profile/useGetProfile';
 import { useSelector } from 'react-redux';
+import { useQueryClient } from 'react-query';
 
 const GenerateLink = ({ generateByProductId = null }) => {
     const [inputUrl, setInputUrl] = useState('');
@@ -19,6 +20,7 @@ const GenerateLink = ({ generateByProductId = null }) => {
 
     const { mutate, isLoading } = usePostGenerateAffiliateLink();
     const { profileInfo } = useSelector((state) => state.profileInfo);
+    const queryClient = useQueryClient();
 
     const { refetch } =
         useGetAffiliateLinkList({ offset: 1 });
@@ -75,7 +77,7 @@ const GenerateLink = ({ generateByProductId = null }) => {
                 toast.success('Successfully generated link');
                 setInputUrl("");
                 if (!generateByProductId) {
-                    refetch();
+                    queryClient.invalidateQueries(["affiliate-link-list"]);
                 }
             },
             onError: onErrorResponse,
@@ -92,12 +94,12 @@ const GenerateLink = ({ generateByProductId = null }) => {
         >
             <Tooltip title="Generate Affiliate Link">
                 <IconButton
-                    onClick={() => submitRequest(generateByProductId)}
+                    onClick={(event) => { event.preventDefault(); submitRequest(generateByProductId) }}
                     color="warning"
                     size="small"
                     disabled={isLoading}
                 >
-                    {isLoading ? <CircularProgress size={24} /> : <LinkIcon fontSize="large" />}
+                    {isLoading ? <CircularProgress size={24} /> : <LinkIcon fontSize="small" />}
                 </IconButton>
             </Tooltip>
         </Box>

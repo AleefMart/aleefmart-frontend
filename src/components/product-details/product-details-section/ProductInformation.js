@@ -421,7 +421,8 @@ const ProductInformation = ({
 				)}
 
                 <PointEarnComponent coin={state.modalData[0]?.coin} />
-                <GenerateLink generateByProductId={state.modalData[0]?.id} />
+
+                {state.modalData[0]?.is_affiliate == 1 && (<GenerateLink generateByProductId={state.modalData[0]?.id} />)}
 				<PricePreviewWithStock
 					state={state}
 					theme={theme}

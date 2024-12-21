@@ -220,7 +220,7 @@ const TransactionHistory = (props) => {
                             fontWeight: "500",
                           }}
                         >
-                          {item?.debit ? "- " : "+ "}
+                                  {item?.status == 0 ? "HOLD " : (item?.debit ? "- " : "+ ")}
                           {page == "loyalty"
                             ? item?.transaction_type === "point_to_wallet"
                               ? item?.debit
