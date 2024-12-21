@@ -41,6 +41,8 @@ import {
 } from "./helperFunction";
 import PricePreviewWithStock from "./PricePreviewWithStock";
 import { ACTION, initialState, reducer } from "./states";
+import PointEarnComponent from "components/PointEarnComponent";
+import GenerateLink from "components/affiliate-program/GenerateLink";
 
 export const getItemObject = (productData) => {
 	return {
@@ -175,6 +177,7 @@ const ProductInformation = ({
 					quantity: item?.quantity,
 					totalPrice: item?.price,
 					selectedOption: item?.variation,
+                    coin: item?.coin
 				};
 			});
 			dispatchRedux(
@@ -222,6 +225,7 @@ const ProductInformation = ({
 					quantity: item?.quantity,
 					totalPrice: item?.price,
 					selectedOption: item?.variation,
+                    coin: item?.coin
 				};
 
 				return newItem;
@@ -415,6 +419,9 @@ const ProductInformation = ({
 						</Stack>
 					</Stack>
 				)}
+
+                <PointEarnComponent coin={state.modalData[0]?.coin} />
+                <GenerateLink generateByProductId={state.modalData[0]?.id} />
 				<PricePreviewWithStock
 					state={state}
 					theme={theme}

@@ -223,6 +223,7 @@ const SecondNavBar = ({ configData }) => {
         }) * item?.quantity,
       selectedAddons: item?.item?.addons,
       quantity: item?.quantity,
+        coin: item?.coin,
       food_variations: item?.item?.food_variations,
       itemBasePrice: item?.item?.price,
       selectedOption:

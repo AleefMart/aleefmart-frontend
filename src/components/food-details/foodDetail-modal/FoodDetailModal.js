@@ -175,6 +175,7 @@ const FoodDetailModal = ({
           cartItemId: item?.id,
           totalPrice: item?.price,
           quantity: item?.quantity,
+            coin: item?.coin,
           food_variations: item?.item?.food_variations,
           selectedAddons: selectedAddons,
           selectedOption: selectedOptions,
@@ -200,6 +201,7 @@ const FoodDetailModal = ({
           selectedAddons: selectedAddons,
           selectedOption: selectedOptions,
           itemBasePrice: item?.item?.price,
+            coin: item?.coin
         };
       });
       dispatch(

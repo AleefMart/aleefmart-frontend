@@ -77,6 +77,7 @@ import ProductsUnavailable from "./ProductsUnavailable";
 import QuickView, { PrimaryToolTip } from "./QuickView";
 import SpecialCard, { FoodHalalHaram, FoodVegNonVegFlag } from "./SpecialCard";
 import PointEarnComponent from "components/PointEarnComponent";
+import GenerateLink from "components/affiliate-program/GenerateLink";
 
 export const CardWrapper = styled(Card)(
   ({
@@ -356,6 +357,7 @@ const ProductCard = (props) => {
           quantity: item?.quantity,
           totalPrice: item?.price,
           selectedOption: [],
+            coin: item?.coin
         };
       });
       reduxDispatch(setCart(product));
@@ -461,6 +463,7 @@ const ProductCard = (props) => {
             selectedAddons: item?.item?.addons,
             itemBasePrice: item?.item?.price,
             selectedOption: item?.variation,
+              coin: item?.coin
           };
 
           reduxDispatch(setIncrementToCartItem(product)); // Dispatch the single product
@@ -480,6 +483,7 @@ const ProductCard = (props) => {
           selectedAddons: item?.item?.addons,
           itemBasePrice: item?.item?.price,
           selectedOption: item?.variation,
+            coin: item?.coin
         };
         reduxDispatch(setDecrementToCartItem(product));
       });
@@ -631,6 +635,7 @@ const ProductCard = (props) => {
         </Stack>
 
             <PointEarnComponent coin={item?.coin} />
+            <GenerateLink generateByProductId={item?.id} />
 
         <CustomStackFullWidth
           direction="row"
@@ -719,6 +724,7 @@ const ProductCard = (props) => {
           </Typography>
         )}
             <PointEarnComponent coin={item?.coin} />
+            <GenerateLink generateByProductId={item?.id} />
         <CustomStackFullWidth
           direction="row"
           alignItems="flex-start"
@@ -886,6 +892,7 @@ const ProductCard = (props) => {
 
           <AmountWithDiscountedAmount item={item} />
                 <PointEarnComponent coin={item?.coin} />
+                <GenerateLink generateByProductId={item?.id} />
         </CustomStackFullWidth>
       </CustomStackFullWidth>
     );

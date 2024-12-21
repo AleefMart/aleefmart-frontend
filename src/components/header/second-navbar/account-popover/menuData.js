@@ -7,6 +7,8 @@ import SendToMobileIcon from "@mui/icons-material/SendToMobile";
 import ImportContactsIcon from "@mui/icons-material/ImportContacts";
 import SettingsIcon from "@mui/icons-material/Settings";
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import UpgradeOutlinedIcon from "@mui/icons-material/UpgradeOutlined";
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 export const menuData = [
   {
     id: 1,
@@ -62,5 +64,18 @@ export const menuData = [
     name:"track-order",
     icon:<LocalShippingOutlinedIcon />,
     path:"/track-order"
-  }
+    },
+
+    {
+        id: 11,
+        name: "affiliate-program",
+        icon: <UpgradeOutlinedIcon />,
+        path: "/affiliate-program"
+    },
+    {
+        id: 12,
+        name: "pro-transaction",
+        icon: <AttachMoneyIcon />,
+        path: "/pro-transaction"
+    }
 ];

@@ -1,3 +1,16 @@
+//---------------New API Implement By Tahmid-----------------
+export const GENERATE_AFFILIATE_LINK =
+    "/api/v1/customer/affiliate/generate-link";
+export const AFFILIATE_LINK_LISTS =
+    "/api/v1/customer/affiliate/link/list";
+export const AFFILIATE_LINK_DETAILS =
+    "/api/v1/customer/affiliate/link/details";
+export const AFFILIATE_REQUEST = "/api/v1/customer/affiliate/request";
+export const ACCOUNT_UPGRADE = "/api/v1/customer/pro/upgrade-account";
+export const ACCOUNT_UPGRADE_TRANSACTION = "/api/v1/customer/pro/point/list";
+export const ACCOUNT_UPGRADE_STATUS = "/api/v1/customer/pro/status";
+
+//---------------------------
 export const data_limit = "10";
 export const config_api = "/api/v1/config";
 export const subscribe_api = "/api/v1/newsletter/subscribe";

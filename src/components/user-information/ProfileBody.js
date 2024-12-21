@@ -10,6 +10,8 @@ import ReferralCode from "../referral-code";
 import Coupons from "../coupons";
 import Chatting from "../chat/Chatting";
 import Settings from "../settings";
+import AffiliateProgram from "components/affiliate-program";
+import { config } from "react-transition-group";
 
 const ProfileBody = ({
   page,
@@ -73,6 +75,10 @@ const ProfileBody = ({
     if (page === "settings") {
       return <Settings configData={configData} />;
     }
+      if (page === "affiliate-program") {
+
+          return <AffiliateProgram configData={configData} />
+      }
   };
   return <Stack>{activeComponent()}</Stack>;
 };

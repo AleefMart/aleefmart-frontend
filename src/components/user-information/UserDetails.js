@@ -71,6 +71,8 @@ const UserDetails = ({
           <Typography variant="body" color={theme.palette.neutral[400]}>
             {t("Join")} {CustomDateFormat(data?.created_at)}
           </Typography>
+                  {/* {!data?.pro_activated_at && (<UpgradeAccount messageShow={false} />)} */}
+
         </Stack>
         {isSmall && (
           <Stack position="absolute" top="0px" left="unset" right="10px">

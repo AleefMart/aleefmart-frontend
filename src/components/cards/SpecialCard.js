@@ -20,6 +20,7 @@ import AddWithIncrementDecrement from "./AddWithIncrementDecrement";
 import { CustomOverLay } from "./Card.style";
 import QuickView, { PrimaryToolTip } from "./QuickView";
 import PointEarnComponent from "components/PointEarnComponent";
+import GenerateLink from "components/affiliate-program/GenerateLink";
 
 const VegNonVegFlag = styled(Box)(({ theme, veg, rounded }) => ({
   height: "14px",
@@ -227,6 +228,7 @@ const SpecialCard = (props) => {
           </Grid>
         </Grid>
               <PointEarnComponent coin={item?.coin} />
+              <GenerateLink generateByProductId={item?.id} />
       </CustomBoxFullWidth>
     </CustomStackFullWidth>
   );

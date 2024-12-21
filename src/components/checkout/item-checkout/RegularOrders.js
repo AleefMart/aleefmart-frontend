@@ -102,7 +102,7 @@ const RegularOrders = (props) => {
 									<VariationContent cartItem={item} />
 
 								</Stack>
-                                <PointEarnComponent coin={item?.coin * item?.quantity} />
+                                <PointEarnComponent coin={item?.coin} />
 							</Stack>
 							<OrderFoodAmount>
 								{getAmountWithSign(
