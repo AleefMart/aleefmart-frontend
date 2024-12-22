@@ -123,19 +123,21 @@ const TransactionHistoryMobile = ({
                     {t(item?.transaction_type).replaceAll("_", " ")}
                   </Typography>
                 )}
-                <Typography
+
+                      {item?.status == 0 ? "HOLD" : (<Typography
                   fontSize="12px"
                   color={
-                    item?.transaction_type === "order_place"
+                      item?.debit > 0
                       ? theme.palette.error.main
                       : theme.palette.primary.main
                   }
                 >
                   {" "}
-                  {item?.transaction_type === "order_place"
+                          {item?.debit > 0
                     ? t("debit")
                     : t("credit")}
-                </Typography>
+                      </Typography>)}
+
               </Stack>
             </Stack>
           );

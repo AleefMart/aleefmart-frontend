@@ -12,6 +12,7 @@ import Chatting from "../chat/Chatting";
 import Settings from "../settings";
 import AffiliateProgram from "components/affiliate-program";
 import { config } from "react-transition-group";
+import ProTransactionIndex from "components/affiliate-program/ProTransactionIndex";
 
 const ProfileBody = ({
   page,
@@ -78,6 +79,10 @@ const ProfileBody = ({
       if (page === "affiliate-program") {
 
           return <AffiliateProgram configData={configData} />
+      }
+      if (page === "aleefmart-transaction") {
+
+          return <ProTransactionIndex configData={configData} />
       }
   };
   return <Stack>{activeComponent()}</Stack>;

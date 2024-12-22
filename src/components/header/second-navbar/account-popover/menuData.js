@@ -74,7 +74,7 @@ export const menuData = [
     },
     {
         id: 12,
-        name: "pro-transaction",
+        name: "aleefmart-transactions",
         icon: <AttachMoneyIcon />,
         path: "/pro-transaction"
     }
