@@ -90,19 +90,20 @@ const TransactionHistoryMobile = ({
               <Stack direction="row" justifyContent="space-between">
                 <Typography
                   color={
-                    item?.debit
+                              item?.debit > 0 
                       ? (theme) => theme.palette.error.main
                       : (theme) => theme.palette.primary.main
                   }
                   fontWeight="500"
                   fontSize="14px"
                 >
+                          {item?.debit > 0 ? "-" : "+"}
                   {page === "loyalty"
-                    ? item?.transaction_type === "point_to_wallet"
+                              ? item?.debit > 0 
                       ? item?.debit
                       : item?.credit
                     : getAmountWithSign(
-                        item?.transaction_type === "point_to_wallet"
+                        item?.debit > 0 
                           ? item?.debit
                           : item?.credit + item?.admin_bonus
                       )}

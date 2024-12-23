@@ -219,17 +219,19 @@ const TransactionHistory = (props) => {
                             fontSize: "14px",
                             fontWeight: "500",
                           }}
+                                  color={
+                                      item?.debit > 0
+                                          ? (theme) => theme.palette.error.main
+                                          : (theme) => theme.palette.primary.main
+                                  }
                         >
                                   {item?.status == 0 ? "HOLD " : (item?.debit ? "- " : "+ ")}
                           {page == "loyalty"
-                            ? item?.transaction_type === "point_to_wallet"
+                                      ? item?.debit > 0 
                               ? item?.debit
                               : item?.credit
                             : getAmountWithSign(
-                                item?.transaction_type === "point_to_wallet" ||
-                                  item?.transaction_type ===
-                                    "partial_payment" ||
-                                  item?.transaction_type === "order_place"
+                                item?.debit > 0 
                                   ? item?.debit
                                   : item?.credit + item?.admin_bonus
                               )}
