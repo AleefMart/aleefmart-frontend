@@ -17,6 +17,7 @@ import LangTab from "components/store-resgistration/LanTab";
 const RestaurantDetailsForm = ({
   RestaurantJoinFormik,
   restaurantNameHandler,
+  restaurantReferCodeHandler,
   restaurantAddressHandler,
   zoneOption,
   zoneHandler,
@@ -43,6 +44,7 @@ const RestaurantDetailsForm = ({
       RestaurantJoinFormik.values.restaurant_address[selectedLanguage]
     );
   }, [RestaurantJoinFormik.values.restaurant_address[selectedLanguage]]);
+
   return (
     <CustomStackFullWidth alignItems="center" key={address || selectedLanguage}>
       <Grid container spacing={{ xs: "0", md: "3" }}>
@@ -52,7 +54,7 @@ const RestaurantDetailsForm = ({
               padding: { xs: "0px", md: "20px" },
               borderRadius: "10px",
               gap: "20px",
-              backgroundColor: (theme) => theme.palette.background.default,
+              backgroundColor: theme => theme.palette.background.default,
             }}
           >
             <LangTab
@@ -121,6 +123,21 @@ const RestaurantDetailsForm = ({
                     />
                   </InputAdornment>
                 }
+              />
+            </Grid>
+
+            <Grid item xs={12} sm={12} md={12}>
+              <CustomTextFieldWithFormik
+                backgroundColor
+                placeholder={t("Refer Code")}
+                type="text"
+                label={t("Refer Code")}
+                touched={RestaurantJoinFormik.touched.refer_code}
+                errors={RestaurantJoinFormik.errors.refer_code}
+                fieldProps={RestaurantJoinFormik.getFieldProps("refer_code")}
+                value={RestaurantJoinFormik.values.refer_code} // Use the selected language value
+                onChangeHandler={restaurantReferCodeHandler}
+                fontSize="12px"
               />
             </Grid>
           </CustomStackFullWidth>

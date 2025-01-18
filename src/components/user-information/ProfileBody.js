@@ -76,7 +76,10 @@ const ProfileBody = ({
     if (page === "settings") {
       return <Settings configData={configData} />;
     }
-      if (page === "affiliate-program") {
+      if (page === "affiliate-program" ||
+          page === "affiliate-program?flag=success" ||
+          page === "affiliate-program?flag=cancel" ||
+          page === "affiliate-program?flag=fail") {
 
           return <AffiliateProgram configData={configData} />
       }

@@ -38,6 +38,7 @@ const postData = async (storeData) => {
     package_id: storeData?.value.package_id,
     logo: storeData?.logo,
     cover_photo: storeData?.cover_photo,
+      refer_code: storeData?.refer_code ?? null
   };
   const formData = new FormData();
   const appendFormData = (formData, data, parentKey = "") => {

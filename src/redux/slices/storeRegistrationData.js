@@ -11,6 +11,8 @@ export const storedResDataSlice = createSlice({
   initialState,
   reducers: {
     setAllData: (state, action) => {
+          console.log('SET ALL DATA', action.payload);
+
       state.allData = action.payload;
     },
     setActiveStep: (state, action) => {

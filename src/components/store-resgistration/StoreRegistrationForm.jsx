@@ -32,6 +32,7 @@ export const generateInitialValues = (languages, allData) => {
   const initialValues = {
     restaurant_name: {},
     restaurant_address: {},
+    refer_code: "",
     vat: allData?.vat || "",
     min_delivery_time: allData?.min_delivery_time || "",
     max_delivery_time: allData?.max_delivery_time || "",
@@ -51,7 +52,7 @@ export const generateInitialValues = (languages, allData) => {
   };
 
   // Set initial values for each language
-  languages?.forEach((lang) => {
+  languages?.forEach(lang => {
     initialValues.restaurant_name[lang.key] =
       allData?.restaurant_name?.[lang.key] || "";
     initialValues.restaurant_address[lang.key] =
@@ -66,13 +67,13 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   const theme = useTheme();
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { modules, configData } = useSelector((state) => state.configData);
+  const { modules, configData } = useSelector(state => state.configData);
   const [polygonPaths, setPolygonPaths] = useState([]);
   const [currentTab, setCurrentTab] = useState(0);
   const [selectedLanguage, setSelectedLanguage] = React.useState("en");
   const [selectedZone, setSelectedZone] = React.useState(null);
   const [inZone, setInZone] = React.useState(null);
-  const { allData, activeStep } = useSelector((state) => state.storeRegData);
+  const { allData, activeStep } = useSelector(state => state.storeRegData);
   const { data, refetch } = useGetModule();
   const initialValues = generateInitialValues(configData?.language, allData);
 
@@ -105,11 +106,11 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   useEffect(() => {
     if (RestaurantJoinFormik?.values?.zoneId) {
       const filterZone = zoneList?.find(
-        (item) => item?.id === RestaurantJoinFormik?.values?.zoneId
+        item => item?.id === RestaurantJoinFormik?.values?.zoneId
       );
       function convertGeoJSONToCoordinates(geoJSON) {
         const coords = geoJSON?.coordinates[0];
-        return coords?.map((coord) => ({
+        return coords?.map(coord => ({
           lat: coord[1],
           lng: coord[0],
         }));
@@ -118,7 +119,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
       setPolygonPaths(format);
     }
   }, [RestaurantJoinFormik?.values?.zoneId, activeStep]);
-  const formSubmitOnSuccess = (values) => {
+  const formSubmitOnSuccess = values => {
     setFormValues(values);
 
     dispatch(setActiveStep(1));
@@ -132,28 +133,34 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
     //formSubmit(values)
   };
 
-  const fNameHandler = (value) => {
+  const restaurantReferCodeHandler = value => {
+    console.log("set value", value);
+
+    RestaurantJoinFormik.setFieldValue("refer_code", value);
+  };
+
+  const fNameHandler = value => {
     RestaurantJoinFormik.setFieldValue("f_name", value);
   };
-  const restaurantNameHandler = (value) => {
+  const restaurantNameHandler = value => {
     RestaurantJoinFormik.setFieldValue("restaurant_name", {
       ...RestaurantJoinFormik.values.restaurant_name,
       [selectedLanguage]: value,
     });
   };
-  const restaurantVatHandler = (value) => {
+  const restaurantVatHandler = value => {
     RestaurantJoinFormik.setFieldValue("vat", value);
   };
-  const restaurantAddressHandler = (value) => {
+  const restaurantAddressHandler = value => {
     RestaurantJoinFormik.setFieldValue("restaurant_address", {
       ...RestaurantJoinFormik.values.restaurant_address,
       [selectedLanguage]: value,
     });
   };
-  const minDeliveryTimeHandler = (value) => {
+  const minDeliveryTimeHandler = value => {
     RestaurantJoinFormik.setFieldValue("min_delivery_time", value);
   };
-  const maxDeliveryTimeHandler = (value) => {
+  const maxDeliveryTimeHandler = value => {
     if (RestaurantJoinFormik?.values?.min_delivery_time < value) {
       RestaurantJoinFormik.setFieldValue("max_delivery_time", value);
     } else
@@ -161,43 +168,44 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
         "Please enter max delivery time greater than min delivery time"
       );
   };
-  const handleTimeTypeChangeHandler = (value) => {
+  const handleTimeTypeChangeHandler = value => {
     RestaurantJoinFormik.setFieldValue("delivery_time_type", value);
   };
-  const lNameHandler = (value) => {
+  const lNameHandler = value => {
     RestaurantJoinFormik.setFieldValue("l_name", value);
   };
-  const phoneHandler = (values) => {
+
+  const phoneHandler = values => {
     RestaurantJoinFormik.setFieldValue("phone", formatPhoneNumber(values));
   };
-  const emailHandler = (value) => {
+  const emailHandler = value => {
     RestaurantJoinFormik.setFieldValue("email", value);
   };
-  const passwordHandler = (value) => {
+  const passwordHandler = value => {
     RestaurantJoinFormik.setFieldValue("password", value);
   };
-  const singleFileUploadHandlerForImage = (value) => {
+  const singleFileUploadHandlerForImage = value => {
     RestaurantJoinFormik.setFieldValue("logo", value.currentTarget.files[0]);
   };
-  const imageOnchangeHandlerForImage = (value) => {
+  const imageOnchangeHandlerForImage = value => {
     RestaurantJoinFormik.setFieldValue("logo", value);
   };
-  const singleFileUploadHandlerForCoverPhoto = (value) => {
+  const singleFileUploadHandlerForCoverPhoto = value => {
     RestaurantJoinFormik.setFieldValue(
       "cover_photo",
       value.currentTarget.files[0]
     );
   };
-  const imageOnchangeHandlerForCoverPhoto = (value) => {
+  const imageOnchangeHandlerForCoverPhoto = value => {
     RestaurantJoinFormik.setFieldValue("cover_photo", value);
   };
-  const zoneHandler = (value) => {
+  const zoneHandler = value => {
     RestaurantJoinFormik.setFieldValue("zoneId", value);
   };
-  const moduleHandler = (value) => {
+  const moduleHandler = value => {
     RestaurantJoinFormik.setFieldValue("module_id", value);
   };
-  const handleLocation = (value) => {
+  const handleLocation = value => {
     RestaurantJoinFormik.setFieldValue("lng", value?.lat);
     RestaurantJoinFormik.setFieldValue("lat", value?.lng);
   };
@@ -235,7 +243,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   ]);
 
   let zoneOption = [];
-  zoneList?.forEach((zone) => {
+  zoneList?.forEach(zone => {
     let obj = {
       label: zone.name,
       value: zone.id,
@@ -250,7 +258,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   );
 
   if (zoneWiseModules?.length > 0) {
-    zoneWiseModules.forEach((module) => {
+    zoneWiseModules.forEach(module => {
       if (module.module_type !== "parcel") {
         moduleOption.push({
           label: module.module_name,
@@ -272,7 +280,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
   }
 
   let tabs = [];
-  configData?.language?.forEach((lan) => {
+  configData?.language?.forEach(lan => {
     let obj = {
       name: lan?.key,
       value: lan?.value,
@@ -309,7 +317,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
       <form noValidate onSubmit={RestaurantJoinFormik.handleSubmit}>
         <Stack
           sx={{
-            backgroundColor: (theme) => theme.palette.neutral[100],
+            backgroundColor: theme => theme.palette.neutral[100],
             // backgroundColor: (theme) => alpha(theme.palette.neutral[400], 0.1),
             padding: ".6rem",
             borderRadius: "8px",
@@ -326,6 +334,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
                 <RestaurantDetailsForm
                   RestaurantJoinFormik={RestaurantJoinFormik}
                   restaurantNameHandler={restaurantNameHandler}
+                  restaurantReferCodeHandler={restaurantReferCodeHandler}
                   restaurantAddressHandler={restaurantAddressHandler}
                   restaurantvatHandler={restaurantVatHandler}
                   minDeliveryTimeHandler={minDeliveryTimeHandler}
@@ -374,7 +383,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
         <CustomStackFullWidth
           mt="20px"
           sx={{
-            backgroundColor: (theme) => theme.palette.neutral[100],
+            backgroundColor: theme => theme.palette.neutral[100],
             // backgroundColor: (theme) => alpha(theme.palette.neutral[400], 0.1),
             padding: "1rem",
             borderRadius: "8px",
@@ -390,7 +399,7 @@ const StoreRegistrationForm = ({ setActiveStep, setFormValues }) => {
         <CustomStackFullWidth
           mt="20px"
           sx={{
-            backgroundColor: (theme) => theme.palette.neutral[100],
+            backgroundColor: theme => theme.palette.neutral[100],
             // backgroundColor: (theme) => alpha(theme.palette.neutral[400], 0.1),
             padding: "1rem",
             borderRadius: "8px",
