@@ -57,7 +57,7 @@ const Index = ({ configData, productDetailsData, landingPageData, productId }) =
             ? `${productDetailsData?.name || productDetails[0]?.name}`
             : "Loading..."
         }
-        image={`${configData?.base_urls?.item_image_url}/${productDetailsData?.image}`}
+              image={`${productDetailsData?.image_full_url}`}
         businessName={configData?.business_name}
         description={`${productDetailsData?.description}`}
         configData={configData}
@@ -124,6 +124,7 @@ export const getServerSideProps = async (context) => {
     }
   );
   const landingPageData = await landingPageRes.json();
+
 
   return {
     props: {
