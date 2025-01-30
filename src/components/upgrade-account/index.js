@@ -25,6 +25,7 @@ import { t } from "i18next";
 import SimpleBar from "simplebar-react";
 import { CustomButtonSuccess } from "styled-components/CustomButtons.style";
 import { getAmountWithSign } from 'helper-functions/CardHelpers';
+import CustomImageContainer from 'components/CustomImageContainer';
 
 
 const validationSchema = Yup.object({
