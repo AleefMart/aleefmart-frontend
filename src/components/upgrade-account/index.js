@@ -166,14 +166,14 @@ const UpgradeAccount = ({ messageShow = true }) => {
                     disabled={isAffiliateRequestLoading}
                     sx={{ px: 1, py: 1 }}
                 >
-                    {isAffiliateRequestLoading ? <CircularProgress size={24} /> : 'Send Affiliate Request'}
+                    {isAffiliateRequestLoading ? <CircularProgress size={24} /> : 'Send Pro Request for unlock your Opportunities'}
                 </Button>
 
                 {messageShow ? (
 
                     <>
                         <Typography variant="body1" sx={{ mt: 2 }}>
-                            First you have to send affiliate request to approve for affiliate program
+                            Join the new E & D Marketing Experience and Rewards on PRO Acc, experience shopping, affiliate earning, freelancing and more , with potential savings that will bring you every day. but this programme joining Admin Approval.
                         </Typography>
                     </>
                 ) : null}
