@@ -26,6 +26,7 @@ import SimpleBar from "simplebar-react";
 import { CustomButtonSuccess } from "styled-components/CustomButtons.style";
 import { getAmountWithSign } from 'helper-functions/CardHelpers';
 import CustomImageContainer from 'components/CustomImageContainer';
+import { Checkbox, FormControlLabel } from '@mui/material';
 
 
 const validationSchema = Yup.object({
@@ -34,6 +35,7 @@ const validationSchema = Yup.object({
 
 const UpgradeAccount = ({ messageShow = true }) => {
     const [loading, setLoading] = useState(false);
+    const [agreeToTerms, setAgreeToTerms] = useState(false);
     const theme = useTheme();
     const router = useRouter();
     const [message, setMessage] = useState('');
@@ -148,6 +150,7 @@ const UpgradeAccount = ({ messageShow = true }) => {
     if (!userData) {
         return <>Please wait....</>;
     }
+
     if (!userData?.affiliate_requested_at) {
         return (
             <Box
@@ -159,11 +162,23 @@ const UpgradeAccount = ({ messageShow = true }) => {
                     textAlign: 'center',
                 }}
             >
+                <FormControlLabel
+                    control={
+                        <Checkbox
+                            checked={agreeToTerms}
+                            onChange={(e) => setAgreeToTerms(e.target.checked)}
+                            color="primary"
+                        />
+                    }
+                    label="I understand that this PRO Subscription Purchase will not be refunded"
+                    sx={{ mb: 2 }}
+                />
+
                 <Button
                     variant="contained"
                     color="primary"
                     onClick={handleAffiliateRequest}
-                    disabled={isAffiliateRequestLoading}
+                    disabled={isAffiliateRequestLoading || !agreeToTerms}
                     sx={{ px: 1, py: 1 }}
                 >
                     {isAffiliateRequestLoading ? <CircularProgress size={24} /> : 'Send Pro Request for unlock your Opportunities'}
