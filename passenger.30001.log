@@ -1,1 +1,34 @@
  
+[ N 2025-03-06 16:23:51.1596 3820592/T1 age/Wat/WatchdogMain.cpp:1367 ]: Starting Passenger watchdog...
+[ N 2025-03-06 16:23:51.1754 3820596/T1 age/Cor/CoreMain.cpp:1337 ]: Starting Passenger core...
+[ N 2025-03-06 16:23:51.1755 3820596/T1 age/Cor/CoreMain.cpp:255 ]: Passenger core running in multi-application mode.
+[ N 2025-03-06 16:23:51.1822 3820596/T1 age/Cor/CoreMain.cpp:1012 ]: Passenger core online, PID 3820596
+[ E 2025-03-06 16:23:53.3297 3820596/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
+App 3820635 output: info  - Loaded env from /home/aleefmartcom/public_html/.env
+App 3820635 output: > Ready on http://localhost:30001
+
+[ N 2025-03-06 16:24:23.4087 3820596/T9 age/Cor/CoreMain.cpp:669 ]: Signal received. Gracefully shutting down... (send signal 2 more time(s) to force shutdown)
+[ N 2025-03-06 16:24:23.4087 3820596/T1 age/Cor/CoreMain.cpp:1242 ]: Received command to shutdown gracefully. Waiting until all clients have disconnected...
+[ N 2025-03-06 16:24:23.4087 3820596/T1 age/Cor/CoreMain.cpp:1143 ]: Checking whether to disconnect long-running connections for process 3820635, application /home/aleefmartcom/public_html (development)
+[ N 2025-03-06 16:24:23.4088 3820596/Tc Ser/Server.h:895 ]: [ServerThr.2] Freed 0 spare client objects
+[ N 2025-03-06 16:24:23.4088 3820596/Tc Ser/Server.h:552 ]: [ServerThr.2] Shutdown finished
+[ N 2025-03-06 16:24:23.4089 3820596/T9 Ser/Server.h:895 ]: [ServerThr.1] Freed 0 spare client objects
+[ N 2025-03-06 16:24:23.4089 3820596/T9 Ser/Server.h:552 ]: [ServerThr.1] Shutdown finished
+[ N 2025-03-06 16:24:23.4089 3820596/Tf Ser/Server.h:895 ]: [ServerThr.4] Freed 0 spare client objects
+[ N 2025-03-06 16:24:23.4090 3820596/Tf Ser/Server.h:552 ]: [ServerThr.4] Shutdown finished
+[ N 2025-03-06 16:24:23.4090 3820596/Th Ser/Server.h:895 ]: [ApiServer] Freed 0 spare client objects
+[ N 2025-03-06 16:24:23.4090 3820596/Th Ser/Server.h:552 ]: [ApiServer] Shutdown finished
+[ N 2025-03-06 16:24:23.4093 3820596/Td Ser/Server.h:895 ]: [ServerThr.3] Freed 0 spare client objects
+[ N 2025-03-06 16:24:23.4093 3820596/Td Ser/Server.h:552 ]: [ServerThr.3] Shutdown finished
+[ N 2025-03-06 16:24:23.4094 3820596/T1 age/Cor/CoreMain.cpp:1143 ]: Checking whether to disconnect long-running connections for process 3820635, application /home/aleefmartcom/public_html (development)
+[ N 2025-03-06 16:24:23.7293 3820596/T1 age/Cor/CoreMain.cpp:1322 ]: Passenger core shutdown finished
+[ N 2025-03-06 16:24:30.9122 3820907/T1 age/Wat/WatchdogMain.cpp:1367 ]: Starting Passenger watchdog...
+[ N 2025-03-06 16:24:30.9297 3820911/T1 age/Cor/CoreMain.cpp:1337 ]: Starting Passenger core...
+[ N 2025-03-06 16:24:30.9299 3820911/T1 age/Cor/CoreMain.cpp:255 ]: Passenger core running in multi-application mode.
+[ N 2025-03-06 16:24:30.9380 3820911/T1 age/Cor/CoreMain.cpp:1012 ]: Passenger core online, PID 3820911
+[ E 2025-03-06 16:24:33.0815 3820911/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
+App 3820948 output: info  - Loaded env from /home/aleefmartcom/public_html/.env
+App 3820948 output: > Ready on http://localhost:30001
+App 3820948 output: Warning: For production Image Optimization with Next.js, the optional 'sharp' package is strongly recommended. Run 'yarn add sharp', and Next.js will use it automatically for Image Optimization.
+App 3820948 output: Read more: https://nextjs.org/docs/messages/sharp-missing-in-production
+[ E 2025-03-07 16:24:33.2543 3820911/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
