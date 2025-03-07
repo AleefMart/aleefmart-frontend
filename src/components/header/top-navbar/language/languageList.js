@@ -21,10 +21,10 @@ export const languageList = [
     countryCode: "SA",
     countryFlag: arabicFlag.src,
   },
-  // {
-  //   languageName: "Bengali",
-  //   languageCode: "bn",
-  //   countryCode: "BN",
-  //   countryFlag: bangladesh.src,
-  // },
+    {
+        languageName: "Bengali",
+        languageCode: "bn",
+        countryCode: "BN",
+        countryFlag: bangladesh.src,
+    },
 ];
