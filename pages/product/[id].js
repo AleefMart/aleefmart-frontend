@@ -2,27 +2,46 @@ import React, { useEffect, useState } from "react";
 import CssBaseline from "@mui/material/CssBaseline";
 import MainLayout from "../../src/components/layout/MainLayout";
 import ProductDetails from "../../src/components/product-details/ProductDetails";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import SEO from "../../src/components/seo";
 import CustomContainer from "../../src/components/container";
 import useScrollToTop from "api-manage/hooks/custom-hooks/useScrollToTop";
 import MainApi from "../../src/api-manage/MainApi";
 import { useRouter } from "next/router";
+import { setSelectedModule } from "../../src/redux/slices/utils";
+import useGetModule from "../../src/api-manage/hooks/react-query/useGetModule";
 
 const Index = ({ configData, productDetailsData, landingPageData, productId }) => {
   useScrollToTop();
   const { cartList, campaignItem } = useSelector((state) => state.cart);
+
   const [productDetails, setProductDetails] = useState([]);
+    const dispatch = useDispatch();
+    const { data: moduleData, isLoading, error, refetch } = useGetModule();
+    console.log("useGetModule Hook Output:", moduleData);
     const { query } = useRouter();
     useEffect(() => {
-
         MainApi.get(`/api/v1/track/link/${productId}?code=${query.code ?? ''}`);
-
+        refetch();
     }, [])
 
   useEffect(() => {
     handleProductDetails();
   }, [productDetailsData, cartList]);
+
+    useEffect(() => {
+    }, [moduleData, isLoading, error]);
+
+    useEffect(() => {
+        if (!query.module_id || !moduleData || moduleData.length == 0) return;
+
+        const selectedModule = moduleData.find(module => module.id == query.module_id);
+        if (selectedModule) {
+            localStorage.setItem("module", JSON.stringify(selectedModule));
+            dispatch(setSelectedModule(selectedModule));
+        }
+    }, [moduleData, query.module_id]);
+
 
   const handleProductDetails = () => {
     if (productDetailsData) {
