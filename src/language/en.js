@@ -16,7 +16,7 @@ export const english = {
   "prescription is required": "prescription is required",
   "After completing the order, you will receive a":
     "After completing the order, you will receive a",
-  "Welcome to 6amMart!": "Welcome to 6amMart!",
+  "Welcome to 6amMart!": "Welcome to Aleefmart!",
   "Get ready for a special welcome gift, enjoy a special discount on your first order within":
     "Get ready for a special welcome gift, enjoy a special discount on your first order within",
   "Start exploring the best services around you.":
@@ -961,8 +961,8 @@ export const english = {
   satisfied: "satisfied",
   "some Customer & Restaurant Owners": "some Customer & Restaurant Owners",
   "Become A Seller": "Become A Seller",
-  "Register as seller and open shop in 6amMart to start your business":
-    "Register as seller and open shop in 6amMart to start your business",
+  "Register as seller and open shop in aleefmart to start your business":
+    "Register as seller and open shop in aleefmart to start your business",
   "Become A Deliveryman": "Become A Deliveryman",
   "to start your business": "to start your business",
   "Register as seller and open shop in": "Register as seller and open shop in",

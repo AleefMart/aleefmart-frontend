@@ -32,3 +32,56 @@ App 3820948 output: > Ready on http://localhost:30001
 App 3820948 output: Warning: For production Image Optimization with Next.js, the optional 'sharp' package is strongly recommended. Run 'yarn add sharp', and Next.js will use it automatically for Image Optimization.
 App 3820948 output: Read more: https://nextjs.org/docs/messages/sharp-missing-in-production
 [ E 2025-03-07 16:24:33.2543 3820911/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
+[ N 2025-03-07 19:15:02.7235 4149462/T1 age/Wat/WatchdogMain.cpp:1367 ]: Starting Passenger watchdog...
+[ N 2025-03-07 19:15:02.7444 4149466/T1 age/Cor/CoreMain.cpp:1337 ]: Starting Passenger core...
+[ N 2025-03-07 19:15:02.7446 4149466/T1 age/Cor/CoreMain.cpp:255 ]: Passenger core running in multi-application mode.
+[ N 2025-03-07 19:15:02.7568 4149466/T1 age/Cor/CoreMain.cpp:1012 ]: Passenger core online, PID 4149466
+[ E 2025-03-07 19:15:04.9020 4149466/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
+App 4149528 output: info  - Loaded env from /home/aleefmartcom/public_html/.env
+
+[ N 2025-03-07 19:15:05.2727 4149466/T9 age/Cor/CoreMain.cpp:669 ]: Signal received. Gracefully shutting down... (send signal 2 more time(s) to force shutdown)
+[ N 2025-03-07 19:15:05.2728 4149466/T1 age/Cor/CoreMain.cpp:1242 ]: Received command to shutdown gracefully. Waiting until all clients have disconnected...
+[ N 2025-03-07 19:15:05.2728 4149466/Tb Ser/Server.h:895 ]: [ServerThr.2] Freed 0 spare client objects
+[ N 2025-03-07 19:15:05.2728 4149466/Tb Ser/Server.h:552 ]: [ServerThr.2] Shutdown finished
+[ N 2025-03-07 19:15:05.2729 4149466/Te Ser/Server.h:895 ]: [ServerThr.3] Freed 0 spare client objects
+[ N 2025-03-07 19:15:05.2729 4149466/Te Ser/Server.h:552 ]: [ServerThr.3] Shutdown finished
+[ N 2025-03-07 19:15:05.2730 4149466/Tf Ser/Server.h:895 ]: [ServerThr.4] Freed 0 spare client objects
+[ N 2025-03-07 19:15:05.2730 4149466/Tf Ser/Server.h:552 ]: [ServerThr.4] Shutdown finished
+[ N 2025-03-07 19:15:05.2732 4149466/Th Ser/Server.h:895 ]: [ApiServer] Freed 0 spare client objects
+[ N 2025-03-07 19:15:05.2732 4149466/Th Ser/Server.h:552 ]: [ApiServer] Shutdown finished
+App 4149528 output: > Ready on http://localhost:30001
+[ N 2025-03-07 19:15:09.2847 4149466/T9 Ser/Server.h:895 ]: [ServerThr.1] Freed 0 spare client objects
+[ N 2025-03-07 19:15:09.2847 4149466/T9 Ser/Server.h:552 ]: [ServerThr.1] Shutdown finished
+[ N 2025-03-07 19:15:09.2848 4149466/T1 age/Cor/CoreMain.cpp:1143 ]: Checking whether to disconnect long-running connections for process 4149528, application /home/aleefmartcom/public_html (development)
+[ N 2025-03-07 19:15:09.7048 4149466/T1 age/Cor/CoreMain.cpp:1322 ]: Passenger core shutdown finished
+[ N 2025-03-07 19:15:10.3287 4149618/T1 age/Wat/WatchdogMain.cpp:1367 ]: Starting Passenger watchdog...
+[ N 2025-03-07 19:15:10.3433 4149622/T1 age/Cor/CoreMain.cpp:1337 ]: Starting Passenger core...
+[ N 2025-03-07 19:15:10.3434 4149622/T1 age/Cor/CoreMain.cpp:255 ]: Passenger core running in multi-application mode.
+[ N 2025-03-07 19:15:10.3503 4149622/T1 age/Cor/CoreMain.cpp:1012 ]: Passenger core online, PID 4149622
+[ E 2025-03-07 19:15:12.4917 4149622/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
+App 4149662 output: info  - Loaded env from /home/aleefmartcom/public_html/.env
+App 4149662 output: > Ready on http://localhost:30001
+[ E 2025-03-08 19:15:12.6606 4149622/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
+[ N 2025-03-09 19:15:12.8546 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+[ N 2025-03-10 07:15:13.0352 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+[ N 2025-03-11 20:15:13.2280 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+[ N 2025-03-12 19:15:13.4146 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+[ N 2025-03-13 18:15:13.6079 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+[ N 2025-03-14 16:15:13.7933 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+[ E 2025-03-15 06:15:13.9719 4149622/T6 age/Cor/SecurityUpdateChecker.h:506 ]: Security update check failed: HTTP 500 while connecting to https://securitycheck.phusionpassenger.com/v1/check.json (if this error persists check your connection security or try upgrading Passenger) (next check in 24 hours)
+[ N 2025-03-16 06:15:14.1920 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+App 4149662 output: Warning: For production Image Optimization with Next.js, the optional 'sharp' package is strongly recommended. Run 'yarn add sharp', and Next.js will use it automatically for Image Optimization.
+App 4149662 output: Read more: https://nextjs.org/docs/messages/sharp-missing-in-production
+[ N 2025-03-17 05:15:14.3889 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
+App 4149662 output: Failed to update prerender cache for /about-us Error: EACCES: permission denied, open '/home/aleefmartcom/public_html/.next/server/pages/about-us.html'
+App 4149662 output:     at async open (node:internal/fs/promises:636:25)
+App 4149662 output:     at async Object.writeFile (node:internal/fs/promises:1216:14)
+App 4149662 output:     at async FileSystemCache.set (/home/aleefmartcom/public_html/node_modules/next/dist/server/lib/incremental-cache/file-system-cache.js:69:13)
+App 4149662 output:     at async IncrementalCache.set (/home/aleefmartcom/public_html/node_modules/next/dist/server/lib/incremental-cache/index.js:113:13)
+App 4149662 output:     at async /home/aleefmartcom/public_html/node_modules/next/dist/server/response-cache/index.js:98:25 {
+App 4149662 output:   errno: -13,
+App 4149662 output:   code: 'EACCES',
+App 4149662 output:   syscall: 'open',
+App 4149662 output:   path: '/home/aleefmartcom/public_html/.next/server/pages/about-us.html'
+App 4149662 output: }
+[ N 2025-03-18 08:15:14.5746 4149622/T6 age/Cor/SecurityUpdateChecker.h:519 ]: Security update check: no update found (next check in 24 hours)
