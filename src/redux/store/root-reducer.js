@@ -5,6 +5,7 @@ import cartReducer from "../slices/cart";
 import cashbackReducer from "../slices/cashbackList";
 import categoryIdsReducer from "../slices/categoryIds";
 import configDataReducer from "../slices/configData";
+import currencyReducer from "../slices/currencySlice";
 import exampleReducer from "../slices/example";
 import fbCredentialSliceReducer from "../slices/fbCredentials";
 import guestUserReducer from "../slices/guestUserInfo";
@@ -25,6 +26,7 @@ export const rootReducer = combineReducers({
   example: exampleReducer,
   themeSettings: themeSettingsReducer,
   configData: configDataReducer,
+  currency: currencyReducer,
   parcelInfoData: parcelInfoDataReducer,
   utilsData: utilsReducers,
   profileInfo: profileInfoReducers,

@@ -21,6 +21,8 @@ import { persistStore } from "redux-persist";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import useScrollRestoration from "api-manage/hooks/custom-hooks/useSCrollRestoration";
+import CurrencyProvider from "../src/components/currency-selector/CurrencyProvider";
+import CurrencySynchronizer from "../src/components/currency-selector/CurrencySynchronizer";
 
 Router.events.on("routeChangeStart", nProgress.start);
 Router.events.on("routeChangeError", nProgress.done);
@@ -63,29 +65,32 @@ function MyApp(props) {
         <QueryClientProvider client={queryClient}>
           <ReduxProvider store={store}>
             {/*<PersistGate loading={null} persistor={persistor}>*/}
-            <SettingsProvider>
-              <SettingsConsumer>
-                {(value) => (
-                  <ThemeProvider
-                    theme={createTheme({
-                      direction: value?.settings?.direction,
-                      responsiveFontSizes: value?.settings?.responsiveFontSizes,
-                      mode: value?.settings?.theme,
-                    })}
-                  >
-                    <RTL direction={value?.settings?.direction}>
-                      <CssBaseline />
-                      <Toaster position="top-center" />
-                      {/* <DynamicFavicon configData={configData}/> */}
-                      {/* <Head>
+            <CurrencyProvider enableLocationDetection={true}>
+              <CurrencySynchronizer />
+              <SettingsProvider>
+                <SettingsConsumer>
+                  {(value) => (
+                    <ThemeProvider
+                      theme={createTheme({
+                        direction: value?.settings?.direction,
+                        responsiveFontSizes: value?.settings?.responsiveFontSizes,
+                        mode: value?.settings?.theme,
+                      })}
+                    >
+                      <RTL direction={value?.settings?.direction}>
+                        <CssBaseline />
+                        <Toaster position="top-center" />
+                        {/* <DynamicFavicon configData={configData}/> */}
+                        {/* <Head>
                                                 <title>{t('Loading...')}</title>
                                             </Head> */}
-                      {getLayout(<Component {...pageProps} />)}
-                    </RTL>
-                  </ThemeProvider>
-                )}
-              </SettingsConsumer>
-            </SettingsProvider>
+                        {getLayout(<Component {...pageProps} />)}
+                      </RTL>
+                    </ThemeProvider>
+                  )}
+                </SettingsConsumer>
+              </SettingsProvider>
+            </CurrencyProvider>
             {/*</PersistGate>*/}
           </ReduxProvider>
           <ReactQueryDevtools initialIsOpen={false} position="bottom-right" />

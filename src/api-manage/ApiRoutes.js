@@ -13,6 +13,16 @@ export const ACCOUNT_UPGRADE_STATUS = "/api/v1/customer/pro/status";
 //---------------------------
 export const data_limit = "10";
 export const config_api = "/api/v1/config";
+
+// Currency API routes
+export const currencies_api = "/api/v1/currencies";
+export const exchange_rates_api = "/api/v1/currencies/exchange-rates";
+export const currency_convert_api = "/api/v1/currencies/convert";
+export const multi_currency_price_api = "/api/v1/currencies/multi-price";
+export const currency_payment_methods_api = "/api/v1/currencies/payment-methods";
+export const currency_suggestion_api = "/api/v1/currencies/suggest";
+export const user_currency_preference_api = "/api/v1/customer/currency/preference";
+
 export const subscribe_api = "/api/v1/newsletter/subscribe";
 export const placeApiAutocomplete_api = "/api/v1/config/place-api-autocomplete";
 export const placedetails_api = "/api/v1/config/place-api-details";

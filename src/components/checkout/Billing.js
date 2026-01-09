@@ -1,14 +1,17 @@
 import React from "react";
 import { Stack } from "@mui/system";
-import { Typography } from "@mui/material";
+import { Typography, Box, Divider } from "@mui/material";
 import {
 	CustomPaperBigCard,
 	CustomStackFullWidth,
 } from "../../styled-components/CustomStyles.style";
 import { t } from "i18next";
+import { useSelector } from "react-redux";
 import DeliveryFree from "./DeliveryFree";
 import DeliveryManTip from "./DeliveryManTip";
 import ChangePayBy from "./ChangePayBy";
+import CurrencySelector from "../currency-selector/CurrencySelector";
+import { selectMultiCurrencyStatus } from "../../redux/slices/currencySlice";
 
 const Billing = ({
 	deliveryTip,
@@ -27,6 +30,8 @@ const Billing = ({
 	guestUserEmail,
 	handleEmailChange,
 }) => {
+	const multiCurrencyEnabled = useSelector(selectMultiCurrencyStatus);
+
 	return (
 		<CustomPaperBigCard>
 			<CustomStackFullWidth spacing={4}>
@@ -35,6 +40,25 @@ const Billing = ({
 						{t("Billing")}
 					</Typography>
 				</Stack>
+
+				{/* Currency Selector */}
+				{multiCurrencyEnabled && (
+					<>
+						<Box>
+							<Typography variant="body2" color="text.secondary" mb={1}>
+								{t("Select Currency")}
+							</Typography>
+							<CurrencySelector 
+								fullWidth 
+								showExchangeRate={true}
+								variant="outlined"
+								size="medium"
+							/>
+						</Box>
+						<Divider />
+					</>
+				)}
+
 				<DeliveryFree
 					data={data}
 					parcelDeliveryFree={parcelDeliveryFree}
