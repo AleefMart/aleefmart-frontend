@@ -8,7 +8,8 @@ import { lightThemeOptions } from "./light-theme-options";
 export const createTheme = (config) => {
   let theme = createMuiTheme(
     baseThemeOptions,
-    config.mode === "light" ? lightThemeOptions : darkThemeOptions,
+    // Force light theme to disable dark mode
+    lightThemeOptions,
     {
       direction: config.direction,
     }

@@ -15,6 +15,7 @@ const CustomImageContainer = ({
   alt,
   borderRadius,
   marginBottom,
+  className,
   smHeight,
   smMb,
   smMaxWidth,
@@ -45,6 +46,7 @@ const CustomImageContainer = ({
       cursor={cursor}
       aspect_ratio={aspectRatio}
       padding={padding}
+      className={className}
     >
       {!imageFile ? (
         <Box

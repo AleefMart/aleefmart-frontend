@@ -13,7 +13,6 @@ import {
 import CustomImageContainer from "../../CustomImageContainer";
 import AddressReselect from "../top-navbar/address-reselect/AddressReselect";
 import DrawerMenu from "../top-navbar/drawer-menu/DrawerMenu";
-import MobileModuleSelection from "./mobile-module-select";
 
 const ModuleWiseNav = (props) => {
   const {
@@ -132,22 +131,15 @@ const ModuleWiseNav = (props) => {
                 spacing={1}
               >
                 <Grid item xs={4} sm={4} align="left">
-                  {router.pathname === "/home" && !router.query.search ? (
-                    modules.length >= 2 ? (
-                      <MobileModuleSelection />
-                    ) : (
-                      getIcon()
-                    )
-                  ) : (
-                    getIcon()
-                  )}
+                  {getIcon()}
                 </Grid>
                 {location ? (
                   <Grid item xs={8} sm={8} align="left">
                     <AddressReselect
                       setOpenDrawer={setOpenDrawer}
                       location={location}
-                      openDrawer={openDrawer}
+                      variant="pill"
+                      fullWidth
                     />
                   </Grid>
                 ) : (

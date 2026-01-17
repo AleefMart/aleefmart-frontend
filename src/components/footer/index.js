@@ -5,11 +5,17 @@ import { StyledFooterBackground } from "./Footer.style";
 import FooterBottom from "./FooterBottom";
 import FooterMiddle from "./footer-middle/FooterMiddle";
 import FooterTop from "./footer-top/FooterTop";
+import LandingFooter from "./LandingFooter";
 
 const FooterComponent = (props) => {
   const { configData, landingPageData } = props;
   const router = useRouter();
   const isLandingPage = router.pathname === "/" ? "true" : "false";
+  if (isLandingPage === "true") {
+    return (
+      <LandingFooter configData={configData} landingPageData={landingPageData} />
+    );
+  }
   return (
     <CustomStackFullWidth
       sx={{

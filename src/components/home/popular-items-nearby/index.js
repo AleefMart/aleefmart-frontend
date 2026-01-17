@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import useGetPopularItemsNearby from "../../../api-manage/hooks/react-query/useGetPopularItemsNearby";
 
-import { Grid, Skeleton } from "@mui/material";
+import { Box, Grid, Skeleton, Stack } from "@mui/material";
 import Slider from "react-slick";
 
 import { useTranslation } from "react-i18next";
@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useGetFlashSales } from "api-manage/hooks/react-query/useGetFlashSales";
 import { getLanguage } from "helper-functions/getLanguage";
 import { setPopularItemsNearby } from "redux/slices/storedData";
+import { alpha } from "@mui/material/styles";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import {
@@ -73,15 +74,20 @@ const PopularItemsNearby = ({ title, subTitle }) => {
     }
   };
 
+  const hasEnoughItems = popularItemsNearby?.products?.length > 4;
   const settings = {
     dots: false,
-    infinite: false,
-    speed: 500,
+    infinite: hasEnoughItems,
+    speed: 600,
+    autoplay: hasEnoughItems,
+    autoplaySpeed: 3200,
+    pauseOnHover: true,
+    pauseOnFocus: true,
     slidesPerRow: 1,
-    rows: 3,
-    slidesToShow: flashSaleslength() ? 2 : 2.7,
+    rows: 1,
+    slidesToShow: flashSaleslength() ? 3.2 : 4.2,
     slidesToScroll: 1,
-    cssEase: "linear",
+    cssEase: "ease",
     rtl: getLanguage() === "rtl",
     responsive: [
       {
@@ -89,7 +95,7 @@ const PopularItemsNearby = ({ title, subTitle }) => {
         settings: {
           slidesToShow: 1,
           slidesPerRow: 1,
-          rows: 2,
+          rows: 1,
           slidesToScroll: 1,
         },
       },
@@ -98,61 +104,61 @@ const PopularItemsNearby = ({ title, subTitle }) => {
         settings: {
           slidesToShow: 1.1,
           slidesPerRow: 1,
-          rows: 2,
+          rows: 1,
           slidesToScroll: 1,
         },
       },
       {
         breakpoint: 450,
         settings: {
-          slidesToShow: 1.2,
+          slidesToShow: 1.3,
           slidesPerRow: 1,
-          rows: 2,
+          rows: 1,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 1.8,
+          slidesPerRow: 1,
+          rows: 1,
           slidesToScroll: 1,
         },
       },
       {
         breakpoint: 750,
         settings: {
-          slidesToShow: 1.5,
-          slidesPerRow: 2,
-          rows: 2,
-          slidesToScroll: 1,
-        },
-      },
-      {
-        breakpoint: 830,
-        settings: {
-          slidesToShow: 1.55,
+          slidesToShow: 2.2,
           slidesPerRow: 1,
-          rows: 2,
+          rows: 1,
           slidesToScroll: 1,
         },
       },
       {
         breakpoint: 900,
         settings: {
-          slidesToShow: 1.75,
+          slidesToShow: 2.6,
           slidesPerRow: 1,
-          rows: 2,
+          rows: 1,
           slidesToScroll: 1,
         },
       },
       {
         breakpoint: 1150,
         settings: {
-          slidesToShow: 1.8,
+          slidesToShow: flashSaleslength() ? 2.8 : 3.6,
           slidesPerRow: 1,
-          rows: 3,
+          rows: 1,
           slidesToScroll: 1,
         },
       },
       {
         breakpoint: 1300,
         settings: {
-          slidesToShow: flashSaleslength() ? 2 : 2.5,
+          slidesToShow: flashSaleslength() ? 3 : 3.8,
           slidesPerRow: 1,
-          rows: 3,
+          rows: 1,
           slidesToScroll: 1,
         },
       },
@@ -164,80 +170,270 @@ const PopularItemsNearby = ({ title, subTitle }) => {
     <HomeComponentsWrapper>
       {popularItemsNearby && popularItemsNearby?.products?.length > 0 && (
         <>
-          <CustomStackFullWidth
-            alignItems="center"
-            justyfyContent="center"
-            mt={{ xs: "10x", md: "16px" }}
-            spacing={1}
-          >
-            {isFetching ? (
-              <Skeleton varient="text" width="110px" />
-            ) : (
-              <H2 text={title} component="h2" />
-            )}
-            {isFetching ? (
-              <Skeleton varient="text" width="310px" />
-            ) : (
-              <Subtitle1 text={t(subTitle)} component="p" />
-            )}
-            <CustomBoxFullWidth>
-              <Grid container spacing={2} sx={{ marginTop: "1px" }}>
-                {isFetching ? (
-                  <Grid item xs={12} sm={12} md={9}>
-                    <SliderCustom
-                      nopadding="true"
-                      sx={{
-                        "& .slick-slide": {
-                          marginY: "-15px",
-                        },
-                      }}
+          <CustomStackFullWidth spacing={2}>
+            <CustomBoxFullWidth
+              sx={(theme) => {
+                const accent = theme.palette.primary.light || theme.palette.primary.main;
+                return {
+                  borderRadius: { xs: "16px", md: "24px" },
+                  background: `linear-gradient(135deg, ${alpha(
+                    theme.palette.primary.main,
+                    0.14
+                  )} 0%, ${alpha(accent, 0.08)} 45%, ${alpha(
+                    theme.palette.background.paper,
+                    1
+                  )} 100%)`,
+                  border: `1px solid ${alpha(
+                    theme.palette.primary.main,
+                    0.12
+                  )}`,
+                  boxShadow: "0 18px 38px rgba(0, 0, 0, 0.08)",
+                };
+              }}
+            >
+              <CustomStackFullWidth
+                spacing={{ xs: 1.5, md: 2 }}
+                sx={{
+                  px: { xs: 2, sm: 2.5, md: 3 },
+                  pt: { xs: 2, sm: 2.5, md: 3 },
+                  pb: { xs: 2.5, sm: 3, md: 3.5 },
+                }}
+              >
+                <Stack
+                  direction={{ xs: "column", md: "row" }}
+                  spacing={{ xs: 1.5, md: 2 }}
+                  alignItems={{ xs: "flex-start", md: "center" }}
+                  justifyContent="space-between"
+                >
+                  <Stack spacing={1} sx={{ maxWidth: { md: "560px" } }}>
+                    <Box
+                      sx={(theme) => ({
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        padding: "4px 10px",
+                        borderRadius: "999px",
+                        background: `linear-gradient(90deg, ${alpha(
+                          theme.palette.primary.main,
+                          0.18
+                        )} 0%, ${alpha(theme.palette.primary.main, 0.04)} 100%)`,
+                        color: theme.palette.primary.main,
+                        fontSize: "0.65rem",
+                        fontWeight: 700,
+                        letterSpacing: "0.12em",
+                        textTransform: "uppercase",
+                      })}
                     >
-                      <Slider {...settings}>
-                        {[...Array(15)].map((item, index) => {
-                          return <ProductCardSimmerHorizontal key={index} />;
+                      <Box
+                        sx={{
+                          width: "6px",
+                          height: "6px",
+                          borderRadius: "50%",
+                          backgroundColor: "primary.main",
+                        }}
+                      />
+                      {t("Popular")}
+                    </Box>
+                    <Stack direction="row" spacing={1.2} alignItems="center">
+                      <Box
+                        sx={(theme) => ({
+                          width: "6px",
+                          height: { xs: "26px", sm: "32px", md: "36px" },
+                          borderRadius: "999px",
+                          background: `linear-gradient(180deg, ${theme.palette.primary.main} 0%, ${alpha(
+                            theme.palette.primary.main,
+                            0.35
+                          )} 100%)`,
+                          boxShadow: `0 8px 16px ${alpha(
+                            theme.palette.primary.main,
+                            0.25
+                          )}`,
                         })}
-                      </Slider>
-                    </SliderCustom>
-                  </Grid>
-                ) : (
-                  <Grid item xs={12} sm={12} md={flashSaleslength() ? 9 : 12}>
-                    <SliderCustom
-                      nopadding="true"
-                      sx={{
-                        "& .slick-slide": {
-                          marginY: "-15px",
-                        },
-                      }}
-                    >
-                      <Slider currentSlide={0} {...settings}>
-                        {popularItemsNearby?.products?.map((item, index) => {
-                          return (
-                            <ProductCard
-                              key={index}
-                              item={item}
-                              cardheight="160px"
-                              horizontalcard="true"
-                              cardFor="popular items"
-                            />
-                          );
-                        })}
-                      </Slider>
-                    </SliderCustom>
-                  </Grid>
-                )}
+                      />
+                      {isFetching ? (
+                        <Skeleton variant="text" width="180px" />
+                      ) : (
+                        <H2
+                          text={title}
+                          component="h2"
+                          textAlign="left"
+                          sx={{ fontWeight: 700 }}
+                        />
+                      )}
+                    </Stack>
+                    {isFetching ? (
+                      <Skeleton variant="text" width="320px" />
+                    ) : (
+                      <Subtitle1
+                        text={t(subTitle)}
+                        component="p"
+                        textAlign="left"
+                        sx={{ maxWidth: { md: "520px" } }}
+                      />
+                    )}
+                  </Stack>
+                </Stack>
+                <CustomBoxFullWidth>
+                  <Grid
+                    container
+                    spacing={{ xs: 1.5, md: 2 }}
+                    alignItems="stretch"
+                  >
+                    {isFetching ? (
+                      <Grid item xs={12} sm={12} md={9}>
+                        <CustomBoxFullWidth
+                          sx={(theme) => ({
+                            background: `linear-gradient(180deg, ${alpha(
+                              theme.palette.background.paper,
+                              0.98
+                            )} 0%, ${alpha(
+                              theme.palette.background.paper,
+                              0.92
+                            )} 100%)`,
+                            borderRadius: { xs: "14px", md: "18px" },
+                            border: `1px solid ${alpha(
+                              theme.palette.primary.main,
+                              0.08
+                            )}`,
+                            boxShadow: "0 10px 26px rgba(0, 0, 0, 0.06)",
+                            padding: {
+                              xs: "6px 6px 10px",
+                              md: "10px 12px 14px",
+                            },
+                          })}
+                        >
+                          <SliderCustom
+                            nopadding="true"
+                            padding="10px"
+                            sx={{
+                              overflow: "hidden",
+                              "& .slick-list": {
+                                overflow: "hidden",
+                              },
+                            }}
+                          >
+                            <Slider {...settings}>
+                              {[...Array(15)].map((item, index) => {
+                                return (
+                                  <ProductCardSimmerHorizontal key={index} />
+                                );
+                              })}
+                            </Slider>
+                          </SliderCustom>
+                        </CustomBoxFullWidth>
+                      </Grid>
+                    ) : (
+                      <Grid
+                        item
+                        xs={12}
+                        sm={12}
+                        md={flashSaleslength() ? 9 : 12}
+                      >
+                        <CustomBoxFullWidth
+                          sx={(theme) => ({
+                            background: `linear-gradient(180deg, ${alpha(
+                              theme.palette.background.paper,
+                              0.98
+                            )} 0%, ${alpha(
+                              theme.palette.background.paper,
+                              0.92
+                            )} 100%)`,
+                            borderRadius: { xs: "14px", md: "18px" },
+                            border: `1px solid ${alpha(
+                              theme.palette.primary.main,
+                              0.08
+                            )}`,
+                            boxShadow: "0 10px 26px rgba(0, 0, 0, 0.06)",
+                            padding: {
+                              xs: "6px 6px 10px",
+                              md: "10px 12px 14px",
+                            },
+                          })}
+                        >
+                          <SliderCustom
+                            nopadding="true"
+                            padding="10px"
+                            sx={{
+                              overflow: "hidden",
+                              "& .slick-list": {
+                                overflow: "hidden",
+                              },
+                            }}
+                          >
+                            <Slider currentSlide={0} {...settings}>
+                              {popularItemsNearby?.products?.map(
+                                (item, index) => {
+                                  return (
+                                    <ProductCard
+                                      key={index}
+                                      item={item}
+                                      cardheight="200px"
+                                      horizontalcard="true"
+                                      cardFor="popular items"
+                                    />
+                                  );
+                                }
+                              )}
+                            </Slider>
+                          </SliderCustom>
+                        </CustomBoxFullWidth>
+                      </Grid>
+                    )}
 
-                {flashSalesIsLoading ? (
-                  <Grid item xs={12} sm={5} md={3}>
-                    <CampaignSimmerTimmer />
-                  </Grid>
-                ) : (
-                  <Grid item xs={12} sm={5} md={3}>
-                    {flashSaleslength() && (
-                      <ItemsCampaign flashSales={flashSales} />
+                    {flashSalesIsLoading ? (
+                      <Grid item xs={12} sm={5} md={3}>
+                        <CustomBoxFullWidth
+                          sx={(theme) => ({
+                            height: "100%",
+                            background: `linear-gradient(180deg, ${alpha(
+                              theme.palette.background.paper,
+                              0.98
+                            )} 0%, ${alpha(
+                              theme.palette.background.paper,
+                              0.92
+                            )} 100%)`,
+                            borderRadius: { xs: "14px", md: "18px" },
+                            border: `1px solid ${alpha(
+                              theme.palette.primary.main,
+                              0.08
+                            )}`,
+                            boxShadow: "0 10px 26px rgba(0, 0, 0, 0.06)",
+                            padding: { xs: "6px", md: "8px" },
+                          })}
+                        >
+                          <CampaignSimmerTimmer />
+                        </CustomBoxFullWidth>
+                      </Grid>
+                    ) : (
+                      <Grid item xs={12} sm={5} md={3}>
+                        {flashSaleslength() && (
+                          <CustomBoxFullWidth
+                            sx={(theme) => ({
+                              height: "100%",
+                              background: `linear-gradient(180deg, ${alpha(
+                                theme.palette.background.paper,
+                                0.98
+                              )} 0%, ${alpha(
+                                theme.palette.background.paper,
+                                0.92
+                              )} 100%)`,
+                              borderRadius: { xs: "14px", md: "18px" },
+                              border: `1px solid ${alpha(
+                                theme.palette.primary.main,
+                                0.08
+                              )}`,
+                              boxShadow: "0 10px 26px rgba(0, 0, 0, 0.06)",
+                              padding: { xs: "6px", md: "8px" },
+                            })}
+                          >
+                            <ItemsCampaign flashSales={flashSales} />
+                          </CustomBoxFullWidth>
+                        )}
+                      </Grid>
                     )}
                   </Grid>
-                )}
-              </Grid>
+                </CustomBoxFullWidth>
+              </CustomStackFullWidth>
             </CustomBoxFullWidth>
           </CustomStackFullWidth>
         </>

@@ -42,7 +42,11 @@ const ComponentOne = ({ landingPageData, configData, handleOrderNow }) => {
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const router = useRouter();
   const handleButtonClick = () => {
-    router.push(landingPageData?.company_button_url);
+    if (handleOrderNow) {
+      handleOrderNow();
+    } else {
+      router.push("/home");
+    }
   };
   return (
     <>

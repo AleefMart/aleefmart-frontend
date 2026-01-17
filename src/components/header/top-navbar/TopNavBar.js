@@ -1,8 +1,6 @@
 import { Box, NoSsr, Stack, useMediaQuery, useTheme } from "@mui/material";
 import React, { useState } from "react";
 import { CustomStackForLoaction } from "../NavBar.style";
-import ThemeSwitches from "./ThemeSwitches";
-import AddressReselect from "./address-reselect/AddressReselect";
 import CustomLanguage from "./language/CustomLanguage";
 
 import { useSelector } from "react-redux";
@@ -49,21 +47,13 @@ const TopNavBar = () => {
                   direction="row"
                   justifyContent="space-between"
                 >
-                  <CustomStackForLoaction direction="row">
-                    {location && (
-                      <AddressReselect
-                        setOpenDrawer={setOpenDrawer}
-                        location={location}
-                      />
-                    )}
-                  </CustomStackForLoaction>
+                  <CustomStackForLoaction direction="row" />
                   <Stack
                     direction="row"
                     spacing={2}
                     justifyContent="end"
                     alignItems="center"
                   >
-                    <ThemeSwitches />
                     <CallToAdmin configData={configData} />
                     <CustomLanguage
                       countryCode={countryCode}

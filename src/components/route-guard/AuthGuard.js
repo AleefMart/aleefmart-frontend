@@ -19,10 +19,14 @@ const AuthGuard = (props) => {
       } else if (guest && configData?.guest_checkout_status === 1) {
         setChecked(true);
       } else {
+        const redirectTarget =
+          typeof from === "string" && from.startsWith("/")
+            ? from
+            : router.asPath;
         router.push(
           {
             pathname: "/home",
-            query: { from: from },
+            query: { redirect: redirectTarget },
           },
           undefined,
           { shallow: true }

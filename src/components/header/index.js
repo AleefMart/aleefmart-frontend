@@ -8,14 +8,17 @@ import {
 	useTheme,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import { useRouter } from "next/router";
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import useGetCurrencies from "api-manage/hooks/react-query/useGetCurrencies";
+import { setCurrencies } from "redux/slices/configData";
 import SecondNavBar from "./second-navbar/SecondNavbar";
 import TopNavBar from "./top-navbar/TopNavBar";
 
 const HeaderComponent = () => {
-	const router = useRouter();
-	const { configData } = useSelector((state) => state.configData);
+	const dispatch = useDispatch();
+	const { configData, currencies } = useSelector((state) => state.configData);
+	const { data: currencyData, refetch: currencyRefetch } = useGetCurrencies();
 	const theme = useTheme();
 	const isSmall = useMediaQuery(theme.breakpoints.down("md"));
 	const scrolling = useScrollTrigger();
@@ -25,6 +28,16 @@ const HeaderComponent = () => {
 		location = localStorage.getItem("location");
 		token = localStorage.getItem("token");
 	}
+	useEffect(() => {
+		if (!currencies?.length) {
+			currencyRefetch();
+		}
+	}, [currencyRefetch, currencies?.length]);
+	useEffect(() => {
+		if (currencyData) {
+			dispatch(setCurrencies(currencyData));
+		}
+	}, [currencyData, dispatch]);
 
 	return (
 		<AppBarStyle

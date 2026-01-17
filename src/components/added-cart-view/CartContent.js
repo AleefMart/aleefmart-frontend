@@ -263,7 +263,7 @@ const CartContent = (props) => {
               color="#93A2AE"
               textAlign="center"
             >
-              {cartItem?.generic_name[0]}
+              {cartItem?.generic_name?.[0]}
             </Typography>
           )}
           {cartItem?.is_prescription_required == 1 && (

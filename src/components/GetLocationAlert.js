@@ -7,7 +7,7 @@ import { t } from "i18next";
 import { useGeolocated } from "react-geolocated";
 import dynamic from "next/dynamic";
 const MapModal = dynamic(() => import("./Map/MapModal"));
-const GetLocationAlert = ({ setOpenAlert }) => {
+const GetLocationAlert = ({ setOpenAlert, onLocationSet }) => {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
   const { coords } = useGeolocated({
@@ -21,6 +21,10 @@ const GetLocationAlert = ({ setOpenAlert }) => {
     e.stopPropagation();
     setOpen(true);
     //setOpenAlert(false);
+  };
+  const handleCloseMapModal = () => {
+    setOpen(false);
+    onLocationSet?.();
   };
   return (
     <CustomStackFullWidth
@@ -53,7 +57,7 @@ const GetLocationAlert = ({ setOpenAlert }) => {
       {open && (
         <MapModal
           open={open}
-          handleClose={() => setOpen(false)}
+          handleClose={handleCloseMapModal}
           coords={coords}
           disableAutoFocus
           fromStore

@@ -1,4 +1,4 @@
-import { DeleteIcon } from "@mui/icons-material/Delete";
+import DeleteIcon from "@mui/icons-material/Delete";
 import {
   alpha,
   Card,
@@ -38,6 +38,7 @@ import {
 import CustomBadge from "./CustomBadge";
 
 import FavoriteIcon from "@mui/icons-material/Favorite";
+import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 import { onErrorResponse } from "api-manage/api-error-response/ErrorResponses";
 import { useAddToWishlist } from "api-manage/hooks/react-query/wish-list/useAddWishList";
 import { useWishListDelete } from "api-manage/hooks/react-query/wish-list/useWishListDelete";
@@ -92,7 +93,10 @@ export const CardWrapper = styled(Card)(
     pharmaCommon,
   }) => ({
     cursor: "pointer",
-    backgroundColor: theme.palette.background.custom6,
+    backgroundColor:
+      cardFor === "popular items"
+        ? theme.palette.background.paper
+        : theme.palette.background.custom6,
 
     padding: horizontalcard !== "true" && "10px",
     maxWidth:
@@ -121,8 +125,15 @@ export const CardWrapper = styled(Card)(
     //     ? "0px 30px 20px 0px rgba(0, 0, 0, 0.10)"
     //     : "0px 30px 20px 0px rgba(88, 110, 125, 0.10)",
     border:
-      getCurrentModuleType() === ModuleTypes.FOOD &&
-      `1px solid ${alpha(theme.palette.moduleTheme.food, 0.1)}`,
+      cardFor === "popular items"
+        ? `1px solid ${alpha(theme.palette.primary.main, 0.12)}`
+        : getCurrentModuleType() === ModuleTypes.FOOD
+        ? `1px solid ${alpha(theme.palette.moduleTheme.food, 0.1)}`
+        : "none",
+    boxShadow:
+      cardFor === "popular items"
+        ? "0 12px 26px rgba(0, 0, 0, 0.08)"
+        : "none",
 
     "&:hover": {
       boxShadow:
@@ -137,7 +148,13 @@ export const CardWrapper = styled(Card)(
     "&:hover .MuiTypography-subtitle1, &:hover .name": {},
     [theme.breakpoints.down("sm")]: {
       height:
-        horizontalcard !== "true" ? "320px" : cardheight ? "130px" : "150px",
+        horizontalcard !== "true"
+          ? "320px"
+          : cardFor === "popular items" && cardheight
+          ? cardheight
+          : cardheight
+          ? "130px"
+          : "150px",
       width:
         horizontalcard === "true"
           ? cardFor === "list-view"
@@ -575,11 +592,51 @@ const ProductCard = (props) => {
   };
   const lanDirection = getLanguage() ? getLanguage() : "ltr";
   const popularCardUi = () => {
+    const renderPopularAction = () => {
+      if (isProductExist) {
+        return (
+          <AddWithIncrementDecrement
+            onHover={state.isTransformed}
+            addToCartHandler={addToCart}
+            isProductExist={isProductExist}
+            handleIncrement={handleIncrement}
+            handleDecrement={handleDecrement}
+            count={count}
+            isLoading={isLoading}
+            updateLoading={updateLoading}
+          />
+        );
+      }
+
+      return (
+        <CustomButtonPrimary
+          onClick={(e) => addToCart(e)}
+          height="34px"
+          startIcon={<ShoppingBagIcon sx={{ fontSize: "18px" }} />}
+          sx={{
+            textTransform: "capitalize",
+            borderRadius: "999px",
+            paddingInline: { xs: "10px", sm: "14px" },
+            fontSize: { xs: "11px", sm: "12px" },
+            boxShadow: `0 8px 16px ${alpha(theme.palette.primary.main, 0.25)}`,
+            whiteSpace: "nowrap",
+            minWidth: "unset",
+          }}
+        >
+          {t("Add to cart")}
+        </CustomButtonPrimary>
+      );
+    };
+
     return (
       <CustomStackFullWidth
-        justifyContent="center"
         alignItems="flex-start"
-        sx={{ position: "relative", padding: "13px 16px 16px 13px" }}
+        sx={{
+          position: "relative",
+          padding: "14px 16px 16px",
+          height: "100%",
+          gap: "8px",
+        }}
       >
         {isWishlisted && (
           <Box
@@ -593,80 +650,76 @@ const ProductCard = (props) => {
             <FavoriteIcon sx={{ fontSize: "15px" }} />
           </Box>
         )}
-        <PrimaryToolTip text={item?.name} placement="bottom" arrow="false">
-          <Typography
-            variant={horizontalcard === "true" ? "subtitle2" : "h6"}
-            marginBottom="4px"
-            sx={{
-              lineHeight: "45px",
-              textAlign: lanDirection === "rtl" && "end",
-              color: (theme) => theme.palette.text.custom,
-              fontSize: { xs: "13px", sm: "inherit" },
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              display: "-webkit-box",
-              WebkitLineClamp: "2",
-              WebkitBoxOrient: "vertical",
-              height: "36px",
-              mt: "5px",
-              width: "210px",
-              [theme.breakpoints.down("sm")]: {
-                width: "146px",
-              },
-            }}
-            className="name"
-            component="h3"
+        <Box sx={{ width: "100%" }}>
+          <PrimaryToolTip text={item?.name} placement="bottom" arrow="false">
+            <Typography
+              variant={horizontalcard === "true" ? "subtitle2" : "h6"}
+              marginBottom="2px"
+              sx={{
+                lineHeight: 1.3,
+                textAlign: lanDirection === "rtl" && "end",
+                color: (theme) => theme.palette.text.custom,
+                fontSize: { xs: "13px", sm: "inherit" },
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                display: "-webkit-box",
+                WebkitLineClamp: "2",
+                WebkitBoxOrient: "vertical",
+                height: "38px",
+                mt: "2px",
+                width: "100%",
+              }}
+              className="name"
+              component="h3"
+            >
+              {item?.name}
+            </Typography>
+          </PrimaryToolTip>
+          <Stack mt="4px">
+            <Typography fontSize="10px" component="h4">
+              {t("start from")}
+            </Typography>
+            <Typography
+              fontSize={{ xs: "14px", md: "16px" }}
+              fontWeight="600"
+              color={theme.palette.text.primary}
+              component="h4"
+            >
+              {getAmountWithSign(item?.price)}
+            </Typography>
+          </Stack>
+          <Box
+            display="flex"
+            alignItems="center"
+            flexWrap="wrap"
+            gap={1.5}
+            mt="6px"
           >
-            {item?.name}
-          </Typography>
-        </PrimaryToolTip>
-        <Stack mt="5px">
-          <Typography fontSize="10px" component="h4">
-            {t("start from")}
-          </Typography>
-          <Typography
-            fontSize={{ xs: "14px", md: "16px" }}
-            fontWeight="600"
-            color={theme.palette.text.primary}
-            component="h4"
-          >
-            {getAmountWithSign(item?.price)}
-          </Typography>
-        </Stack>
-
-        <Box display="flex" alignItems="center" gap={2}>
             <PointEarnComponent coin={item?.coin} />
             {item?.is_affiliate === 1 && (
-                <GenerateLink generateByProductId={item?.id} />
+              <GenerateLink generateByProductId={item?.id} />
             )}
+          </Box>
         </Box>
-           
-        <CustomStackFullWidth
-          direction="row"
-          alignItems="flex-start"
-          justifyContent="space-between"
-          spacing={2}
-          mb="3px"
-          paddingRight="3px"
-        >
-          <Typography
-            mt="4px"
-            color="text.secondary"
-            variant={isSmall ? "body2" : "body1"}
+
+        <Box sx={{ width: "100%", mt: "auto" }}>
+          <CustomStackFullWidth
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            spacing={2}
+            paddingRight="3px"
           >
-            {item?.unit_type}
-          </Typography>
-          <AddWithIncrementDecrement
-            onHover={state.isTransformed}
-            addToCartHandler={addToCart}
-            isProductExist={isProductExist}
-            handleIncrement={handleIncrement}
-            handleDecrement={handleDecrement}
-            count={count}
-            isLoading={isLoading}
-            updateLoading={updateLoading}
-          />
-        </CustomStackFullWidth>
+            <Typography
+              mt="2px"
+              color="text.secondary"
+              variant={isSmall ? "body2" : "body1"}
+            >
+              {item?.unit_type}
+            </Typography>
+            {renderPopularAction()}
+          </CustomStackFullWidth>
+        </Box>
       </CustomStackFullWidth>
     );
   };
@@ -704,7 +757,7 @@ const ProductCard = (props) => {
               sx={{ wordBreak: "break-word" }}
               component="h4"
             >
-              {item?.generic_name[0]}
+              {item?.generic_name?.[0]}
             </Typography>
           ) : (
             <Body2 text={item?.store_name} component="h4" />
@@ -871,7 +924,7 @@ const ProductCard = (props) => {
             textAlign="center"
             component="h4"
           >
-            {item?.generic_name[0]}
+            {item?.generic_name?.[0]}
           </Typography>
         ) : (
           <Body2 text={item?.store_name} component="h4" />

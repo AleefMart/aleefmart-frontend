@@ -17,6 +17,8 @@ const CustomSearch = ({
   setIsEmpty,
   setSearchValue,
   type2,
+  variant,
+  size,
 }) => {
   const { t } = useTranslation();
   const [value, setValue] = useState("");
@@ -68,6 +70,7 @@ const CustomSearch = ({
                   : "primary.main",
               marginInlineStart: "15px",
               marginInlineEnd: "-8px",
+              fontSize: size === "hero" ? "22px" : "inherit",
             }}
           />
           <StyledInputBase
@@ -76,6 +79,8 @@ const CustomSearch = ({
             onChange={(e) => handleChange(e.target.value)}
             onKeyPress={(e) => handleKeyPress(e)}
             language_direction={language_direction}
+            variant={variant}
+            size={size}
             // onFocus={() => handleOnFocus?.(value)}
           />
         </>
@@ -89,10 +94,18 @@ const CustomSearch = ({
             onChange={(e) => handleChange(e.target.value)}
             onKeyPress={(e) => handleKeyPress(e)}
             language_direction={language_direction}
+            variant={variant}
+            size={size}
             // onFocus={() => handleOnFocus?.(value)}
           />
           {value === "" ? (
-            <SearchIcon sx={{ marginInlineEnd: "12px" }} />
+            <SearchIcon
+              sx={{
+                marginInlineEnd: "12px",
+                color: variant === "hero" ? "text.secondary" : "inherit",
+                fontSize: size === "hero" ? "22px" : "inherit",
+              }}
+            />
           ) : (
             <>
               {isLoading ? (
@@ -126,7 +139,13 @@ const CustomSearch = ({
 
   return (
     <form onSubmit={handleKeyPress}>
-      <Search direction="row" alignItems="center" type2={type2}>
+      <Search
+        direction="row"
+        alignItems="center"
+        type2={type2}
+        variant={variant}
+        size={size}
+      >
         {getTypeWiseChanges()}
       </Search>
     </form>

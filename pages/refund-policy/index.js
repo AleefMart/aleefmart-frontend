@@ -40,19 +40,26 @@ const Index = ({ configData, landingPageData }) => {
 
 export default Index;
 export const getStaticProps = async () => {
-  // Fetch configuration data
-  const configRes = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/config`,
-    {
-      method: "GET",
-      headers: {
-        "X-software-id": 33571750,
-        "X-server": "server",
-        origin: process.env.NEXT_CLIENT_HOST_URL,
-      },
+  let config = null;
+
+  try {
+    const configRes = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/config`,
+      {
+        method: "GET",
+        headers: {
+          "X-software-id": 33571750,
+          "X-server": "server",
+          origin: process.env.NEXT_CLIENT_HOST_URL,
+        },
+      }
+    );
+    if (configRes.ok) {
+      config = await configRes.json();
     }
-  );
-  const config = await configRes.json();
+  } catch (error) {
+    console.error("Failed to fetch config data for refund policy page", error);
+  }
 
   return {
     props: {

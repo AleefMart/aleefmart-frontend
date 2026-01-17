@@ -6,6 +6,7 @@ const initialState = {
   countryCode: "",
   modules: [],
   landingPageData: null,
+  currencies: [],
 };
 
 // Action creators are generated for each case reducer function
@@ -28,6 +29,9 @@ export const configDataSlice = createSlice({
     setLandingPageData: (state, action) => {
       state.landingPageData = action.payload;
     },
+    setCurrencies: (state, action) => {
+      state.currencies = action.payload ?? [];
+    },
   },
 });
 
@@ -37,6 +41,7 @@ export const {
   setCountryCode,
   setLanguage,
   setModules,
+  setCurrencies,
 } = configDataSlice.actions;
 
 export default configDataSlice.reducer;

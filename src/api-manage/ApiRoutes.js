@@ -14,6 +14,11 @@ export const ADD_POINT_TO_LOYALTY = "api/v1/customer/pro/buy-point";
 //---------------------------
 export const data_limit = "10";
 export const config_api = "/api/v1/config";
+export const currencies_api = "/api/v1/currencies";
+export const currency_convert_api = "/api/v1/currencies/convert";
+export const currency_preference_api =
+  "/api/v1/customer/currency/preference";
+export const currency_suggest_api = "/api/v1/currencies/suggest";
 export const subscribe_api = "/api/v1/newsletter/subscribe";
 export const placeApiAutocomplete_api = "/api/v1/config/place-api-autocomplete";
 export const placedetails_api = "/api/v1/config/place-api-details";

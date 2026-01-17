@@ -1,76 +1,37 @@
-import { alpha, useMediaQuery, useTheme } from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import { Box } from "@mui/system";
-import { getCurrentModuleType } from "helper-functions/getCurrentModuleType";
-import { ModuleTypes } from "helper-functions/moduleTypes";
 import { CustomBoxFullWidth } from "styled-components/CustomStyles.style";
-import CustomImageContainer from "../../CustomImageContainer";
-import banner from "../assets/banner.png";
-import rcommerceSearchBg from "../assets/ecommerce_top_bg.png";
-import foodBanner from "../assets/food.png";
-import pharmacy from "../assets/par.png";
-import parcelImage from "../assets/parcelBg.png";
 
 const TopBanner = () => {
-  const moduleType = getCurrentModuleType();
   const theme = useTheme();
-  const isSmall = useMediaQuery(theme.breakpoints.down("md"));
-
-  const getBGColor = () => {
-    switch (getCurrentModuleType()) {
-      case ModuleTypes.GROCERY:
-        return alpha(theme.palette.primary.main, 0.2);
-      case ModuleTypes.PHARMACY:
-        return alpha(theme.palette.primary.main, 0.2);
-      case ModuleTypes.ECOMMERCE:
-        return alpha(theme.palette.primary.main, 0.2);
-      case ModuleTypes.FOOD:
-        return alpha(theme.palette.primary.main, 0.2);
-      case ModuleTypes.PARCEL:
-        return alpha(theme.palette.primary.main, 0.2);
-      default:
-        return "inherit";
-    }
-  };
-  const getBGImage = () => {
-    switch (getCurrentModuleType()) {
-      case ModuleTypes.GROCERY:
-        return banner.src;
-      case ModuleTypes.PHARMACY:
-        return pharmacy.src;
-      case ModuleTypes.ECOMMERCE:
-        return rcommerceSearchBg.src;
-      case ModuleTypes.FOOD:
-        return foodBanner.src;
-      case ModuleTypes.PARCEL:
-        return parcelImage.src;
-
-      default:
-        return "inherit";
-    }
-  };
-
-  const image = banner;
-  // src={`${imageBaseUrl}/${item?.image}`}
+  const accent = theme.palette.primary.main;
   return (
     <CustomBoxFullWidth
       sx={{
-        height: {
-          xs: moduleType === "parcel" ? "250px" : "160px",
-          sm: "270px",
-        },
-        backgroundColor: getBGColor(),
+        minHeight: { xs: "700px", sm: "520px", md: "340px" },
+        backgroundImage: `linear-gradient(135deg, ${alpha(
+          accent,
+          0.18
+        )} 0%, #fff4ec 45%, #ffffff 100%)`,
+        borderRadius: { xs: "16px", sm: "22px", md: "30px" },
         position: "relative",
+        overflow: "hidden",
       }}
     >
-      <Box sx={{ position: "absolute", height: "100%", width: "100%" }}>
-        <CustomImageContainer
-          src={getBGImage()}
-          alt="banner"
-          height="100%"
-          width="100%"
-          obejctfit="cover"
-        />
-      </Box>
+      <Box
+        sx={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `radial-gradient(circle at 12% 20%, ${alpha(
+            accent,
+            0.22
+          )} 0%, rgba(255, 255, 255, 0) 45%), radial-gradient(circle at 88% 18%, ${alpha(
+            theme.palette.warning.main,
+            0.18
+          )} 0%, rgba(255, 255, 255, 0) 40%)`,
+          opacity: 0.9,
+        }}
+      />
     </CustomBoxFullWidth>
   );
 };

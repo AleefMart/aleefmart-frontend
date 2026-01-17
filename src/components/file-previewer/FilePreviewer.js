@@ -3,10 +3,10 @@ import {
   CustomBoxForFilePreviewer,
   FilePreviewerWrapper,
   IconButtonImagePreviewer,
+  CustomBoxImageText,
 } from "./FilePreviewer.style";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Typography from "@mui/material/Typography";
-import { CustomBoxImageText } from "../form-fields/FileInputField";
 import { Grid, Stack, useMediaQuery, useTheme } from "@mui/material";
 import FileInputField from "../form-fields/FileInputField";
 import pdfIcon from "./assets/pdf.png";

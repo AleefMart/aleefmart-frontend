@@ -17,6 +17,8 @@ const ManageSearch = ({
   name,
   query,
   currentTab,
+  searchVariant,
+  searchSize,
 }) => {
   const router = useRouter();
 
@@ -160,7 +162,10 @@ const ManageSearch = ({
   };
 
   const getModuleWiseSearch = () => {
-    if (getCurrentModuleType() === ModuleTypes.FOOD) {
+    if (
+      getCurrentModuleType() === ModuleTypes.FOOD &&
+      searchVariant !== "hero"
+    ) {
       return (
         <Box
           sx={{
@@ -177,6 +182,8 @@ const ManageSearch = ({
             setIsEmpty={setIsEmpty}
             handleOnFocus={handleOnFocus}
             setSearchValue={setSearchValue}
+            variant={searchVariant}
+            size={searchSize}
           />
         </Box>
       );
@@ -189,6 +196,8 @@ const ManageSearch = ({
           setIsEmpty={setIsEmpty}
           handleOnFocus={handleOnFocus}
           setSearchValue={setSearchValue}
+          variant={searchVariant}
+          size={searchSize}
         />
       );
     }

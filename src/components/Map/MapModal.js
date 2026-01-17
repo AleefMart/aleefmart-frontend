@@ -98,6 +98,21 @@ const MapModal = ({
       userDecisionTimeout: 5000,
       isGeolocationEnabled: true,
     });
+  const hasLatLng = (value) =>
+    value?.lat !== undefined &&
+    value?.lat !== null &&
+    value?.lng !== undefined &&
+    value?.lng !== null;
+
+  useEffect(() => {
+    if (hasLatLng(selectedLocation)) {
+      setLocation(selectedLocation);
+      return;
+    }
+    if (!hasLatLng(location) && hasLatLng(configData?.default_location)) {
+      setLocation(configData?.default_location);
+    }
+  }, [selectedLocation, configData?.default_location, location]);
 
   useEffect(() => {
     if (places) {
@@ -162,7 +177,7 @@ const MapModal = ({
         lng: coords.longitude,
       });
     }
-  }, []);
+  }, [coords]);
 
   const handleLocationSelection = (value) => {
     setPlaceId(value?.place_id);

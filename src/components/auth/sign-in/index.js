@@ -99,6 +99,17 @@ const SignIn = ({
   const [isRemember, setIsRemember] = useState(false);
   const theme = useTheme();
 
+  const getRedirectPath = () => {
+    const redirectTarget = router.query?.redirect;
+    const redirectValue = Array.isArray(redirectTarget)
+      ? redirectTarget[0]
+      : redirectTarget;
+    if (!redirectValue || typeof redirectValue !== "string") {
+      return null;
+    }
+    return redirectValue.startsWith("/") ? redirectValue : `/${redirectValue}`;
+  };
+
   const [state, loginDispatch] = useReducer(loginReducer, loginInitialState);
   const textColor = theme.palette.whiteContainer.main;
   let userDatafor = undefined;
@@ -214,10 +225,13 @@ const SignIn = ({
       await cartListRefetch();
       toast.success(t(loginSuccessFull));
 
-      if (router.pathname === "/forgot-password") {
+      handleClose();
+      const redirectPath = getRedirectPath();
+      if (redirectPath) {
+        router.push(redirectPath, undefined, { shallow: true });
+      } else if (router.pathname === "/forgot-password") {
         router.push("/home");
       }
-      handleClose();
     }
   };
 

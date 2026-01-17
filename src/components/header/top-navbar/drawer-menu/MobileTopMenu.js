@@ -16,7 +16,6 @@ import ButtonsContainer from "./ButtonsContainer";
 import { getStoresOrRestaurants } from "helper-functions/getStoresOrRestaurants";
 import { getModuleId } from "helper-functions/getModuleId";
 import { setPopularStores } from "redux/slices/storedData";
-import ThemeSwitches from "../ThemeSwitches";
 import CustomLanguage from "../language/CustomLanguage";
 
 const MobileTopMenu = ({
@@ -155,12 +154,6 @@ const MobileTopMenu = ({
                   />
                 </>
               )}
-              <ListItemButton
-                sx={{ color: (theme) => theme.palette.primary.main }}
-              >
-                <ListItemText>{t("Theme Mode")}</ListItemText>
-                <ThemeSwitches noText />
-              </ListItemButton>
               <ListItemButton
                 sx={{ color: (theme) => theme.palette.primary.main }}
               >

@@ -40,20 +40,27 @@ const MainLayout = ({ children, configData }) => {
       }
     }
   }
-  const { landingPageData } = useSelector((state) => state.configData);
+  const { landingPageData, modules } = useSelector((state) => state.configData);
   const { data: landing, refetch: landingRefetch } = useGetLandingPage();
   useEffect(() => {
     if (!landingPageData) {
       landingRefetch();
     }
   }, []);
+  const showModuleBar =
+    router.pathname === "/home" &&
+    !router.query.search &&
+    modules?.length > 1;
+  const baseOffset = isSmall ? 3.5 : 5.9;
+  const moduleOffset = showModuleBar ? (isSmall ? 3.1 : 3.2) : 0;
+  const contentOffset = `${baseOffset + moduleOffset}rem`;
 
   return (
     <MainLayoutRoot justifyContent="space-between" key={rerenderUi}>
       <header>
         <HeaderComponent configData={configData} />
       </header>
-      <CustomStackFullWidth mt={isSmall ? "3.5rem" : "5.9rem"}>
+      <CustomStackFullWidth mt={contentOffset}>
         <CustomStackFullWidth sx={{ minHeight: "70vh" }}>
           {children}
         </CustomStackFullWidth>

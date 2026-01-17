@@ -14,16 +14,19 @@ export const restoreSettings = () => {
   let settings = null;
 
   try {
+    // Always restore light theme to keep dark mode disabled
     const storedData = window.localStorage.getItem("settings");
     if (storedData) {
-      settings = JSON.parse(storedData);
+      const parsed = JSON.parse(storedData);
+      settings = {
+        ...parsed,
+        theme: "light",
+      };
     } else {
       settings = {
         direction: "ltr",
         responsiveFontSizes: true,
-        theme: window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light",
+        theme: "light",
       };
     }
   } catch (err) {
@@ -52,8 +55,9 @@ export const SettingsProvider = (props) => {
   }, []);
 
   const saveSettings = (updatedSettings) => {
-    setSettings(updatedSettings);
-    storeSettings(updatedSettings);
+    const enforcedSettings = { ...updatedSettings, theme: "light" };
+    setSettings(enforcedSettings);
+    storeSettings(enforcedSettings);
   };
 
   return (

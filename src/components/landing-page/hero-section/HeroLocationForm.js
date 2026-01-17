@@ -256,9 +256,12 @@ const HeroLocationForm = () => {
   return (
     <>
       <CustomStackFullWidth
-        backgroundColor={alpha(theme.palette.primary.main, 0.5)}
-        padding={{ xs: ".7rem", md: "1.2rem" }}
-        borderRadius="5px"
+        backgroundColor="#ffffff"
+        padding={{ xs: ".9rem", md: "1.25rem" }}
+        borderRadius="14px"
+        sx={{
+          border: `1px solid ${alpha(theme.palette.neutral[300], 0.4)}`,
+        }}
       >
         <CustomStackFullWidth
           direction="row"
@@ -288,8 +291,7 @@ const HeroLocationForm = () => {
                   <Box
                     onClick={handlePickLocation}
                     sx={{
-                      backgroundColor: (theme) => theme.palette.neutral[100],
-                      // width: "100%",
+                      backgroundColor: "#fff7f0",
                       height: "56px",
                       alignItems: "center",
                       justifyContent: "center",
@@ -301,11 +303,12 @@ const HeroLocationForm = () => {
                       position: "relative",
                       cursor: "pointer",
                       boxShadow:
-                        pickLocation && "0px 4px 4px 0px rgba(0, 0, 0, 0.10)",
+                        pickLocation && "0px 6px 12px 0px rgba(16, 24, 40, 0.12)",
                       borderRadius: {
                         xs: pickLocation ? "5px 5px 0 0" : "0px",
                         sm: "0px",
                       },
+                      border: `1px solid ${alpha(theme.palette.primary.main, 0.12)}`,
                     }}
                   >
                     <CustomStackFullWidth
@@ -467,7 +470,8 @@ const HeroLocationForm = () => {
                     height: "100%",
                     width: "100%",
                     borderRadius: "0px 8px 8px 0px",
-                    // cursor: (!location?.lat || isLoadingGeoCode) ? "not-allowed" : "pointer"
+                    backgroundColor: theme.palette.primary.main,
+                    boxShadow: "0 10px 24px rgba(255, 106, 0, 0.35)",
                     "&:disabled": {
                       cursor: "not-allowed",
                       pointerEvents: "all !important",

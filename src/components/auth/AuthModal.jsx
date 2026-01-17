@@ -24,6 +24,7 @@ import { auth } from "firebase";
 import PhoneInputForm from "components/auth/sign-in/social-login/PhoneInputForm";
 import { toast } from "react-hot-toast";
 import { t } from "i18next";
+import { useRouter } from "next/router";
 export const setUpRecaptcha = () => {
   if (document.getElementById("recaptcha-container")) {
     if (!window.recaptchaVerifier) {
@@ -48,6 +49,7 @@ export const setUpRecaptcha = () => {
 };
 
 const AuthModal = ({ modalFor, open, handleClose, setModalFor }) => {
+  const router = useRouter();
   const { configData } = useSelector((state) => state.configData);
   const [loginInfo, setLoginInfo] = useState({});
   const [userInfo, setUserInfo] = useState(null);
@@ -81,6 +83,16 @@ const AuthModal = ({ modalFor, open, handleClose, setModalFor }) => {
   if (typeof window !== "undefined") {
     zoneid = localStorage.getItem("zoneid");
   }
+  const getRedirectPath = () => {
+    const redirectTarget = router.query?.redirect;
+    const redirectValue = Array.isArray(redirectTarget)
+      ? redirectTarget[0]
+      : redirectTarget;
+    if (!redirectValue || typeof redirectValue !== "string") {
+      return null;
+    }
+    return redirectValue.startsWith("/") ? redirectValue : `/${redirectValue}`;
+  };
   const onSuccessHandler = (res) => {
     dispatch(setWishList(res));
   };
@@ -92,7 +104,11 @@ const AuthModal = ({ modalFor, open, handleClose, setModalFor }) => {
       await refetch();
     }
     await profileRefatch();
+    const redirectPath = getRedirectPath();
     handleClose?.();
+    if (redirectPath) {
+      router.push(redirectPath, undefined, { shallow: true });
+    }
   };
   const handleRegistrationOnSuccess = (token) => {
     handleSuccess(token).then();

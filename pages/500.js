@@ -10,6 +10,8 @@ export default function Custom500() {
   const { t } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
+  const errorImage =
+    typeof FiveHundred === "string" ? FiveHundred : FiveHundred?.src;
 
   const handleRefresh = () => {
     router.reload();
@@ -32,7 +34,7 @@ export default function Custom500() {
         spacing={4}
       >
         <Stack width="100%" spacing={2} padding="1rem" alignItems="center">
-          <img src={FiveHundred.src} alt="500" height="150px" />
+          <img src={errorImage} alt="500" height="150px" />
           <Typography
             align="center"
             variant="h3"

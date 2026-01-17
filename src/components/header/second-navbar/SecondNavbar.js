@@ -29,7 +29,9 @@ import CardView from "../../added-cart-view";
 import CustomContainer from "../../container";
 import { getCartListModuleWise } from "helper-functions/getCartListModuleWise";
 import ModuleWiseNav from "./ModuleWiseNav";
+import ModuleSelect from "../../module-select/ModuleSelect";
 import WishListCardView from "../../wishlist";
+import AddressReselect from "../top-navbar/address-reselect/AddressReselect";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import useGetAllCartList from "../../../api-manage/hooks/react-query/add-cart/useGetAllCartList";
 import { setCartList } from "redux/slices/cart";
@@ -38,7 +40,6 @@ import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined
 import { getModule } from "helper-functions/getLanguage";
 import { handleProductValueWithOutDiscount } from "utils/CustomFunctions";
 import useGetGuest from "../../../api-manage/hooks/react-query/guest/useGetGuest";
-import ThemeSwitches from "../top-navbar/ThemeSwitches";
 import CallToAdmin from "../../CallToAdmin";
 import CustomLanguage from "../top-navbar/language/CustomLanguage";
 import { SignInButton } from "components/header/NavBar.style";
@@ -143,7 +144,9 @@ const SecondNavBar = ({ configData }) => {
   const { cartList } = useSelector((state) => state.cart);
   const { selectedModule } = useSelector((state) => state.utilsData);
   const { offlineInfoStep } = useSelector((state) => state.offlinePayment);
-  const { countryCode, language } = useSelector((state) => state.configData);
+  const { countryCode, language, modules } = useSelector(
+    (state) => state.configData
+  );
   const isSmall = useMediaQuery("(max-width:1180px)");
   const { profileInfo } = useSelector((state) => state.profileInfo);
   const [openPopover, setOpenPopover] = useState(false);
@@ -152,6 +155,10 @@ const SecondNavBar = ({ configData }) => {
   const [toggled, setToggled] = useState(false);
   const totalWishList = wishLists?.item?.length + wishLists?.store?.length;
   const [openSignIn, setOpenSignIn] = useState(false);
+  const showModuleBar =
+    router.pathname === "/home" &&
+    !router.query.search &&
+    modules?.length > 1;
   const anchorRef = useRef(null);
   const [modalFor, setModalFor] = useState("sign-in");
   let token = undefined;
@@ -272,6 +279,14 @@ const SecondNavBar = ({ configData }) => {
       pathname: "/track-order",
     });
   };
+  const handleModuleSelect = async (item) => {
+    if (router.query.search) {
+      await router.replace("/home");
+    }
+    if (typeof window !== "undefined") {
+      localStorage.setItem("module", JSON.stringify(item));
+    }
+  };
   const handleClose = () => {
     setModalFor("sign-in");
     setOpenSignIn(false);
@@ -296,7 +311,12 @@ const SecondNavBar = ({ configData }) => {
         marginLeft: "0 !important",
       }}
     >
-      <Stack direction="row" alignItems="center" width="100%">
+      <Stack
+        direction="row"
+        alignItems="center"
+        spacing={2}
+        sx={{ width: "100%", minWidth: 0 }}
+      >
         {!isSmall && (
           <LogoSide
             width="110px"
@@ -304,6 +324,11 @@ const SecondNavBar = ({ configData }) => {
             configData={configData}
             objectFit="contain"
           />
+        )}
+        {!isSmall && location && (
+          <Stack sx={{ minWidth: 0, maxWidth: 360, flex: "0 1 360px" }}>
+            <AddressReselect location={location} variant="pill" fullWidth />
+          </Stack>
         )}
         {!isSmall && location && (
           <NavLinks t={t} zoneid="zoneid" moduleType={moduleType} />
@@ -399,7 +424,6 @@ const SecondNavBar = ({ configData }) => {
                   justifyContent="end"
                   alignItems="center"
                 >
-                  <ThemeSwitches />
                   <CallToAdmin configData={configData} />
                   <CustomLanguage
                     countryCode={countryCode}
@@ -457,6 +481,27 @@ const SecondNavBar = ({ configData }) => {
             />
           </Toolbar>
         </CustomContainer>
+        {showModuleBar && (
+          <CustomBoxFullWidth
+            sx={{
+              backgroundColor: theme.palette.neutral[100],
+              borderTop: `1px solid ${alpha(
+                theme.palette.text.primary,
+                0.06
+              )}`,
+            }}
+          >
+            <CustomContainer>
+              <CustomBoxFullWidth sx={{ py: isSmall ? "0.5rem" : "0.7rem" }}>
+                <ModuleSelect
+                  moduleSelectHandler={handleModuleSelect}
+                  selectedModule={selectedModule}
+                  data={modules}
+                />
+              </CustomBoxFullWidth>
+            </CustomContainer>
+          </CustomBoxFullWidth>
+        )}
         <AuthModal
           modalFor={modalFor}
           setModalFor={setModalFor}

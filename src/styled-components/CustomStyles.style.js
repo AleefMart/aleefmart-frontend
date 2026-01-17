@@ -341,17 +341,17 @@ export const CustomImageContainerStyled = styled(Box)(
     aspect_ratio,
     padding,
   }) => ({
-    //maxWidth:'20rem',
-    display: "inline-flex",
+    display: "block",
     background: "transparent",
     width: width ? width : "100%",
     height: height ? height : "100%",
     minWidth: minwidth,
-    maxWidth: max_width,
+    maxWidth: max_width || "100%",
     padding: padding ? padding : "",
     marginBottom: margin_bottom,
     position: "relative",
-    borderRadius: border_radius ? border_radius : "none",
+    borderRadius: border_radius ? border_radius : 0,
+    overflow: "hidden",
     //cursor: "pointer",
     [theme.breakpoints.down("md")]: {
       height: mdHeight ? mdHeight : "",
@@ -369,6 +369,7 @@ export const CustomImageContainerStyled = styled(Box)(
       objectFit: objectfit ? objectfit : "cover",
       borderRadius: border_radius,
       aspectRatio: aspect_ratio ? aspect_ratio : "",
+      display: "block",
     },
   })
 );
