@@ -119,7 +119,13 @@ const CustomLanguage = ({
       ...values,
       direction: isRTLLanguage(lan?.languageCode) ? "rtl" : "ltr",
     });
-    window.location.reload();
+    
+    // Use router.reload() instead of window.location.reload() to maintain state
+    // or better yet, try to avoid reload if possible
+    setTimeout(() => {
+      window.location.reload();
+    }, 100); // Small delay to ensure settings are saved
+    
     handleClose?.();
 
     // window.location.reload();
