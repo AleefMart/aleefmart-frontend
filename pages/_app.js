@@ -23,6 +23,7 @@ import { useEffect } from "react";
 import useScrollRestoration from "api-manage/hooks/custom-hooks/useSCrollRestoration";
 import CurrencyProvider from "../src/components/currency-selector/CurrencyProvider";
 import CurrencySynchronizer from "../src/components/currency-selector/CurrencySynchronizer";
+import TranslatorProvider from "../src/components/translator/TranslatorProvider";
 
 Router.events.on("routeChangeStart", nProgress.start);
 Router.events.on("routeChangeError", nProgress.done);
@@ -67,6 +68,12 @@ function MyApp(props) {
             {/*<PersistGate loading={null} persistor={persistor}>*/}
             <CurrencyProvider enableLocationDetection={true}>
               <CurrencySynchronizer />
+              <TranslatorProvider 
+                enableTranslator={true}
+                floatingButton={true}
+                position="bottom-right"
+                autoDetect={true}
+              >
               <SettingsProvider>
                 <SettingsConsumer>
                   {(value) => (
@@ -90,6 +97,7 @@ function MyApp(props) {
                   )}
                 </SettingsConsumer>
               </SettingsProvider>
+              </TranslatorProvider>
             </CurrencyProvider>
             {/*</PersistGate>*/}
           </ReduxProvider>

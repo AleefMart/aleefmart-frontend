@@ -4,6 +4,22 @@ import { english } from "./en";
 import { bengali } from "./bn";
 import { arabic } from "./ar";
 import { spain } from "./es";
+import { french } from "./fr";
+import { german } from "./de";
+import { italian } from "./it";
+import { portuguese } from "./pt";
+import { russian } from "./ru";
+import { japanese } from "./ja";
+import { korean } from "./ko";
+import { chinese } from "./zh";
+import { hindi } from "./hi";
+import { urdu } from "./ur";
+import { thai } from "./th";
+import { vietnamese } from "./vi";
+import { indonesian } from "./id";
+import { malay } from "./ms";
+import { turkish } from "./tr";
+import { dutch } from "./nl";
 
 // the translations
 // (tip move them in a JSON file and import them,
@@ -20,6 +36,54 @@ const resources = {
   },
   ar: {
     translation: arabic,
+  },
+  fr: {
+    translation: french || english, // Fallback to English if not available
+  },
+  de: {
+    translation: german || english,
+  },
+  it: {
+    translation: italian || english,
+  },
+  pt: {
+    translation: portuguese || english,
+  },
+  ru: {
+    translation: russian || english,
+  },
+  ja: {
+    translation: japanese || english,
+  },
+  ko: {
+    translation: korean || english,
+  },
+  zh: {
+    translation: chinese || english,
+  },
+  hi: {
+    translation: hindi || english,
+  },
+  ur: {
+    translation: urdu || english,
+  },
+  th: {
+    translation: thai || english,
+  },
+  vi: {
+    translation: vietnamese || english,
+  },
+  id: {
+    translation: indonesian || english,
+  },
+  ms: {
+    translation: malay || english,
+  },
+  tr: {
+    translation: turkish || english,
+  },
+  nl: {
+    translation: dutch || english,
   },
 };
 
