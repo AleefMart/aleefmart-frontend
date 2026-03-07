@@ -1,19 +1,38 @@
 import { store } from "../redux/store";
+import { convertCurrency } from "../utils/currencyConverter";
 
 export const getAmountWithSign = (amount, needDecimal = true) => {
   const stores = store?.getState();
-  const { configData } = stores?.configData;
+  const { configData, selectedCountry, currencies } = stores?.configData;
+  
+  // Use selected country's currency if available, otherwise use config default
+  const currencySymbol = selectedCountry?.currency_symbol || configData?.currency_symbol;
+  const symbolDirection = configData?.currency_symbol_direction || 'left';
+  
+  // Convert amount if country is selected and currencies are loaded
+  let convertedAmount = amount;
+  if (selectedCountry && currencies && currencies.length > 0) {
+    // Assuming the original amount is in AED (default currency)
+    const fromCurrency = configData?.currency_code || 'AED';
+    const toCurrency = selectedCountry.currency_code;
+    
+    if (fromCurrency !== toCurrency) {
+      convertedAmount = convertCurrency(amount, fromCurrency, toCurrency, currencies);
+    }
+  }
+  
   let newAmount = needDecimal
-    ? ((amount * 100) / 100).toFixed(
+    ? ((convertedAmount * 100) / 100).toFixed(
         Number.parseInt(configData?.digit_after_decimal_point)
       )
-    : (amount * 100) / 100;
-  if (configData?.currency_symbol_direction === "left") {
-    return `${configData?.currency_symbol}${newAmount}`;
-  } else if (configData?.currency_symbol_direction === "right") {
-    return `${newAmount}${configData?.currency_symbol}`;
+    : (convertedAmount * 100) / 100;
+    
+  if (symbolDirection === "left") {
+    return `${currencySymbol}${newAmount}`;
+  } else if (symbolDirection === "right") {
+    return `${newAmount}${currencySymbol}`;
   }
-  return amount;
+  return convertedAmount;
 };
 
 export const getDiscountedAmount = (
