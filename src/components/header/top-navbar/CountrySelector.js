@@ -36,15 +36,60 @@ const CountrySelector = () => {
   const fetchCountries = async () => {
     setLoading(true);
     try {
-      // Use the public API endpoint
-      const response = await MainApi.get('/api/v1/countries');
-      console.log('Countries response:', response);
-      if (response.data) {
-        setCountries(response.data);
-      }
+      // Hardcoded countries for now - will use API later
+      const hardcodedCountries = [
+        {
+          "id": 18,
+          "iso2": "BD",
+          "name": "Bangladesh",
+          "currency_code": "BDT",
+          "currency_symbol": "৳",
+          "flag_url": "https://flagcdn.com/w320/bd.png"
+        },
+        {
+          "id": 102,
+          "iso2": "IN",
+          "name": "India",
+          "currency_code": "INR",
+          "currency_symbol": "₹",
+          "flag_url": "https://flagcdn.com/w320/in.png"
+        },
+        {
+          "id": 167,
+          "iso2": "PK",
+          "name": "Pakistan",
+          "currency_code": "PKR",
+          "currency_symbol": "₨",
+          "flag_url": "https://flagcdn.com/w320/pk.png"
+        },
+        {
+          "id": 234,
+          "iso2": "AE",
+          "name": "United Arab Emirates",
+          "currency_code": "AED",
+          "currency_symbol": "د.إ",
+          "flag_url": "https://flagcdn.com/w320/ae.png"
+        },
+        {
+          "id": 236,
+          "iso2": "US",
+          "name": "United States",
+          "currency_code": "USD",
+          "currency_symbol": "$",
+          "flag_url": "https://flagcdn.com/w320/us.png"
+        }
+      ];
+      
+      setCountries(hardcodedCountries);
+      console.log('Countries loaded (hardcoded):', hardcodedCountries.length);
+      
+      // TODO: Replace with API call later
+      // const response = await MainApi.get('/api/v1/countries');
+      // if (response.data) {
+      //   setCountries(response.data);
+      // }
     } catch (error) {
-      console.error('Error fetching countries:', error);
-      console.error('Error details:', error.response);
+      console.error('Error loading countries:', error);
       toast.error('Failed to load countries');
     } finally {
       setLoading(false);
@@ -53,10 +98,11 @@ const CountrySelector = () => {
 
   const handleCountrySelect = async (country) => {
     try {
-      // Use the public API for switching country
-      await MainApi.post('/api/v1/countries/switch', {
-        country_code: country.iso2
-      });
+      // For now, just update Redux and localStorage
+      // TODO: Add API call later when backend is ready
+      // await MainApi.post('/api/v1/countries/switch', {
+      //   country_code: country.iso2
+      // });
 
       // Update Redux state
       dispatch(setSelectedCountry({
@@ -96,9 +142,11 @@ const CountrySelector = () => {
   }, [dispatch, selectedCountry]);
 
   const currentCountry = selectedCountry || {
-    name: 'UAE',
+    iso2: 'AE',
+    name: 'United Arab Emirates',
     flag_url: 'https://flagcdn.com/w320/ae.png',
-    currency_code: 'AED'
+    currency_code: 'AED',
+    currency_symbol: 'د.إ'
   };
 
   return (
