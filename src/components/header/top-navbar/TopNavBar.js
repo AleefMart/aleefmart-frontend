@@ -2,6 +2,7 @@ import { Box, NoSsr, Stack, useMediaQuery, useTheme } from "@mui/material";
 import React, { useState } from "react";
 import { CustomStackForLoaction } from "../NavBar.style";
 import CustomLanguage from "./language/CustomLanguage";
+import CountrySelector from "./CountrySelector";
 
 import { useSelector } from "react-redux";
 import CallToAdmin from "../../CallToAdmin";
@@ -54,6 +55,7 @@ const TopNavBar = () => {
                     justifyContent="end"
                     alignItems="center"
                   >
+                    <CountrySelector />
                     <CallToAdmin configData={configData} />
                     <CustomLanguage
                       countryCode={countryCode}

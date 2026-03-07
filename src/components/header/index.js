@@ -11,14 +11,16 @@ import { Box } from "@mui/system";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import useGetCurrencies from "api-manage/hooks/react-query/useGetCurrencies";
-import { setCurrencies } from "redux/slices/configData";
+import { useGetCurrentCountry } from "api-manage/hooks/react-query/useGetCountries";
+import { setCurrencies, setSelectedCountry } from "redux/slices/configData";
 import SecondNavBar from "./second-navbar/SecondNavbar";
 import TopNavBar from "./top-navbar/TopNavBar";
 
 const HeaderComponent = () => {
 	const dispatch = useDispatch();
-	const { configData, currencies } = useSelector((state) => state.configData);
+	const { configData, currencies, selectedCountry } = useSelector((state) => state.configData);
 	const { data: currencyData, refetch: currencyRefetch } = useGetCurrencies();
+	const { data: currentCountryData } = useGetCurrentCountry();
 	const theme = useTheme();
 	const isSmall = useMediaQuery(theme.breakpoints.down("md"));
 	const scrolling = useScrollTrigger();
@@ -38,6 +40,24 @@ const HeaderComponent = () => {
 			dispatch(setCurrencies(currencyData));
 		}
 	}, [currencyData, dispatch]);
+
+	// Initialize selected country from API or localStorage
+	useEffect(() => {
+		if (currentCountryData && !selectedCountry) {
+			dispatch(setSelectedCountry(currentCountryData));
+			localStorage.setItem('selected_country', JSON.stringify(currentCountryData));
+		} else if (!selectedCountry) {
+			// Try to load from localStorage
+			const storedCountry = localStorage.getItem('selected_country');
+			if (storedCountry) {
+				try {
+					dispatch(setSelectedCountry(JSON.parse(storedCountry)));
+				} catch (e) {
+					console.error('Failed to parse stored country:', e);
+				}
+			}
+		}
+	}, [currentCountryData, selectedCountry, dispatch]);
 
 	return (
 		<AppBarStyle
