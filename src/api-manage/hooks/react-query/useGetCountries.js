@@ -1,9 +1,9 @@
 import { useQuery } from "react-query";
 import { MainApi } from "../../MainApi";
 
-// Use the same admin API that works for admin panel
+// Use the public API endpoints
 const getCountries = async () => {
-  const { data } = await MainApi.get("/admin/country");
+  const { data } = await MainApi.get("/api/v1/countries");
   return data;
 };
 
@@ -16,7 +16,7 @@ export const useGetCountries = () => {
 };
 
 const getCurrentCountry = async () => {
-  const { data } = await MainApi.get("/admin/country/current");
+  const { data } = await MainApi.get("/api/v1/countries/current");
   return data;
 };
 

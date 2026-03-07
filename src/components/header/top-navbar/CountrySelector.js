@@ -36,13 +36,15 @@ const CountrySelector = () => {
   const fetchCountries = async () => {
     setLoading(true);
     try {
-      // Use the same admin API that works for admin panel
-      const response = await MainApi.get('/admin/country');
+      // Use the public API endpoint
+      const response = await MainApi.get('/api/v1/countries');
+      console.log('Countries response:', response);
       if (response.data) {
         setCountries(response.data);
       }
     } catch (error) {
       console.error('Error fetching countries:', error);
+      console.error('Error details:', error.response);
       toast.error('Failed to load countries');
     } finally {
       setLoading(false);
@@ -51,8 +53,8 @@ const CountrySelector = () => {
 
   const handleCountrySelect = async (country) => {
     try {
-      // Use the same admin API for switching country
-      await MainApi.post('/admin/country/switch', {
+      // Use the public API for switching country
+      await MainApi.post('/api/v1/countries/switch', {
         country_code: country.iso2
       });
 
@@ -95,7 +97,7 @@ const CountrySelector = () => {
 
   const currentCountry = selectedCountry || {
     name: 'UAE',
-    flag_url: '/assets/flags/ae.png',
+    flag_url: 'https://flagcdn.com/w320/ae.png',
     currency_code: 'AED'
   };
 
@@ -126,7 +128,8 @@ const CountrySelector = () => {
             borderRadius: '2px'
           }}
           onError={(e) => {
-            e.target.src = '/assets/flags/default.png';
+            // Fallback to a default flag if image fails to load
+            e.target.src = 'https://flagcdn.com/w320/ae.png';
           }}
         />
         <Typography
@@ -180,7 +183,8 @@ const CountrySelector = () => {
                   borderRadius: '2px'
                 }}
                 onError={(e) => {
-                  e.target.src = '/assets/flags/default.png';
+                  // Fallback to default flag
+                  e.target.src = 'https://flagcdn.com/w320/ae.png';
                 }}
               />
               <Stack>
