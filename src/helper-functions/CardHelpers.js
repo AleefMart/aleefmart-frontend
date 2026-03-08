@@ -12,27 +12,29 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
   // Convert amount if country is selected and currencies are loaded
   let convertedAmount = amount;
   if (selectedCountry && currencies && currencies.length > 0) {
-    // Assuming the original amount is in AED (default currency)
+    // The original amount is in the system's default currency (usually AED)
     const fromCurrency = configData?.currency_code || 'AED';
     const toCurrency = selectedCountry.currency_code;
     
+    // Only convert if currencies are different
     if (fromCurrency !== toCurrency) {
       convertedAmount = convertCurrency(amount, fromCurrency, toCurrency, currencies);
     }
   }
   
+  // Format the converted amount
   let newAmount = needDecimal
     ? ((convertedAmount * 100) / 100).toFixed(
-        Number.parseInt(configData?.digit_after_decimal_point)
+        Number.parseInt(configData?.digit_after_decimal_point || 2)
       )
     : (convertedAmount * 100) / 100;
     
   if (symbolDirection === "left") {
-    return `${currencySymbol}${newAmount}`;
+    return `${currencySymbol} ${newAmount}`;
   } else if (symbolDirection === "right") {
-    return `${newAmount}${currencySymbol}`;
+    return `${newAmount} ${currencySymbol}`;
   }
-  return convertedAmount;
+  return `${currencySymbol} ${newAmount}`;
 };
 
 export const getDiscountedAmount = (

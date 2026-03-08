@@ -42,6 +42,7 @@ import { handleProductValueWithOutDiscount } from "utils/CustomFunctions";
 import useGetGuest from "../../../api-manage/hooks/react-query/guest/useGetGuest";
 import CallToAdmin from "../../CallToAdmin";
 import CustomLanguage from "../top-navbar/language/CustomLanguage";
+import CountrySelector from "../top-navbar/CountrySelector";
 import { SignInButton } from "components/header/NavBar.style";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 
@@ -381,6 +382,8 @@ const SecondNavBar = ({ configData }) => {
               <Cart isLoading={isLoading} />
             )}
 
+          {location && <CountrySelector />}
+
           {token ? (
             <IconButton
               ref={anchorRef}
@@ -424,6 +427,7 @@ const SecondNavBar = ({ configData }) => {
                   justifyContent="end"
                   alignItems="center"
                 >
+                  <CountrySelector />
                   <CallToAdmin configData={configData} />
                   <CustomLanguage
                     countryCode={countryCode}
