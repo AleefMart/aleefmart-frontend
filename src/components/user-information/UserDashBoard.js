@@ -1,6 +1,6 @@
 import { Grid, useTheme } from "@mui/material";
 import React from "react";
-import { getAmountWithSign } from "../../helper-functions/CardHelpers";
+import { getAmountWithSign, convertLoyaltyPoints } from "../../helper-functions/CardHelpers";
 import loyaltyImage from "./asset/loyalty.png";
 import wallet from "./asset/newWallet.png";
 import orderImage from "./asset/order.png";
@@ -53,7 +53,7 @@ const UserDashBoard = ({ data, configData, isLoading }) => {
       <Grid item xs={6} sm={6} md={3}>
         <ProfileStatistics
           isLoading={isLoading}
-          value={data?.loyalty_point}
+          value={convertLoyaltyPoints(data?.loyalty_point)}
           title="loyalty points"
           image={loyaltyImage.src}
           pathname="loyalty-points"

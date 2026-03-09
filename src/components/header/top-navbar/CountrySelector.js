@@ -133,13 +133,95 @@ const CountrySelector = () => {
     }
   };
 
-  // Load selected country from localStorage on mount
+  // Load selected country from localStorage on mount or auto-detect
   useEffect(() => {
     const storedCountry = localStorage.getItem('selected_country');
     if (storedCountry && !selectedCountry) {
       dispatch(setSelectedCountry(JSON.parse(storedCountry)));
+    } else if (!selectedCountry) {
+      // Auto-detect user's country
+      autoDetectCountry();
     }
   }, [dispatch, selectedCountry]);
+
+  const autoDetectCountry = async () => {
+    try {
+      // Try to detect country from IP
+      const response = await fetch('https://ipapi.co/json/');
+      const data = await response.json();
+      const detectedCountryCode = data.country_code; // e.g., "BD", "IN", "PK", "AE", "US"
+      
+      // Check if detected country is in our list
+      const hardcodedCountries = [
+        {
+          "id": 18,
+          "iso2": "BD",
+          "name": "Bangladesh",
+          "currency_code": "BDT",
+          "currency_symbol": "৳",
+          "flag_url": "https://flagcdn.com/w320/bd.png"
+        },
+        {
+          "id": 102,
+          "iso2": "IN",
+          "name": "India",
+          "currency_code": "INR",
+          "currency_symbol": "₹",
+          "flag_url": "https://flagcdn.com/w320/in.png"
+        },
+        {
+          "id": 167,
+          "iso2": "PK",
+          "name": "Pakistan",
+          "currency_code": "PKR",
+          "currency_symbol": "₨",
+          "flag_url": "https://flagcdn.com/w320/pk.png"
+        },
+        {
+          "id": 234,
+          "iso2": "AE",
+          "name": "United Arab Emirates",
+          "currency_code": "AED",
+          "currency_symbol": "د.إ",
+          "flag_url": "https://flagcdn.com/w320/ae.png"
+        },
+        {
+          "id": 236,
+          "iso2": "US",
+          "name": "United States",
+          "currency_code": "USD",
+          "currency_symbol": "$",
+          "flag_url": "https://flagcdn.com/w320/us.png"
+        }
+      ];
+
+      const matchedCountry = hardcodedCountries.find(c => c.iso2 === detectedCountryCode);
+      
+      if (matchedCountry) {
+        // User's country is in our list
+        dispatch(setSelectedCountry(matchedCountry));
+        localStorage.setItem('selected_country', JSON.stringify(matchedCountry));
+      } else {
+        // Default to UAE if country not in list
+        const uaeCountry = hardcodedCountries.find(c => c.iso2 === 'AE');
+        dispatch(setSelectedCountry(uaeCountry));
+        localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
+      }
+    } catch (error) {
+      console.error('Error detecting country:', error);
+      // Default to UAE on error
+      const uaeCountry = {
+        "id": 234,
+        "iso2": "AE",
+        "name": "United Arab Emirates",
+        "currency_code": "AED",
+        "currency_symbol": "د.إ",
+        "flag_url": "https://flagcdn.com/w320/ae.png"
+      };
+      dispatch(setSelectedCountry(uaeCountry));
+      localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
+    }
+  };
 
   const currentCountry = selectedCountry || {
     iso2: 'AE',

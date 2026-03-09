@@ -41,7 +41,7 @@ const HeaderComponent = () => {
 		}
 	}, [currencyData, dispatch]);
 
-	// Initialize selected country from API or localStorage
+	// Initialize selected country from API or localStorage or auto-detect
 	useEffect(() => {
 		if (currentCountryData && !selectedCountry) {
 			dispatch(setSelectedCountry(currentCountryData));
@@ -56,23 +56,9 @@ const HeaderComponent = () => {
 					console.error('Failed to parse stored country:', e);
 				}
 			}
+			// Note: Auto-detection is handled in CountrySelector component
 		}
 	}, [currentCountryData, selectedCountry, dispatch]);
-
-	// Add hardcoded exchange rates if currencies are not loaded
-	useEffect(() => {
-		if (!currencies || currencies.length === 0) {
-			// Hardcoded exchange rates (relative to AED = 1)
-			const hardcodedCurrencies = [
-				{ currency_code: 'AED', currency_symbol: 'د.إ', exchange_rate: 1, decimal_places: 2 },
-				{ currency_code: 'BDT', currency_symbol: '৳', exchange_rate: 29.5, decimal_places: 2 },
-				{ currency_code: 'INR', currency_symbol: '₹', exchange_rate: 22.5, decimal_places: 2 },
-				{ currency_code: 'PKR', currency_symbol: '₨', exchange_rate: 75.8, decimal_places: 2 },
-				{ currency_code: 'USD', currency_symbol: '$', exchange_rate: 0.27, decimal_places: 2 }
-			];
-			dispatch(setCurrencies(hardcodedCurrencies));
-		}
-	}, [currencies, dispatch]);
 
 	return (
 		<AppBarStyle

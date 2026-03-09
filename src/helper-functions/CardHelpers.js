@@ -37,6 +37,31 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
   return `${currencySymbol} ${newAmount}`;
 };
 
+/**
+ * Convert loyalty points based on exchange rate
+ * Points are converted like currency amounts
+ */
+export const convertLoyaltyPoints = (points) => {
+  const stores = store?.getState();
+  const { configData, selectedCountry, currencies } = stores?.configData;
+  
+  // If no country selected or no currencies, return original points
+  if (!selectedCountry || !currencies || currencies.length === 0) {
+    return Math.round(points);
+  }
+  
+  const fromCurrency = configData?.currency_code || 'AED';
+  const toCurrency = selectedCountry.currency_code;
+  
+  // Only convert if currencies are different
+  if (fromCurrency !== toCurrency) {
+    const convertedPoints = convertCurrency(points, fromCurrency, toCurrency, currencies);
+    return Math.round(convertedPoints);
+  }
+  
+  return Math.round(points);
+};
+
 export const getDiscountedAmount = (
   price,
   discount,
