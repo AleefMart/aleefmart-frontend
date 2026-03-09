@@ -10,7 +10,6 @@ import {
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSelectedCountry } from '../../../redux/slices/configData';
-import { MainApi } from '../../../api-manage/MainApi';
 import toast from 'react-hot-toast';
 
 const CountrySelector = () => {
@@ -136,17 +135,27 @@ const CountrySelector = () => {
   // Load selected country from localStorage on mount or auto-detect
   useEffect(() => {
     const initializeCountry = async () => {
+      console.log('🚀 Initializing country selector...');
+      console.log('Current selectedCountry from Redux:', selectedCountry);
+      
       const storedCountry = localStorage.getItem('selected_country');
+      console.log('Stored country in localStorage:', storedCountry);
+      
       if (storedCountry && !selectedCountry) {
         try {
-          dispatch(setSelectedCountry(JSON.parse(storedCountry)));
+          const parsed = JSON.parse(storedCountry);
+          console.log('✅ Loading country from localStorage:', parsed);
+          dispatch(setSelectedCountry(parsed));
         } catch (e) {
-          console.error('Failed to parse stored country:', e);
+          console.error('❌ Failed to parse stored country:', e);
           await autoDetectCountry();
         }
       } else if (!selectedCountry) {
+        console.log('🔍 No stored country, starting auto-detection...');
         // Auto-detect user's country
         await autoDetectCountry();
+      } else {
+        console.log('✅ Country already set in Redux:', selectedCountry);
       }
     };
     
@@ -197,32 +206,55 @@ const CountrySelector = () => {
       }
     ];
 
-    try {
-      // Try to detect country from IP
-      const response = await fetch('https://ipapi.co/json/');
-      const data = await response.json();
-      const detectedCountryCode = data.country_code; // e.g., "BD", "IN", "PK", "AE", "US"
-      
-      console.log('Detected country:', detectedCountryCode);
+    console.log('🌍 Starting country auto-detection...');
 
-      const matchedCountry = hardcodedCountries.find(c => c.iso2 === detectedCountryCode);
+    try {
+      let detectedCountryCode = null;
       
-      if (matchedCountry) {
-        // User's country is in our list
-        console.log('Setting detected country:', matchedCountry.name);
-        dispatch(setSelectedCountry(matchedCountry));
-        localStorage.setItem('selected_country', JSON.stringify(matchedCountry));
-      } else {
-        // Default to UAE if country not in list
-        console.log('Country not in list, defaulting to UAE');
-        const uaeCountry = hardcodedCountries.find(c => c.iso2 === 'AE');
-        dispatch(setSelectedCountry(uaeCountry));
-        localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
+      // Use ip-api.com (no CORS issues, free, no API key needed)
+      try {
+        console.log('📡 Trying ip-api.com...');
+        const response = await fetch('http://ip-api.com/json/', {
+          method: 'GET'
+        });
+        if (response.ok) {
+          const data = await response.json();
+          detectedCountryCode = data.countryCode;
+          console.log('✅ Country detected from ip-api.com:', detectedCountryCode, data);
+        }
+      } catch (e) {
+        console.log('❌ ip-api.com failed:', e.message);
       }
+
+      if (detectedCountryCode) {
+        console.log('🔍 Looking for country:', detectedCountryCode, 'in our list');
+        const matchedCountry = hardcodedCountries.find(c => c.iso2 === detectedCountryCode);
+        
+        if (matchedCountry) {
+          console.log('✅ Matched country found:', matchedCountry.name, matchedCountry);
+          dispatch(setSelectedCountry(matchedCountry));
+          localStorage.setItem('selected_country', JSON.stringify(matchedCountry));
+          return;
+        } else {
+          console.log('⚠️ Detected country not in our list:', detectedCountryCode);
+          console.log('Available countries:', hardcodedCountries.map(c => c.iso2).join(', '));
+        }
+      } else {
+        console.log('⚠️ No country detected from API');
+      }
+      
+      // Default to UAE if detection failed or country not in list
+      console.log('ℹ️ Defaulting to UAE');
+      const uaeCountry = hardcodedCountries.find(c => c.iso2 === 'AE');
+      console.log('🇦🇪 Setting UAE as default:', uaeCountry);
+      dispatch(setSelectedCountry(uaeCountry));
+      localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
+      
     } catch (error) {
-      console.error('Error detecting country:', error);
+      console.error('❌ Error in auto-detection:', error);
       // Default to UAE on error
       const uaeCountry = hardcodedCountries.find(c => c.iso2 === 'AE');
+      console.log('🇦🇪 Setting UAE as default (error fallback):', uaeCountry);
       dispatch(setSelectedCountry(uaeCountry));
       localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
     }

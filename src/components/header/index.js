@@ -32,11 +32,15 @@ const HeaderComponent = () => {
 	}
 	useEffect(() => {
 		if (!currencies?.length) {
+			console.log('📊 Currencies not loaded, fetching...');
 			currencyRefetch();
+		} else {
+			console.log('✅ Currencies already loaded:', currencies.length, 'currencies');
 		}
 	}, [currencyRefetch, currencies?.length]);
 	useEffect(() => {
 		if (currencyData) {
+			console.log('💱 Currency data received from API:', currencyData);
 			dispatch(setCurrencies(currencyData));
 		}
 	}, [currencyData, dispatch]);

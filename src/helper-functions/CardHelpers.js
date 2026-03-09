@@ -10,6 +10,14 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
   const stores = store?.getState();
   const { configData, selectedCountry, currencies } = stores?.configData;
   
+  console.log('💰 getAmountWithSign DEBUG:', {
+    originalAmount: amount,
+    selectedCountry: selectedCountry?.name,
+    selectedCurrency: selectedCountry?.currency_code,
+    currenciesLoaded: currencies?.length || 0,
+    configCurrency: configData?.currency_code
+  });
+  
   // Use selected country's currency if available, otherwise use config default
   const currencySymbol = selectedCountry?.currency_symbol || configData?.currency_symbol || '';
   const symbolDirection = configData?.currency_symbol_direction || 'left';
@@ -22,14 +30,36 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
       const fromCurrency = configData?.currency_code || 'AED';
       const toCurrency = selectedCountry.currency_code;
       
+      console.log('🔄 Converting:', {
+        from: fromCurrency,
+        to: toCurrency,
+        amount: amount,
+        currenciesAvailable: currencies.map(c => c.currency_code)
+      });
+      
       // Only convert if currencies are different
       if (fromCurrency !== toCurrency) {
         convertedAmount = convertCurrency(amount, fromCurrency, toCurrency, currencies);
+        console.log('✅ Converted:', {
+          original: amount,
+          converted: convertedAmount,
+          from: fromCurrency,
+          to: toCurrency
+        });
+      } else {
+        console.log('⏭️ Same currency, no conversion needed');
       }
     } catch (error) {
-      console.error('Error converting currency:', error);
+      console.error('❌ Error converting currency:', error);
       convertedAmount = amount;
     }
+  } else {
+    console.log('⚠️ Conversion skipped:', {
+      hasSelectedCountry: !!selectedCountry,
+      hasCurrencies: !!currencies,
+      isArray: Array.isArray(currencies),
+      currenciesLength: currencies?.length
+    });
   }
   
   // Format the converted amount
@@ -38,6 +68,13 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
         Number.parseInt(configData?.digit_after_decimal_point || 2)
       )
     : Math.round((convertedAmount * 100) / 100);
+    
+  console.log('💵 Final formatted:', {
+    convertedAmount,
+    formattedAmount: newAmount,
+    symbol: currencySymbol,
+    direction: symbolDirection
+  });
     
   if (symbolDirection === "left") {
     return `${currencySymbol} ${newAmount}`;

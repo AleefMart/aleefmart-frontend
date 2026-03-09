@@ -19,7 +19,13 @@ export const convertCurrency = (amount, fromCurrency, toCurrency, currencies) =>
   }
   
   if (!fromCurrency || !toCurrency || !currencies || !Array.isArray(currencies)) {
-    console.warn('Missing parameters for currency conversion');
+    console.warn('⚠️ Missing parameters for currency conversion:', {
+      hasFromCurrency: !!fromCurrency,
+      hasToCurrency: !!toCurrency,
+      hasCurrencies: !!currencies,
+      isArray: Array.isArray(currencies),
+      currenciesLength: currencies?.length
+    });
     return amount;
   }
 
@@ -28,17 +34,34 @@ export const convertCurrency = (amount, fromCurrency, toCurrency, currencies) =>
     return amount;
   }
 
+  console.log('🔍 Looking for currencies:', {
+    from: fromCurrency,
+    to: toCurrency,
+    availableCurrencies: currencies.map(c => ({
+      code: c.currency_code,
+      rate: c.exchange_rate
+    }))
+  });
+
   // Find exchange rates
   const fromCurrencyData = currencies.find(c => c.currency_code === fromCurrency);
   const toCurrencyData = currencies.find(c => c.currency_code === toCurrency);
 
   if (!fromCurrencyData || !toCurrencyData) {
-    console.warn('Currency data not found for conversion:', fromCurrency, toCurrency);
+    console.warn('❌ Currency data not found for conversion:', {
+      fromCurrency,
+      toCurrency,
+      fromFound: !!fromCurrencyData,
+      toFound: !!toCurrencyData
+    });
     return amount;
   }
 
   if (!fromCurrencyData.exchange_rate || !toCurrencyData.exchange_rate) {
-    console.warn('Exchange rate missing');
+    console.warn('❌ Exchange rate missing:', {
+      fromRate: fromCurrencyData.exchange_rate,
+      toRate: toCurrencyData.exchange_rate
+    });
     return amount;
   }
 
@@ -46,6 +69,16 @@ export const convertCurrency = (amount, fromCurrency, toCurrency, currencies) =>
   // Same formula as admin: (amount / fromRate) * toRate
   const baseAmount = amount / fromCurrencyData.exchange_rate;
   const convertedAmount = baseAmount * toCurrencyData.exchange_rate;
+
+  console.log('✅ Conversion successful:', {
+    originalAmount: amount,
+    fromCurrency,
+    fromRate: fromCurrencyData.exchange_rate,
+    baseAmount,
+    toCurrency,
+    toRate: toCurrencyData.exchange_rate,
+    convertedAmount
+  });
 
   return convertedAmount;
 };
