@@ -2,23 +2,33 @@ import { store } from "../redux/store";
 import { convertCurrency } from "../utils/currencyConverter";
 
 export const getAmountWithSign = (amount, needDecimal = true) => {
+  // Safety check
+  if (amount === null || amount === undefined || isNaN(amount)) {
+    return '0';
+  }
+
   const stores = store?.getState();
   const { configData, selectedCountry, currencies } = stores?.configData;
   
   // Use selected country's currency if available, otherwise use config default
-  const currencySymbol = selectedCountry?.currency_symbol || configData?.currency_symbol;
+  const currencySymbol = selectedCountry?.currency_symbol || configData?.currency_symbol || '';
   const symbolDirection = configData?.currency_symbol_direction || 'left';
   
   // Convert amount if country is selected and currencies are loaded
   let convertedAmount = amount;
-  if (selectedCountry && currencies && currencies.length > 0) {
-    // The original amount is in the system's default currency (usually AED)
-    const fromCurrency = configData?.currency_code || 'AED';
-    const toCurrency = selectedCountry.currency_code;
-    
-    // Only convert if currencies are different
-    if (fromCurrency !== toCurrency) {
-      convertedAmount = convertCurrency(amount, fromCurrency, toCurrency, currencies);
+  if (selectedCountry && currencies && Array.isArray(currencies) && currencies.length > 0) {
+    try {
+      // The original amount is in the system's default currency (usually AED)
+      const fromCurrency = configData?.currency_code || 'AED';
+      const toCurrency = selectedCountry.currency_code;
+      
+      // Only convert if currencies are different
+      if (fromCurrency !== toCurrency) {
+        convertedAmount = convertCurrency(amount, fromCurrency, toCurrency, currencies);
+      }
+    } catch (error) {
+      console.error('Error converting currency:', error);
+      convertedAmount = amount;
     }
   }
   
@@ -27,7 +37,7 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
     ? ((convertedAmount * 100) / 100).toFixed(
         Number.parseInt(configData?.digit_after_decimal_point || 2)
       )
-    : (convertedAmount * 100) / 100;
+    : Math.round((convertedAmount * 100) / 100);
     
   if (symbolDirection === "left") {
     return `${currencySymbol} ${newAmount}`;
@@ -42,21 +52,30 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
  * Points are converted like currency amounts
  */
 export const convertLoyaltyPoints = (points) => {
+  // Safety check
+  if (points === null || points === undefined || isNaN(points)) {
+    return 0;
+  }
+
   const stores = store?.getState();
   const { configData, selectedCountry, currencies } = stores?.configData;
   
   // If no country selected or no currencies, return original points
-  if (!selectedCountry || !currencies || currencies.length === 0) {
+  if (!selectedCountry || !currencies || !Array.isArray(currencies) || currencies.length === 0) {
     return Math.round(points);
   }
   
-  const fromCurrency = configData?.currency_code || 'AED';
-  const toCurrency = selectedCountry.currency_code;
-  
-  // Only convert if currencies are different
-  if (fromCurrency !== toCurrency) {
-    const convertedPoints = convertCurrency(points, fromCurrency, toCurrency, currencies);
-    return Math.round(convertedPoints);
+  try {
+    const fromCurrency = configData?.currency_code || 'AED';
+    const toCurrency = selectedCountry.currency_code;
+    
+    // Only convert if currencies are different
+    if (fromCurrency !== toCurrency) {
+      const convertedPoints = convertCurrency(points, fromCurrency, toCurrency, currencies);
+      return Math.round(convertedPoints);
+    }
+  } catch (error) {
+    console.error('Error converting loyalty points:', error);
   }
   
   return Math.round(points);

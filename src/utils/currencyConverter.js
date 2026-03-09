@@ -13,7 +13,13 @@
  * @returns {number} - Converted amount
  */
 export const convertCurrency = (amount, fromCurrency, toCurrency, currencies) => {
-  if (!amount || !fromCurrency || !toCurrency || !currencies) {
+  // Safety checks
+  if (!amount || amount === 0) {
+    return 0;
+  }
+  
+  if (!fromCurrency || !toCurrency || !currencies || !Array.isArray(currencies)) {
+    console.warn('Missing parameters for currency conversion');
     return amount;
   }
 
@@ -27,11 +33,16 @@ export const convertCurrency = (amount, fromCurrency, toCurrency, currencies) =>
   const toCurrencyData = currencies.find(c => c.currency_code === toCurrency);
 
   if (!fromCurrencyData || !toCurrencyData) {
-    console.warn('Currency data not found for conversion');
+    console.warn('Currency data not found for conversion:', fromCurrency, toCurrency);
     return amount;
   }
 
-  // Convert: amount → base currency (AED) → target currency
+  if (!fromCurrencyData.exchange_rate || !toCurrencyData.exchange_rate) {
+    console.warn('Exchange rate missing');
+    return amount;
+  }
+
+  // Convert: amount → base currency (USD) → target currency
   // Same formula as admin: (amount / fromRate) * toRate
   const baseAmount = amount / fromCurrencyData.exchange_rate;
   const convertedAmount = baseAmount * toCurrencyData.exchange_rate;
