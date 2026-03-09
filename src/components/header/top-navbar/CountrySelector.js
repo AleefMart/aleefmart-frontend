@@ -308,9 +308,9 @@ const CountrySelector = () => {
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: 1,
+          gap: { xs: 0.5, sm: 1 },
           cursor: 'pointer',
-          padding: '4px 8px',
+          padding: { xs: '2px 4px', sm: '4px 8px' },
           borderRadius: '4px',
           transition: 'background-color 0.2s',
           '&:hover': {
@@ -335,9 +335,10 @@ const CountrySelector = () => {
         <Typography
           variant="body2"
           sx={{
-            fontSize: '14px',
+            fontSize: { xs: '12px', sm: '14px' },
             fontWeight: 500,
-            color: 'text.primary'
+            color: 'text.primary',
+            display: { xs: 'none', sm: 'block' }
           }}
         >
           {currentCountry.name}

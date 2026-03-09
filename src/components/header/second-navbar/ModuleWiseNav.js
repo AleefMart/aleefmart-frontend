@@ -13,6 +13,7 @@ import {
 import CustomImageContainer from "../../CustomImageContainer";
 import AddressReselect from "../top-navbar/address-reselect/AddressReselect";
 import DrawerMenu from "../top-navbar/drawer-menu/DrawerMenu";
+import CountrySelector from "../top-navbar/CountrySelector";
 
 const ModuleWiseNav = (props) => {
   const {
@@ -66,7 +67,9 @@ const ModuleWiseNav = (props) => {
       direction="row"
       justifyContent="flex-end"
       alignItems="center"
+      spacing={1}
     >
+      <CountrySelector />
       <Avatar
         src={profileImageUrl}
         sx={{ width: 18, height: 18, cursor: "pointer" }}

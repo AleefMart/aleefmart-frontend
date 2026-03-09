@@ -81,7 +81,8 @@ const TopNavBar = () => {
                   <Stack alignItems="center" justifyContent="center">
                     <LogoSide width="126px" configData={configData} />
                   </Stack>
-                  <Stack>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <CountrySelector />
                     <DrawerMenu
                       openDrawer={openDrawer}
                       setOpenDrawer={setOpenDrawer}

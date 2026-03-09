@@ -382,7 +382,7 @@ const SecondNavBar = ({ configData }) => {
               <Cart isLoading={isLoading} />
             )}
 
-          {location && <CountrySelector />}
+          <CountrySelector />
 
           {token ? (
             <IconButton
