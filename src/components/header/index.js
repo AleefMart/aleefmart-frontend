@@ -42,8 +42,22 @@ const HeaderComponent = () => {
 		if (currencyData) {
 			console.log('💱 Currency data received from API:', currencyData);
 			dispatch(setCurrencies(currencyData));
+			
+			// Update selected country with exchange rate if it doesn't have one
+			if (selectedCountry && !selectedCountry.exchange_rate && currencyData.length > 0) {
+				const currencyInfo = currencyData.find(c => c.currency_code === selectedCountry.currency_code);
+				if (currencyInfo && currencyInfo.exchange_rate) {
+					console.log('🔄 Updating selected country with exchange rate:', currencyInfo.exchange_rate);
+					const updatedCountry = {
+						...selectedCountry,
+						exchange_rate: currencyInfo.exchange_rate
+					};
+					dispatch(setSelectedCountry(updatedCountry));
+					localStorage.setItem('selected_country', JSON.stringify(updatedCountry));
+				}
+			}
 		}
-	}, [currencyData, dispatch]);
+	}, [currencyData, dispatch, selectedCountry]);
 
 	// Initialize selected country from API or localStorage or auto-detect
 	useEffect(() => {

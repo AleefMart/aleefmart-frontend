@@ -14,37 +14,54 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
     originalAmount: amount,
     selectedCountry: selectedCountry?.name,
     selectedCurrency: selectedCountry?.currency_code,
-    currenciesLoaded: currencies?.length || 0,
-    configCurrency: configData?.currency_code
+    exchangeRate: selectedCountry?.exchange_rate,
+    configCurrency: configData?.currency_code,
+    currenciesLoaded: currencies?.length || 0
   });
   
   // Use selected country's currency if available, otherwise use config default
   const currencySymbol = selectedCountry?.currency_symbol || configData?.currency_symbol || '';
   const symbolDirection = configData?.currency_symbol_direction || 'left';
   
-  // Convert amount if country is selected and currencies are loaded
+  // Convert amount if country is selected and has exchange rate
   let convertedAmount = amount;
-  if (selectedCountry && currencies && Array.isArray(currencies) && currencies.length > 0) {
+  if (selectedCountry && selectedCountry.exchange_rate) {
     try {
-      // The original amount is in the system's default currency (usually AED)
-      const fromCurrency = configData?.currency_code || 'AED';
-      const toCurrency = selectedCountry.currency_code;
+      // The original amount is in the system's default currency (AED)
+      const defaultCurrency = configData?.currency_code || 'AED';
+      const targetCurrency = selectedCountry.currency_code;
       
       console.log('🔄 Converting:', {
-        from: fromCurrency,
-        to: toCurrency,
+        from: defaultCurrency,
+        to: targetCurrency,
         amount: amount,
-        currenciesAvailable: currencies.map(c => c.currency_code)
+        targetExchangeRate: selectedCountry.exchange_rate
       });
       
       // Only convert if currencies are different
-      if (fromCurrency !== toCurrency) {
-        convertedAmount = convertCurrency(amount, fromCurrency, toCurrency, currencies);
+      if (defaultCurrency !== targetCurrency) {
+        // Get default currency (AED) exchange rate from currencies array
+        let defaultRate = 3.67; // Fallback AED to USD rate
+        if (currencies && Array.isArray(currencies) && currencies.length > 0) {
+          const defaultCurrencyData = currencies.find(c => c.currency_code === defaultCurrency);
+          if (defaultCurrencyData && defaultCurrencyData.exchange_rate) {
+            defaultRate = defaultCurrencyData.exchange_rate;
+          }
+        }
+        
+        // Convert: AED → USD → Target Currency
+        // Formula: (amount / defaultRate) * targetRate
+        const amountInUSD = amount / defaultRate;
+        convertedAmount = amountInUSD * selectedCountry.exchange_rate;
+        
         console.log('✅ Converted:', {
           original: amount,
+          defaultRate: defaultRate,
+          amountInUSD: amountInUSD,
+          targetRate: selectedCountry.exchange_rate,
           converted: convertedAmount,
-          from: fromCurrency,
-          to: toCurrency
+          from: defaultCurrency,
+          to: targetCurrency
         });
       } else {
         console.log('⏭️ Same currency, no conversion needed');
@@ -56,9 +73,7 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
   } else {
     console.log('⚠️ Conversion skipped:', {
       hasSelectedCountry: !!selectedCountry,
-      hasCurrencies: !!currencies,
-      isArray: Array.isArray(currencies),
-      currenciesLength: currencies?.length
+      hasExchangeRate: !!selectedCountry?.exchange_rate
     });
   }
   
@@ -97,18 +112,39 @@ export const convertLoyaltyPoints = (points) => {
   const stores = store?.getState();
   const { configData, selectedCountry, currencies } = stores?.configData;
   
-  // If no country selected or no currencies, return original points
-  if (!selectedCountry || !currencies || !Array.isArray(currencies) || currencies.length === 0) {
+  // If no country selected or no exchange rate, return original points
+  if (!selectedCountry || !selectedCountry.exchange_rate) {
     return Math.round(points);
   }
   
   try {
-    const fromCurrency = configData?.currency_code || 'AED';
-    const toCurrency = selectedCountry.currency_code;
+    const defaultCurrency = configData?.currency_code || 'AED';
+    const targetCurrency = selectedCountry.currency_code;
     
     // Only convert if currencies are different
-    if (fromCurrency !== toCurrency) {
-      const convertedPoints = convertCurrency(points, fromCurrency, toCurrency, currencies);
+    if (defaultCurrency !== targetCurrency) {
+      // Get default currency (AED) exchange rate from currencies array
+      let defaultRate = 3.67; // Fallback AED to USD rate
+      if (currencies && Array.isArray(currencies) && currencies.length > 0) {
+        const defaultCurrencyData = currencies.find(c => c.currency_code === defaultCurrency);
+        if (defaultCurrencyData && defaultCurrencyData.exchange_rate) {
+          defaultRate = defaultCurrencyData.exchange_rate;
+        }
+      }
+      
+      // Convert: AED → USD → Target Currency
+      const pointsInUSD = points / defaultRate;
+      const convertedPoints = pointsInUSD * selectedCountry.exchange_rate;
+      
+      console.log('🎯 Loyalty points converted:', {
+        original: points,
+        converted: Math.round(convertedPoints),
+        from: defaultCurrency,
+        to: targetCurrency,
+        defaultRate,
+        targetRate: selectedCountry.exchange_rate
+      });
+      
       return Math.round(convertedPoints);
     }
   } catch (error) {

@@ -10,6 +10,7 @@ import {
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSelectedCountry } from '../../../redux/slices/configData';
+import { store } from '../../../redux/store';
 import toast from 'react-hot-toast';
 
 const CountrySelector = () => {
@@ -97,29 +98,39 @@ const CountrySelector = () => {
 
   const handleCountrySelect = async (country) => {
     try {
-      // For now, just update Redux and localStorage
-      // TODO: Add API call later when backend is ready
-      // await MainApi.post('/api/v1/countries/switch', {
-      //   country_code: country.iso2
-      // });
+      console.log('🔄 Switching to country:', country);
+      
+      // Get exchange rate from currencies in Redux
+      const stores = store?.getState();
+      const { currencies } = stores?.configData;
+      
+      let exchangeRate = 1;
+      if (currencies && Array.isArray(currencies) && currencies.length > 0) {
+        const currencyData = currencies.find(c => c.currency_code === country.currency_code);
+        if (currencyData && currencyData.exchange_rate) {
+          exchangeRate = currencyData.exchange_rate;
+          console.log('✅ Found exchange rate for', country.currency_code, ':', exchangeRate);
+        } else {
+          console.warn('⚠️ Exchange rate not found for', country.currency_code);
+        }
+      }
+
+      const countryWithRate = {
+        iso2: country.iso2,
+        name: country.name,
+        flag_url: country.flag_url,
+        currency_code: country.currency_code,
+        currency_symbol: country.currency_symbol,
+        exchange_rate: exchangeRate
+      };
+
+      console.log('💾 Saving country with exchange rate:', countryWithRate);
 
       // Update Redux state
-      dispatch(setSelectedCountry({
-        iso2: country.iso2,
-        name: country.name,
-        flag_url: country.flag_url,
-        currency_code: country.currency_code,
-        currency_symbol: country.currency_symbol
-      }));
+      dispatch(setSelectedCountry(countryWithRate));
 
       // Store in localStorage for persistence
-      localStorage.setItem('selected_country', JSON.stringify({
-        iso2: country.iso2,
-        name: country.name,
-        flag_url: country.flag_url,
-        currency_code: country.currency_code,
-        currency_symbol: country.currency_symbol
-      }));
+      localStorage.setItem('selected_country', JSON.stringify(countryWithRate));
 
       toast.success(`Switched to ${country.name}`);
       handleClose();
@@ -127,7 +138,7 @@ const CountrySelector = () => {
       // Reload page to apply currency changes
       window.location.reload();
     } catch (error) {
-      console.error('Error switching country:', error);
+      console.error('❌ Error switching country:', error);
       toast.error('Failed to switch country');
     }
   };
@@ -226,15 +237,15 @@ const CountrySelector = () => {
         console.log('❌ ip-api.com failed:', e.message);
       }
 
+      let selectedCountryData = null;
+
       if (detectedCountryCode) {
         console.log('🔍 Looking for country:', detectedCountryCode, 'in our list');
         const matchedCountry = hardcodedCountries.find(c => c.iso2 === detectedCountryCode);
         
         if (matchedCountry) {
           console.log('✅ Matched country found:', matchedCountry.name, matchedCountry);
-          dispatch(setSelectedCountry(matchedCountry));
-          localStorage.setItem('selected_country', JSON.stringify(matchedCountry));
-          return;
+          selectedCountryData = matchedCountry;
         } else {
           console.log('⚠️ Detected country not in our list:', detectedCountryCode);
           console.log('Available countries:', hardcodedCountries.map(c => c.iso2).join(', '));
@@ -244,19 +255,41 @@ const CountrySelector = () => {
       }
       
       // Default to UAE if detection failed or country not in list
-      console.log('ℹ️ Defaulting to UAE');
-      const uaeCountry = hardcodedCountries.find(c => c.iso2 === 'AE');
-      console.log('🇦🇪 Setting UAE as default:', uaeCountry);
-      dispatch(setSelectedCountry(uaeCountry));
-      localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
+      if (!selectedCountryData) {
+        console.log('ℹ️ Defaulting to UAE');
+        selectedCountryData = hardcodedCountries.find(c => c.iso2 === 'AE');
+      }
+
+      // Get exchange rate from currencies
+      const stores = store?.getState();
+      const { currencies } = stores?.configData;
+      
+      let exchangeRate = 1;
+      if (currencies && Array.isArray(currencies) && currencies.length > 0) {
+        const currencyData = currencies.find(c => c.currency_code === selectedCountryData.currency_code);
+        if (currencyData && currencyData.exchange_rate) {
+          exchangeRate = currencyData.exchange_rate;
+          console.log('✅ Found exchange rate for', selectedCountryData.currency_code, ':', exchangeRate);
+        }
+      }
+
+      const countryWithRate = {
+        ...selectedCountryData,
+        exchange_rate: exchangeRate
+      };
+
+      console.log('🇦🇪 Setting country with exchange rate:', countryWithRate);
+      dispatch(setSelectedCountry(countryWithRate));
+      localStorage.setItem('selected_country', JSON.stringify(countryWithRate));
       
     } catch (error) {
       console.error('❌ Error in auto-detection:', error);
       // Default to UAE on error
       const uaeCountry = hardcodedCountries.find(c => c.iso2 === 'AE');
-      console.log('🇦🇪 Setting UAE as default (error fallback):', uaeCountry);
-      dispatch(setSelectedCountry(uaeCountry));
-      localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
+      const countryWithRate = { ...uaeCountry, exchange_rate: 1 };
+      console.log('🇦🇪 Setting UAE as default (error fallback):', countryWithRate);
+      dispatch(setSelectedCountry(countryWithRate));
+      localStorage.setItem('selected_country', JSON.stringify(countryWithRate));
     }
   };
 
