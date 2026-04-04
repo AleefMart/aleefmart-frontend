@@ -22,7 +22,7 @@ import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import SimpleBar from "simplebar-react";
 import { data_limit } from "../../api-manage/ApiRoutes";
-import { getAmountWithSign } from "../../helper-functions/CardHelpers";
+import { getAmountWithSign, convertLoyaltyPoints } from "../../helper-functions/CardHelpers";
 import CustomDivider from "../CustomDivider";
 import DotSpin from "../DotSpin";
 import CustomEmptyResult from "../custom-empty-result";
@@ -227,9 +227,9 @@ const TransactionHistory = (props) => {
                         >
                                   {item?.status == 0 ? "HOLD " : (item?.debit ? "- " : "+ ")}
                           {page == "loyalty"
-                                      ? item?.debit > 0 
+                                      ? convertLoyaltyPoints(item?.debit > 0 
                               ? item?.debit
-                              : item?.credit
+                              : item?.credit)
                             : getAmountWithSign(
                                 item?.debit > 0 
                                   ? item?.debit

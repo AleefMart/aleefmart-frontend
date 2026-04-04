@@ -25,6 +25,7 @@ import useGetProfile from 'api-manage/hooks/react-query/profile/useGetProfile';
 import useGetAffiliateLinkList from 'api-manage/hooks/react-query/affiliate-program/useGetAffiliateLinkList';
 import GenerateLink from './GenerateLink';
 import UpgradeAccount from 'components/upgrade-account';
+import LoyaltyModal from '../loyalty-points/loyalty-modal';
 
 const AffiliateProgram = (props) => {
 

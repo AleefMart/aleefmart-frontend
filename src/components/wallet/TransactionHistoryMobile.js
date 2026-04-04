@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { data_limit } from "../../api-manage/ApiRoutes";
-import { getAmountWithSign } from "../../helper-functions/CardHelpers";
+import { getAmountWithSign, convertLoyaltyPoints } from "../../helper-functions/CardHelpers";
 import { CustomStackFullWidth } from "../../styled-components/CustomStyles.style";
 import DotSpin from "../DotSpin";
 import CustomEmptyResult from "../custom-empty-result";
@@ -99,9 +99,9 @@ const TransactionHistoryMobile = ({
                 >
                           {item?.debit > 0 ? "-" : "+"}
                   {page === "loyalty"
-                              ? item?.debit > 0 
+                              ? convertLoyaltyPoints(item?.debit > 0 
                       ? item?.debit
-                      : item?.credit
+                      : item?.credit)
                     : getAmountWithSign(
                         item?.debit > 0 
                           ? item?.debit

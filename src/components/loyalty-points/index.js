@@ -24,6 +24,7 @@ import TransactionHistoryMobile from "../wallet/TransactionHistoryMobile";
 import WalletBoxComponent from "../wallet/WalletBoxComponent";
 import trophy from "./assets/loyaltyimg.png";
 import LoyaltyModal from "./loyalty-modal";
+import { convertLoyaltyPoints } from "../../helper-functions/CardHelpers";
 
 const LoyaltyPoints = (props) => {
 	const { configData } = props;
@@ -103,7 +104,7 @@ const LoyaltyPoints = (props) => {
 							</Stack>
 						)}
 						<WalletBoxComponent
-							balance={userData?.loyalty_point}
+							balance={convertLoyaltyPoints(userData?.loyalty_point)}
 							title={t("Total points")}
 							image={trophy}
 							handleConvertCurrency={handleConvertCurrency}
