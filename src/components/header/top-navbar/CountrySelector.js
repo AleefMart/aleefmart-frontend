@@ -10,7 +10,6 @@ import {
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSelectedCountry } from '../../../redux/slices/configData';
-import { store } from '../../../redux/store';
 import toast from 'react-hot-toast';
 
 const CountrySelector = () => {
@@ -36,7 +35,13 @@ const CountrySelector = () => {
   const fetchCountries = async () => {
     setLoading(true);
     try {
-      // Hardcoded countries for now - will use API later
+      // Hardcoded countries with real exchange rates (all relative to USD)
+      // Real exchange rates as of today:
+      // 1 USD = 3.67 AED (UAE Dirham)
+      // 1 USD = 122.43 BDT (Bangladesh Taka)
+      // 1 USD = 92.74 INR (Indian Rupee)
+      // 1 USD = 278.40 PKR (Pakistan Rupee)
+      // 1 USD = 1 USD
       const hardcodedCountries = [
         {
           "id": 18,
@@ -44,7 +49,8 @@ const CountrySelector = () => {
           "name": "Bangladesh",
           "currency_code": "BDT",
           "currency_symbol": "৳",
-          "flag_url": "https://flagcdn.com/w320/bd.png"
+          "flag_url": "https://flagcdn.com/w320/bd.png",
+          "exchange_rate": 122.43  // 1 USD = 122.43 BDT
         },
         {
           "id": 102,
@@ -52,7 +58,8 @@ const CountrySelector = () => {
           "name": "India",
           "currency_code": "INR",
           "currency_symbol": "₹",
-          "flag_url": "https://flagcdn.com/w320/in.png"
+          "flag_url": "https://flagcdn.com/w320/in.png",
+          "exchange_rate": 92.74  // 1 USD = 92.74 INR
         },
         {
           "id": 167,
@@ -60,7 +67,8 @@ const CountrySelector = () => {
           "name": "Pakistan",
           "currency_code": "PKR",
           "currency_symbol": "₨",
-          "flag_url": "https://flagcdn.com/w320/pk.png"
+          "flag_url": "https://flagcdn.com/w320/pk.png",
+          "exchange_rate": 278.40  // 1 USD = 278.40 PKR
         },
         {
           "id": 234,
@@ -68,7 +76,8 @@ const CountrySelector = () => {
           "name": "United Arab Emirates",
           "currency_code": "AED",
           "currency_symbol": "د.إ",
-          "flag_url": "https://flagcdn.com/w320/ae.png"
+          "flag_url": "https://flagcdn.com/w320/ae.png",
+          "exchange_rate": 3.67  // 1 USD = 3.67 AED (default currency)
         },
         {
           "id": 236,
@@ -76,18 +85,13 @@ const CountrySelector = () => {
           "name": "United States",
           "currency_code": "USD",
           "currency_symbol": "$",
-          "flag_url": "https://flagcdn.com/w320/us.png"
+          "flag_url": "https://flagcdn.com/w320/us.png",
+          "exchange_rate": 1  // 1 USD = 1 USD (base currency)
         }
       ];
       
       setCountries(hardcodedCountries);
-      console.log('Countries loaded (hardcoded):', hardcodedCountries.length);
-      
-      // TODO: Replace with API call later
-      // const response = await MainApi.get('/api/v1/countries');
-      // if (response.data) {
-      //   setCountries(response.data);
-      // }
+      console.log('✅ Countries loaded with exchange rates:', hardcodedCountries);
     } catch (error) {
       console.error('Error loading countries:', error);
       toast.error('Failed to load countries');
@@ -99,21 +103,6 @@ const CountrySelector = () => {
   const handleCountrySelect = async (country) => {
     try {
       console.log('🔄 Switching to country:', country);
-      
-      // Get exchange rate from currencies in Redux
-      const stores = store?.getState();
-      const { currencies } = stores?.configData;
-      
-      let exchangeRate = 1;
-      if (currencies && Array.isArray(currencies) && currencies.length > 0) {
-        const currencyData = currencies.find(c => c.currency_code === country.currency_code);
-        if (currencyData && currencyData.exchange_rate) {
-          exchangeRate = currencyData.exchange_rate;
-          console.log('✅ Found exchange rate for', country.currency_code, ':', exchangeRate);
-        } else {
-          console.warn('⚠️ Exchange rate not found for', country.currency_code);
-        }
-      }
 
       const countryWithRate = {
         iso2: country.iso2,
@@ -121,7 +110,7 @@ const CountrySelector = () => {
         flag_url: country.flag_url,
         currency_code: country.currency_code,
         currency_symbol: country.currency_symbol,
-        exchange_rate: exchangeRate
+        exchange_rate: country.exchange_rate  // Use hardcoded exchange rate
       };
 
       console.log('💾 Saving country with exchange rate:', countryWithRate);
@@ -174,6 +163,7 @@ const CountrySelector = () => {
   }, []);
 
   const autoDetectCountry = async () => {
+    // Hardcoded countries with real exchange rates (all relative to USD)
     const hardcodedCountries = [
       {
         "id": 18,
@@ -181,7 +171,8 @@ const CountrySelector = () => {
         "name": "Bangladesh",
         "currency_code": "BDT",
         "currency_symbol": "৳",
-        "flag_url": "https://flagcdn.com/w320/bd.png"
+        "flag_url": "https://flagcdn.com/w320/bd.png",
+        "exchange_rate": 122.43  // 1 USD = 122.43 BDT
       },
       {
         "id": 102,
@@ -189,7 +180,8 @@ const CountrySelector = () => {
         "name": "India",
         "currency_code": "INR",
         "currency_symbol": "₹",
-        "flag_url": "https://flagcdn.com/w320/in.png"
+        "flag_url": "https://flagcdn.com/w320/in.png",
+        "exchange_rate": 92.74  // 1 USD = 92.74 INR
       },
       {
         "id": 167,
@@ -197,7 +189,8 @@ const CountrySelector = () => {
         "name": "Pakistan",
         "currency_code": "PKR",
         "currency_symbol": "₨",
-        "flag_url": "https://flagcdn.com/w320/pk.png"
+        "flag_url": "https://flagcdn.com/w320/pk.png",
+        "exchange_rate": 278.40  // 1 USD = 278.40 PKR
       },
       {
         "id": 234,
@@ -205,7 +198,8 @@ const CountrySelector = () => {
         "name": "United Arab Emirates",
         "currency_code": "AED",
         "currency_symbol": "د.إ",
-        "flag_url": "https://flagcdn.com/w320/ae.png"
+        "flag_url": "https://flagcdn.com/w320/ae.png",
+        "exchange_rate": 3.67  // 1 USD = 3.67 AED (default)
       },
       {
         "id": 236,
@@ -213,7 +207,8 @@ const CountrySelector = () => {
         "name": "United States",
         "currency_code": "USD",
         "currency_symbol": "$",
-        "flag_url": "https://flagcdn.com/w320/us.png"
+        "flag_url": "https://flagcdn.com/w320/us.png",
+        "exchange_rate": 1  // 1 USD = 1 USD (base)
       }
     ];
 
@@ -260,36 +255,17 @@ const CountrySelector = () => {
         selectedCountryData = hardcodedCountries.find(c => c.iso2 === 'AE');
       }
 
-      // Get exchange rate from currencies
-      const stores = store?.getState();
-      const { currencies } = stores?.configData;
-      
-      let exchangeRate = 1;
-      if (currencies && Array.isArray(currencies) && currencies.length > 0) {
-        const currencyData = currencies.find(c => c.currency_code === selectedCountryData.currency_code);
-        if (currencyData && currencyData.exchange_rate) {
-          exchangeRate = currencyData.exchange_rate;
-          console.log('✅ Found exchange rate for', selectedCountryData.currency_code, ':', exchangeRate);
-        }
-      }
-
-      const countryWithRate = {
-        ...selectedCountryData,
-        exchange_rate: exchangeRate
-      };
-
-      console.log('🇦🇪 Setting country with exchange rate:', countryWithRate);
-      dispatch(setSelectedCountry(countryWithRate));
-      localStorage.setItem('selected_country', JSON.stringify(countryWithRate));
+      console.log('🇦🇪 Setting country with exchange rate:', selectedCountryData);
+      dispatch(setSelectedCountry(selectedCountryData));
+      localStorage.setItem('selected_country', JSON.stringify(selectedCountryData));
       
     } catch (error) {
       console.error('❌ Error in auto-detection:', error);
       // Default to UAE on error
       const uaeCountry = hardcodedCountries.find(c => c.iso2 === 'AE');
-      const countryWithRate = { ...uaeCountry, exchange_rate: 1 };
-      console.log('🇦🇪 Setting UAE as default (error fallback):', countryWithRate);
-      dispatch(setSelectedCountry(countryWithRate));
-      localStorage.setItem('selected_country', JSON.stringify(countryWithRate));
+      console.log('🇦🇪 Setting UAE as default (error fallback):', uaeCountry);
+      dispatch(setSelectedCountry(uaeCountry));
+      localStorage.setItem('selected_country', JSON.stringify(uaeCountry));
     }
   };
 

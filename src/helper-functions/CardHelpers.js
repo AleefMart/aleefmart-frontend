@@ -8,15 +8,14 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
   }
 
   const stores = store?.getState();
-  const { configData, selectedCountry, currencies } = stores?.configData;
+  const { configData, selectedCountry } = stores?.configData;
   
   console.log('💰 getAmountWithSign DEBUG:', {
     originalAmount: amount,
     selectedCountry: selectedCountry?.name,
     selectedCurrency: selectedCountry?.currency_code,
     exchangeRate: selectedCountry?.exchange_rate,
-    configCurrency: configData?.currency_code,
-    currenciesLoaded: currencies?.length || 0
+    configCurrency: configData?.currency_code
   });
   
   // Use selected country's currency if available, otherwise use config default
@@ -40,28 +39,40 @@ export const getAmountWithSign = (amount, needDecimal = true) => {
       
       // Only convert if currencies are different
       if (defaultCurrency !== targetCurrency) {
-        // Get default currency (AED) exchange rate from currencies array
-        let defaultRate = 3.67; // Fallback AED to USD rate
-        if (currencies && Array.isArray(currencies) && currencies.length > 0) {
-          const defaultCurrencyData = currencies.find(c => c.currency_code === defaultCurrency);
-          if (defaultCurrencyData && defaultCurrencyData.exchange_rate) {
-            defaultRate = defaultCurrencyData.exchange_rate;
-          }
-        }
+        // Get the default currency's exchange rate
+        // All exchange rates are relative to USD (base currency)
+        // Updated rates as of today:
+        // AED: 1 USD = 3.67 AED
+        // BDT: 1 USD = 122.43 BDT
+        // INR: 1 USD = 92.74 INR
+        // PKR: 1 USD = 278.40 PKR
+        // USD: 1 USD = 1 USD
         
-        // Convert: AED → USD → Target Currency
-        // Formula: (amount / defaultRate) * targetRate
+        // Hardcoded exchange rates for available currencies (all relative to USD)
+        const exchangeRates = {
+          'AED': 3.67,    // 1 USD = 3.67 AED (default)
+          'BDT': 122.43,  // 1 USD = 122.43 BDT
+          'INR': 92.74,   // 1 USD = 92.74 INR
+          'PKR': 278.40,  // 1 USD = 278.40 PKR
+          'USD': 1        // 1 USD = 1 USD (base)
+        };
+        
+        const defaultRate = exchangeRates[defaultCurrency] || 3.67;
+        const targetRate = selectedCountry.exchange_rate;
+        
+        // Convert: Default Currency → USD → Target Currency
+        // Formula: (amount / default_rate) * target_rate
         const amountInUSD = amount / defaultRate;
-        convertedAmount = amountInUSD * selectedCountry.exchange_rate;
+        convertedAmount = amountInUSD * targetRate;
         
         console.log('✅ Converted:', {
           original: amount,
+          defaultCurrency: defaultCurrency,
           defaultRate: defaultRate,
           amountInUSD: amountInUSD,
-          targetRate: selectedCountry.exchange_rate,
-          converted: convertedAmount,
-          from: defaultCurrency,
-          to: targetCurrency
+          targetCurrency: targetCurrency,
+          targetRate: targetRate,
+          converted: convertedAmount
         });
       } else {
         console.log('⏭️ Same currency, no conversion needed');
@@ -110,7 +121,7 @@ export const convertLoyaltyPoints = (points) => {
   }
 
   const stores = store?.getState();
-  const { configData, selectedCountry, currencies } = stores?.configData;
+  const { configData, selectedCountry } = stores?.configData;
   
   // If no country selected or no exchange rate, return original points
   if (!selectedCountry || !selectedCountry.exchange_rate) {
@@ -123,18 +134,21 @@ export const convertLoyaltyPoints = (points) => {
     
     // Only convert if currencies are different
     if (defaultCurrency !== targetCurrency) {
-      // Get default currency (AED) exchange rate from currencies array
-      let defaultRate = 3.67; // Fallback AED to USD rate
-      if (currencies && Array.isArray(currencies) && currencies.length > 0) {
-        const defaultCurrencyData = currencies.find(c => c.currency_code === defaultCurrency);
-        if (defaultCurrencyData && defaultCurrencyData.exchange_rate) {
-          defaultRate = defaultCurrencyData.exchange_rate;
-        }
-      }
+      // Hardcoded exchange rates for available currencies (all relative to USD)
+      const exchangeRates = {
+        'AED': 3.67,    // 1 USD = 3.67 AED (default)
+        'BDT': 122.43,  // 1 USD = 122.43 BDT
+        'INR': 92.74,   // 1 USD = 92.74 INR
+        'PKR': 278.40,  // 1 USD = 278.40 PKR
+        'USD': 1        // 1 USD = 1 USD (base)
+      };
       
-      // Convert: AED → USD → Target Currency
+      const defaultRate = exchangeRates[defaultCurrency] || 3.67;
+      const targetRate = selectedCountry.exchange_rate;
+      
+      // Convert: Default Currency → USD → Target Currency
       const pointsInUSD = points / defaultRate;
-      const convertedPoints = pointsInUSD * selectedCountry.exchange_rate;
+      const convertedPoints = pointsInUSD * targetRate;
       
       console.log('🎯 Loyalty points converted:', {
         original: points,
@@ -142,7 +156,7 @@ export const convertLoyaltyPoints = (points) => {
         from: defaultCurrency,
         to: targetCurrency,
         defaultRate,
-        targetRate: selectedCountry.exchange_rate
+        targetRate
       });
       
       return Math.round(convertedPoints);
