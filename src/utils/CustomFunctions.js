@@ -449,13 +449,13 @@ export const getConvertDiscount = (dis, disType, price, restaurantDiscount) => {
 export const getTotalRewardPoint = (items) => {
     let totalRewardPoint = 0;
     if (items?.length > 0) {
-        items.map((item) => {
-            totalRewardPoint += (item?.coin)
+        items.forEach((item) => {
+            if (item?.coin && !isNaN(item.coin)) {
+                totalRewardPoint += Number(item.coin);
+            }
         });
-        return totalRewardPoint;
     }
     return totalRewardPoint;
-
 }
 export const getFinalTotalPrice = (
   items,
