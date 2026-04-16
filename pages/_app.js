@@ -21,6 +21,7 @@ import { persistStore } from "redux-persist";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import useScrollRestoration from "api-manage/hooks/custom-hooks/useSCrollRestoration";
+import ErrorBoundary from "../src/components/ErrorBoundary";
 
 Router.events.on("routeChangeStart", nProgress.start);
 Router.events.on("routeChangeError", nProgress.done);
@@ -42,6 +43,8 @@ function MyApp(props) {
       queries: {
         cacheTime: 1000 * 60 * 5, // 5 minutes
         staleTime: 1000 * 60 * 2, // 2 minutes
+        refetchOnWindowFocus: false, // Prevent unnecessary refetches
+        retry: 1, // Reduce retry attempts
       },
     },
   });
@@ -59,38 +62,61 @@ function MyApp(props) {
   useScrollRestoration();
   return (
     <>
-      <CacheProvider value={emotionCache}>
-        <QueryClientProvider client={queryClient}>
-          <ReduxProvider store={store}>
-            {/*<PersistGate loading={null} persistor={persistor}>*/}
-            <SettingsProvider>
-              <SettingsConsumer>
-                {(value) => (
-                  <ThemeProvider
-                    theme={createTheme({
-                      direction: value?.settings?.direction,
-                      responsiveFontSizes: value?.settings?.responsiveFontSizes,
-                      mode: value?.settings?.theme,
-                    })}
-                  >
-                    <RTL direction={value?.settings?.direction}>
-                      <CssBaseline />
-                      <Toaster position="top-center" />
-                      {/* <DynamicFavicon configData={configData}/> */}
-                      {/* <Head>
-                                                <title>{t('Loading...')}</title>
-                                            </Head> */}
-                      {getLayout(<Component {...pageProps} />)}
-                    </RTL>
-                  </ThemeProvider>
-                )}
-              </SettingsConsumer>
-            </SettingsProvider>
-            {/*</PersistGate>*/}
-          </ReduxProvider>
-          <ReactQueryDevtools initialIsOpen={false} position="bottom-right" />
-        </QueryClientProvider>
-      </CacheProvider>
+      <ErrorBoundary>
+        <CacheProvider value={emotionCache}>
+          <QueryClientProvider client={queryClient}>
+            <ReduxProvider store={store}>
+              {/*<PersistGate loading={null} persistor={persistor}>*/}
+              <SettingsProvider>
+                <SettingsConsumer>
+                  {(value) => (
+                    <ThemeProvider
+                      theme={createTheme({
+                        direction: value?.settings?.direction,
+                        responsiveFontSizes: value?.settings?.responsiveFontSizes,
+                        mode: value?.settings?.theme,
+                      })}
+                    >
+                      <RTL direction={value?.settings?.direction}>
+                        <CssBaseline />
+                        <Toaster 
+                          position="top-center"
+                          toastOptions={{
+                            duration: 3000,
+                            style: {
+                              borderRadius: '8px',
+                              padding: '12px 16px',
+                            },
+                            success: {
+                              iconTheme: {
+                                primary: '#10B981',
+                                secondary: '#fff',
+                              },
+                            },
+                            error: {
+                              iconTheme: {
+                                primary: '#EF4444',
+                                secondary: '#fff',
+                              },
+                            },
+                          }}
+                        />
+                        {/* <DynamicFavicon configData={configData}/> */}
+                        {/* <Head>
+                                                  <title>{t('Loading...')}</title>
+                                              </Head> */}
+                        {getLayout(<Component {...pageProps} />)}
+                      </RTL>
+                    </ThemeProvider>
+                  )}
+                </SettingsConsumer>
+              </SettingsProvider>
+              {/*</PersistGate>*/}
+            </ReduxProvider>
+            <ReactQueryDevtools initialIsOpen={false} position="bottom-right" />
+          </QueryClientProvider>
+        </CacheProvider>
+      </ErrorBoundary>
     </>
   );
 }

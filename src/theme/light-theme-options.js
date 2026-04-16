@@ -1,6 +1,7 @@
-// Colors
+// Colors - Optimized and simplified color system
 
 const neutral = {
+    50: "#FAFAFA",
     100: "#FFFFFF",
     200: "#E5E7EB",
     300: "#F6F7FB",
@@ -133,6 +134,108 @@ const toolTipColor = neutral[1000];
 
 export const lightThemeOptions = {
     components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '8px',
+                    textTransform: 'none',
+                    fontWeight: 600,
+                    fontSize: '0.875rem',
+                    padding: '10px 20px',
+                    transition: 'all 0.2s ease-in-out',
+                    boxShadow: 'none',
+                    '&:hover': {
+                        transform: 'translateY(-1px)',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    },
+                    '&:active': {
+                        transform: 'translateY(0)',
+                    },
+                    '&:focus-visible': {
+                        outline: '2px solid',
+                        outlineColor: primary.main,
+                        outlineOffset: '2px',
+                    },
+                },
+                contained: {
+                    boxShadow: 'none',
+                    '&:hover': {
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    },
+                },
+                outlined: {
+                    borderWidth: '2px',
+                    '&:hover': {
+                        borderWidth: '2px',
+                        backgroundColor: 'rgba(243, 110, 51, 0.04)',
+                    },
+                },
+                sizeLarge: {
+                    padding: '12px 28px',
+                    fontSize: '1rem',
+                },
+                sizeSmall: {
+                    padding: '6px 16px',
+                    fontSize: '0.8125rem',
+                },
+            },
+        },
+        MuiCard: {
+            styleOverrides: {
+                root: {
+                    borderRadius: '12px',
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+                    transition: 'all 0.2s ease-in-out',
+                },
+            },
+        },
+        MuiTextField: {
+            styleOverrides: {
+                root: {
+                    '& .MuiOutlinedInput-root': {
+                        borderRadius: '8px',
+                        backgroundColor: '#FFFFFF',
+                        transition: 'all 0.2s ease',
+                        
+                        '& fieldset': {
+                            borderColor: neutral[400],
+                            borderWidth: '1px',
+                        },
+                        
+                        '&:hover fieldset': {
+                            borderColor: neutral[500],
+                        },
+                        
+                        '&.Mui-focused fieldset': {
+                            borderColor: primary.main,
+                            borderWidth: '2px',
+                        },
+                        
+                        '&.Mui-error fieldset': {
+                            borderColor: error.main,
+                        },
+                    },
+                    
+                    '& .MuiInputLabel-root': {
+                        color: neutral[600],
+                        fontWeight: 500,
+                        
+                        '&.Mui-focused': {
+                            color: primary.main,
+                        },
+                        
+                        '&.Mui-error': {
+                            color: error.main,
+                        },
+                    },
+                    
+                    '& .MuiFormHelperText-root': {
+                        marginLeft: 0,
+                        marginTop: '4px',
+                    },
+                },
+            },
+        },
         MuiAvatar: {
             styleOverrides: {
                 root: {
