@@ -28,14 +28,14 @@ export const CustomTextFieldStyle = styled(TextField)(
           ? "row-reverse"
           : "row",
       "& input[type=number]": {
-        "-moz-appearance": "text-field",
+        MozAppearance: "textfield",
       },
       "& input[type=number]::-webkit-outer-spin-button": {
-        "-webkit-appearance": "none",
+        WebkitAppearance: "none",
         margin: 0,
       },
       "& input[type=number]::-webkit-inner-spin-button": {
-        "-webkit-appearance": "none",
+        WebkitAppearance: "none",
         margin: 0,
       },
     },

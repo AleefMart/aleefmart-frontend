@@ -278,8 +278,8 @@ export const lightThemeOptions = {
                 },
                 input: {
                     "&:-webkit-autofill": {
-                        "-webkit-box-shadow": "0 0 0 100px #f0f5f5 inset",
-                        "-webkit-text-fill-color": "#000",
+                        WebkitBoxShadow: "0 0 0 100px #f0f5f5 inset",
+                        WebkitTextFillColor: "#000",
                     },
                 },
             },

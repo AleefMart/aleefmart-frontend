@@ -18,8 +18,8 @@ const ParcelInfo = ({ parcelCategories }) => {
     <CustomStackFullWidth>
       <Card sx={{ padding: "1.2rem " }}>
         <CustomStackFullWidth spacing={3}>
-          <Stack direction="row" justifyCenter="center" alignItems="center">
-            <Stack justifyCenter="center" alignItems="center" flexGrow="1">
+          <Stack direction="row" justifyContent="center" alignItems="center">
+            <Stack justifyContent="center" alignItems="center" flexGrow="1">
               <Typography variant="h6">{t("Parcel Info")}</Typography>
             </Stack>
             {/*<Stack*/}

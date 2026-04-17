@@ -7,7 +7,17 @@ export const CustomSearchField = styled(Paper)(({ theme }) => ({
   width: "100%",
   border: "none",
 }));
-export const SearchLocationTextField = styled(TextField)(
+export const SearchLocationTextField = styled(TextField, {
+  shouldForwardProp: (prop) =>
+    ![
+      "language_direction",
+      "frommap",
+      "fromparcel",
+      "margin_top",
+      "isLanding",
+      "isXSmall",
+    ].includes(prop),
+})(
   ({
     theme,
     language_direction,

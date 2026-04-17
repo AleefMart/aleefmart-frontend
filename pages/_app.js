@@ -27,6 +27,7 @@ Router.events.on("routeChangeStart", nProgress.start);
 Router.events.on("routeChangeError", nProgress.done);
 Router.events.on("routeChangeComplete", nProgress.done);
 export const currentVersion = process.env.NEXT_PUBLIC_SITE_VERSION;
+const appStorageVersion = currentVersion || "development";
 const clientSideEmotionCache = createEmotionCache();
 
 function MyApp(props) {
@@ -54,9 +55,9 @@ function MyApp(props) {
   useEffect(() => {
     const storedVersion = localStorage.getItem("appVersion");
 
-    if (storedVersion !== currentVersion) {
+    if (storedVersion !== appStorageVersion) {
       localStorage.clear(); // Clear local storage
-      localStorage.setItem("appVersion", currentVersion); // Update stored version
+      localStorage.setItem("appVersion", appStorageVersion); // Update stored version
     }
   }, []);
   useScrollRestoration();

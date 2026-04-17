@@ -171,8 +171,8 @@ export const darkThemeOptions = {
                 },
                 input: {
                     "&:-webkit-autofill": {
-                        "-webkit-box-shadow": "0 0 0 100px #282929 inset",
-                        "-webkit-text-fill-color": "#fff",
+                        WebkitBoxShadow: "0 0 0 100px #282929 inset",
+                        WebkitTextFillColor: "#fff",
                     },
                 },
             },

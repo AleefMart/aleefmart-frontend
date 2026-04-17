@@ -2,12 +2,17 @@ import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import { Button, Stack } from "@mui/material";
 
-export const WrapperCurrentLocationPick = styled(Stack)(
-  ({ theme, isXSmall }) => ({
+export const WrapperCurrentLocationPick = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== "isXSmall" && prop !== "isXsmall",
+})(
+  ({ theme, isXSmall, isXsmall }) => {
+    const isSmallScreen = isXSmall ?? isXsmall;
+    return {
     position: "absolute",
-    right: isXSmall ? 16 : 30,
-    bottom: isXSmall ? 20 : 40,
-  })
+    right: isSmallScreen ? 16 : 30,
+    bottom: isSmallScreen ? 20 : 40,
+  };
+  }
 );
 export const CustomBoxWrapper = styled(Box)(({ theme, expand }) => ({
   outline: "none",

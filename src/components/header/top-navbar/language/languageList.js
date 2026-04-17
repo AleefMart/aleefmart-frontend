@@ -1,7 +1,5 @@
 import usFlag from "./assets/us.svg";
 import arabicFlag from "./assets/arabic-flag-svg.svg";
-import spain from "./assets/spain.png";
-import bangladesh from "./assets/bangladesh.png";
 export const languageList = [
   {
     languageName: "English",
@@ -21,10 +19,11 @@ export const languageList = [
     countryCode: "SA",
     countryFlag: arabicFlag.src,
   },
-    {
-        languageName: "Bengali",
-        languageCode: "bn",
-        countryCode: "BN",
-        countryFlag: bangladesh.src,
-    },
+  // Bengali is hidden until src/language/bn.js contains real Bengali translations.
+  // {
+  //   languageName: "Bengali",
+  //   languageCode: "bn",
+  //   countryCode: "BD",
+  //   countryFlag: bangladesh.src,
+  // },
 ];

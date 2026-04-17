@@ -37,6 +37,23 @@ const getValues = (settings) => ({
   theme: settings.theme,
 });
 
+const defaultLanguage = languageList[0];
+
+const getLanguageInfo = (languageCode) =>
+  languageList.find((item) => item?.languageCode === languageCode) ||
+  defaultLanguage;
+
+const isSupportedLanguage = (languageCode) =>
+  languageList.some((item) => item?.languageCode === languageCode);
+
+const parseStoredValue = (value) => {
+  try {
+    return value ? JSON.parse(value) : null;
+  } catch (error) {
+    return null;
+  }
+};
+
 const CustomLanguage = ({
   formmobilemenu,
   language,
@@ -53,33 +70,54 @@ const CustomLanguage = ({
   const { settings, saveSettings } = useSettings();
   const [values, setValues] = useState(getValues(settings));
   const anchorRef = useRef(null);
+  const currentLanguage = getLanguageInfo(language);
   //const { configData } = useSelector((state) => state.configDataSettings);
   const dispatch = useDispatch();
   useEffect(() => {
     if (typeof window !== "undefined") {
-      let languageSetting = JSON.parse(
+      const storedLanguage = parseStoredValue(
         localStorage.getItem("language-setting")
       );
+      const languageInfo = getLanguageInfo(storedLanguage || i18n.language);
+
       localStorage.setItem(
         "language-setting",
-        JSON.stringify(languageSetting || i18n.language)
+        JSON.stringify(languageInfo.languageCode)
       );
+
+      if (
+        !isSupportedLanguage(storedLanguage) ||
+        !parseStoredValue(localStorage.getItem("country"))
+      ) {
+        localStorage.setItem("country", JSON.stringify(languageInfo.countryCode));
+      }
     }
   }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      let languageSetting = JSON.parse(
+      const storedLanguage = parseStoredValue(
         localStorage.getItem("language-setting")
       );
-      let country = JSON.parse(localStorage.getItem("country"));
-      if (languageSetting) {
-        dispatch(setCountryCode(country));
-        dispatch(setLanguage(languageSetting));
-        i18n.changeLanguage(languageSetting);
+      const languageInfo = getLanguageInfo(storedLanguage);
+      const country = isSupportedLanguage(storedLanguage)
+        ? parseStoredValue(localStorage.getItem("country")) ||
+          languageInfo.countryCode
+        : languageInfo.countryCode;
+
+      if (storedLanguage !== languageInfo.languageCode) {
+        localStorage.setItem(
+          "language-setting",
+          JSON.stringify(languageInfo.languageCode)
+        );
+        localStorage.setItem("country", JSON.stringify(languageInfo.countryCode));
       }
+
+      dispatch(setCountryCode(country));
+      dispatch(setLanguage(languageInfo.languageCode));
+      i18n.changeLanguage(languageInfo.languageCode);
     }
-  }, [language]);
+  }, [dispatch, language]);
 
   useEffect(() => {
     if (selectedLanguage) {
@@ -167,10 +205,7 @@ const CustomLanguage = ({
             <img
               alt="start"
               width="20"
-              src={
-                languageList?.find((item) => item?.languageCode === language)
-                  ?.countryFlag
-              }
+              src={currentLanguage?.countryFlag}
             />
           </Stack>
         }
@@ -182,10 +217,7 @@ const CustomLanguage = ({
       >
         {!noText && (
           <Typography color={theme.palette.neutral[1000]}>
-            {
-              languageList?.find((item) => item?.languageCode === language)
-                ?.languageName
-            }
+            {currentLanguage?.languageName}
           </Typography>
         )}
       </TopBarButton>

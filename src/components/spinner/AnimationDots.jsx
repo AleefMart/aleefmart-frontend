@@ -39,7 +39,7 @@ const AnimationDots = () => {
         }
     }));
     return (
-        <AnimationDot isXsmall={isXsmall}>
+        <AnimationDot>
             <Dot></Dot>
             <Dot></Dot>
             <Dot></Dot>

@@ -149,7 +149,7 @@ const MapModal = ({
         setZoneId(undefined);
       }
     }
-  }, [zoneData]);
+  }, [fromReceiver, zoneData]);
   const successHandler = () => {
     setLoadingAuto(false);
   };
@@ -297,7 +297,9 @@ const MapModal = ({
                     fullWidth
                     freeSolo
                     id="combo-box-demo"
-                    getOptionLabel={(option) => option.description}
+                    getOptionLabel={(option) =>
+                      typeof option === "string" ? option : option?.description || ""
+                    }
                     options={predictions}
                     onChange={(event, value) => {
                       if (value) {
@@ -393,7 +395,7 @@ const MapModal = ({
                 )}
                 <WrapperCurrentLocationPick
                   alignItems="center"
-                  isXsmall={isXSmall}
+                  isXSmall={isXSmall}
                   spacing={{ xs: 1, md: 2 }}
                 >
                   <ModalExtendShrink
@@ -413,7 +415,7 @@ const MapModal = ({
                   />
                 </WrapperCurrentLocationPick>
               </CustomBoxFullWidth>
-              <CustomStackFullWidth justifyCenter="center" alignItems="center">
+              <CustomStackFullWidth justifyContent="center" alignItems="center">
                 {errorLocation?.response?.data ? (
                   <Button
                     aria-label="picklocation"

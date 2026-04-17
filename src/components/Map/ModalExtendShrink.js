@@ -4,7 +4,9 @@ import { Box } from "@mui/system";
 import FullscreenIcon from "@mui/icons-material/Fullscreen";
 import FullscreenExitIcon from "@mui/icons-material/FullscreenExit";
 
-const Wrapper = styled(IconButton)(({ theme, isXSmall }) => ({
+const Wrapper = styled(IconButton, {
+  shouldForwardProp: (prop) => prop !== "isXSmall",
+})(({ theme, isXSmall }) => ({
   boxShadow: "0px 4.48276px 11.2069px rgba(0, 0, 0, 0.1)",
   borderRadius: "3.36207px",
   width: isXSmall ? "28px" : "35px",
