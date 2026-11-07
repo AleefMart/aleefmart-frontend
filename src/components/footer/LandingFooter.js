@@ -212,14 +212,14 @@ const LandingFooter = ({ configData, landingPageData }) => {
               {logoUrl ? (
                 <CustomImageContainer
                   src={logoUrl}
-                  alt={configData?.business_name || "Aleefmart"}
+                  alt={configData?.business_name || "Aleefshop"}
                   height="48px"
                   width="auto"
                   objectfit="contain"
                 />
               ) : (
                 <Typography sx={{ fontWeight: 800, fontSize: "20px" }}>
-                  {configData?.business_name || "Aleefmart"}
+                  {configData?.business_name || "Aleefshop"}
                 </Typography>
               )}
               <Typography sx={{ color: "rgba(226, 232, 240, 0.75)" }}>
@@ -290,7 +290,7 @@ const LandingFooter = ({ configData, landingPageData }) => {
         <Divider sx={{ borderColor: "rgba(148, 163, 184, 0.15)" }} />
         <Box sx={{ py: 2.5, textAlign: "center" }}>
           <Typography sx={{ color: "rgba(226, 232, 240, 0.6)" }}>
-            {configData?.footer_text || "© 2025 Aleefmart. All rights reserved."}
+            {configData?.footer_text || "© 2025 Aleefshop. All rights reserved."}
           </Typography>
         </Box>
       </CustomContainer>

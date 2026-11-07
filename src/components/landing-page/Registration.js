@@ -42,7 +42,7 @@ const Registration = ({ data }) => {
   };
 
   const titleText =
-    data?.earning_title || t("Let's Start Earning with $Aleefmart$");
+    data?.earning_title || t("Let's Start Earning with $Aleefshop$");
   const subtitleText =
     data?.earning_sub_title ||
     t("Join thousands of sellers and delivery partners growing their business");

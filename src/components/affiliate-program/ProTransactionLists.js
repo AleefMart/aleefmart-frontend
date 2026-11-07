@@ -46,7 +46,7 @@ const ProTransactionLists = () => {
     if (isError) {
         return (
             <Typography color="error" sx={{ textAlign: 'center', mt: 4 }}>
-                Failed to load aleefmart transaction lists. Please try again.
+                Failed to load AleefShop transaction lists. Please try again.
             </Typography>
         );
     }
@@ -56,7 +56,7 @@ const ProTransactionLists = () => {
     return (
         <Paper elevation={3} sx={{ p: 3, width: "100%" }}>
             <Typography variant="h6" gutterBottom>
-                Aleefmart Transaction List
+                Aleefshop Transaction List
             </Typography>
             <TablePagination
                 component="div"

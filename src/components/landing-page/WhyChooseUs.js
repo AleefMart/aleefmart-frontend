@@ -23,7 +23,7 @@ const WhyChooseUs = ({ landingPageData, handleOrderNow }) => {
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const router = useRouter();
 
-  const title = landingPageData?.company_title || t("Aleefmart");
+  const title = landingPageData?.company_title || t("Aleefshop");
   const subTitle =
     landingPageData?.company_sub_title ||
     t("is the Delivery Service Near You");
