@@ -6,15 +6,11 @@ import { getToken } from "../../../../helper-functions/getToken";
 
 const getData = async (order_id, phone, guestId) => {
   const userToken = getToken();
-  try {
-    const params = !userToken
-      ? `?order_id=${order_id}&guest_id=${guestId}&contact_number=${phone}`
-      : `?order_id=${order_id}`;
-    const { data } = await MainApi.get(`${track_order_api}${params}`);
-    return data;
-  } catch (error) {
-    throw error;
-  }
+  const params = !userToken
+    ? `?order_id=${order_id}&guest_id=${guestId}&contact_number=${phone}`
+    : `?order_id=${order_id}`;
+  const { data } = await MainApi.get(`${track_order_api}${params}`);
+  return data;
 };
 
 export default function useGetTrackOrderData(
