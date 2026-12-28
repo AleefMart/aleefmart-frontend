@@ -9,6 +9,7 @@ import { toast } from "react-hot-toast";
 import { useDispatch } from "react-redux";
 import { setWalletAmount } from "redux/slices/cart";
 import { setUser } from "redux/slices/profileInfo";
+import { clearCustomerSession } from "utils/clearCustomerSession";
 import {
 	CustomStackFullWidth,
 	UserInfoGrid,
