@@ -12,10 +12,11 @@ const getData = async (pageParams) => {
 
 export default function useGetLoyaltyPointTransactionsList(pageParams) {
   return useQuery(
-    "loyalty-point-transactions-list",
+    ["loyalty-point-transactions-list", pageParams],
     () => getData(pageParams),
     {
       enabled: false,
+      keepPreviousData: true,
     }
   );
 }
