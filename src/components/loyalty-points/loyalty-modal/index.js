@@ -56,7 +56,7 @@ const LoyaltyModal = (props) => {
               variant="subtitle1"
             >
               {t(
-                "Your loyalty point will convert to currency and transfer to wallet"
+                "Your loyalty points will convert to currency and transfer to wallet"
               )}
             </Typography>
             <Typography
@@ -65,9 +65,7 @@ const LoyaltyModal = (props) => {
               fontWeight="bold"
               variant="subtitle1"
             >
-              {`${
-                configData?.loyalty_point_exchange_rate
-              } ${point} = ${getAmountWithSign(1)}`}
+              {`${configData?.loyalty_point_exchange_rate} ${point} = ${getAmountWithSign(1)}`}
             </Typography>
           </CustomStackFullWidth>
           <Form
