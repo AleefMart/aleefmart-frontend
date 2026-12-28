@@ -112,7 +112,8 @@ const UserInformation = ({ page, configData, orderId }) => {
 									userToken && (
 										<UserDashBoard
 											data={data}
-											isLoading={isLoading}
+											configData={configData}
+                                                isLoading={isLoading}
 										/>
 									)
 								) : (
@@ -120,7 +121,8 @@ const UserInformation = ({ page, configData, orderId }) => {
 										{userToken && (
 											<UserDashBoard
 												data={data}
-												isLoading={isLoading}
+												configData={configData}
+                                                isLoading={isLoading}
 											/>
 										)}
 									</>
