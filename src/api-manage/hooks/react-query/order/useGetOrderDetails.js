@@ -1,9 +1,5 @@
 import MainApi from "../../../MainApi";
-import {
-  data_limit,
-  my_orders_api,
-  order_details_api,
-} from "../../../ApiRoutes";
+import { order_details_api } from "../../../ApiRoutes";
 import { useQuery } from "react-query";
 import { onSingleErrorResponse } from "../../../api-error-response/ErrorResponses";
 
