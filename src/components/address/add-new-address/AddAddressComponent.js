@@ -58,7 +58,9 @@ const AddAddressComponent = ({
   const [isDisablePickButton, setDisablePickButton] = useState(false);
   const [locationEnabled, setLocationEnabled] = useState(false);
   const [location, setLocation] = useState(
-    configData && configData?.default_location
+    editAddress?.latitude && editAddress?.longitude
+      ? { lat: Number(editAddress.latitude), lng: Number(editAddress.longitude) }
+      : configData?.default_location
   );
   const [searchKey, setSearchKey] = useState("");
   const [enabled, setEnabled] = useState(false);
@@ -124,7 +126,6 @@ const AddAddressComponent = ({
   const isSmall = useMediaQuery(theme.breakpoints.down("sm"));
   const handleClick = (name) => {
     setAddressType(name);
-    setEditAddress({ ...editAddress, address_type: null });
   };
   const editLocation = {
     lat: editAddress?.latitude,
@@ -145,7 +146,10 @@ const AddAddressComponent = ({
     setPlaceDetailsEnabled(true);
   };
   const getCurrentLocation = () => {
-    setLocation({ lat: coords.latitude, lng: coords.longitude });
+    if (coords?.latitude && coords?.longitude) {
+      setLocation({ lat: coords.latitude, lng: coords.longitude });
+      setLocationEnabled(true);
+    }
   };
 
   return (
@@ -157,7 +161,7 @@ const AddAddressComponent = ({
           alignItems="center"
         >
           <Typography variant="subtitle2" fontWeight="700">
-            {t("Add Address")}
+            {t(editAddress ? "Edit Address" : "Add Address")}
           </Typography>
           <BackIconButton onClick={() => setAddAddress(false)}>
             <ArrowBackIosNewIcon
@@ -272,10 +276,10 @@ const AddAddressComponent = ({
           atModal="false"
           addressType={addressType}
           configData={configData}
-          phone={editAddress ? editAddress?.phone : userData?.phone}
+          phone={editAddress ? editAddress?.contact_person_number : userData?.phone}
           email={editAddress ? editAddress?.email : userData?.email}
-          lat={location?.lat || ""}
-          lng={location?.lng || ""}
+          lat={location?.lat ?? ""}
+          lng={location?.lng ?? ""}
           personName={
             editAddress
               ? editAddress?.contact_person_name
