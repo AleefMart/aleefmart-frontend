@@ -13,12 +13,11 @@ import { useTranslation } from "react-i18next";
 import LogoutIcon from "@mui/icons-material/Logout";
 import CustomDialogConfirm from "../../../custom-dialog/confirm/CustomDialogConfirm";
 import { useDispatch, useSelector } from "react-redux";
-import { setLogoutUser } from "redux/slices/profileInfo";
 import toast from "react-hot-toast";
 import { logoutSuccessFull } from "utils/toasterMessages";
 import { menuData } from "./menuData";
 import { useRouter } from "next/router";
-import { setWelcomeModal } from "redux/slices/utils";
+import { clearCustomerSession } from "utils/clearCustomerSession";
 
 const Menu = ({ onClose, cartListRefetch }) => {
   const { t } = useTranslation();
@@ -29,33 +28,16 @@ const Menu = ({ onClose, cartListRefetch }) => {
   const router = useRouter();
   const handleLogout = async () => {
     setIsLogoutLoading(true);
-    dispatch(setWelcomeModal(false));
     try {
-      setTimeout(() => {
-        cartListRefetch();
-        dispatch(setLogoutUser(null));
-        localStorage.removeItem("token");
-        onClose?.();
-        toast.success(t(logoutSuccessFull));
-
-        router.push("/home");
-        setOpenModal(false);
-
-        // dispatch(removeToken())
-        // let a = []
-        // dispatch(clearWishList(a))
-        // dispatch(setClearCart())
-        //
-        // toast.success(t(logoutSuccessFull))
-        // onClose?.()
-        // if (router.pathname === '/') {
-        //   router.push('/')
-        // } else {
-        //   router.push('/home')
-        // }
-      }, 500);
+      clearCustomerSession(dispatch);
+      onClose?.();
+      setOpenModal(false);
+      toast.success(t(logoutSuccessFull));
+      await router.push("/home");
     } catch (err) {
-      //   toast.error('Unable to logout.');
+      toast.error(t("Unable to logout."));
+    } finally {
+      setIsLogoutLoading(false);
     }
   };
   const handleClick = (item) => {
