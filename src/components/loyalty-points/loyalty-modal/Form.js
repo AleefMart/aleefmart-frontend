@@ -34,12 +34,7 @@ const Form = (props) => {
         .max(availablePoints, t("Insufficient points")),
     }),
     onSubmit: (values) => {
-      const points = Number(values.point);
-      if (!Number.isSafeInteger(points) || points < minimumPoints || points > availablePoints) {
-        toast.error(t("Please check the points amount"));
-        return;
-      }
-      mutate({ point: points });
+      submitConversion({ point: Number(values.point) });
     },
   });
 
