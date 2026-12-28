@@ -39,9 +39,8 @@ const UserInformation = ({ page, configData, orderId }) => {
 			// toast.error(res?.errors?.[0]?.message);
 			setAccountDeleteStatus(false);
 		} else {
-			localStorage.removeItem("token");
+			clearCustomerSession(dispatch);
 			toast.success(t("Account has been deleted"));
-			dispatch(setUser(null));
 			router.push("/", undefined, { shallow: true });
 		}
 	};
