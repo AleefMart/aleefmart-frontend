@@ -41,31 +41,23 @@ const Menu = ({ onClose, cartListRefetch }) => {
     }
   };
   const handleClick = (item) => {
-    if (item?.id === 10) {
-      router.push({
-        pathname: "/track-order",
-      });
+    if (item?.routeOnly && item?.path) {
+      router.push(item.path);
     } else {
-      router.push({
-        pathname: "/profile",
-        query: {
-          page: item?.name,
-        },
-      });
+      router.push({ pathname: "/profile", query: { page: item?.page || item?.name } });
     }
+    onClose?.();
   };
   return (
     <Box>
       <MenuList>
         {menuData.map((item, index) => {
           if (
-            (configData?.customer_wallet_status === 0 && item.id === 4) ||
-            (configData?.loyalty_point_status === 0 && item.id === 5) ||
-            (configData?.ref_earning_status === 0 && item.id === 6)
+            (item?.featureFlag && Number(configData?.[item.featureFlag]) === 0)
           ) {
             return null;
           } else {
-            if (item?.id !== 8) {
+            if (true) {
               return (
                 <MenuItem
                   key={index}
