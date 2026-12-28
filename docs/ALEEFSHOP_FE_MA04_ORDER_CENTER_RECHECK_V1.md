@@ -44,3 +44,20 @@ These are route constants or frontend hook usages found in source; this is not p
 - Main branch was checked separately and not modified.
 - No build, lint, automated test, browser visual QA, live API test or deployment was run.
 - Existing cancel/refund/payment components and hooks were not redesigned in this phase; their server-side rules require backend implementation/verification.
+
+
+## Second-pass source recheck — 29 December 2026
+Additional source-level issues found and addressed:
+- Removed unused imports from the updated My Orders page and order-details query hook.
+- Simplified tracking request error propagation without changing its existing API parameters.
+- Hardened refund evidence upload handling so an empty/undefined evidence value does not cause a client-side `forEach` crash; evidence remains optional at the frontend boundary and backend validation remains authoritative.
+
+## Items still not complete / gaps
+- The My Orders page still uses its existing manual `refetch()` lifecycle and does not yet render a dedicated query-error/retry panel.
+- Existing cancellation and refund flows were inspected but not redesigned. Cancellation reason loading, cancellation eligibility and refund form lifecycle still depend on the existing backend contracts.
+- Existing refund modal currently loads refund reasons only for authenticated customers; guest refund support is not implemented here.
+- Payment history is not a dedicated account feature in this phase; existing payment update UI is not a substitute for a complete payment transaction history.
+- Return/exchange workflow, refund status history, downloadable invoice/receipt and consolidated after-sales case timeline are not established by this phase.
+- The existing order detail/tracking endpoints were found in frontend source only; live backend authorization, data privacy, state transitions and settlement were not verified.
+
+The above are explicit remaining frontend/backend scope items, not claims of completed functionality.
