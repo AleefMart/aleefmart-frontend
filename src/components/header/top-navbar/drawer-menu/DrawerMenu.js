@@ -1,17 +1,14 @@
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 import MenuIcon from "@mui/icons-material/Menu";
 import { IconButton, Slide } from "@mui/material";
-import { useDispatch } from "react-redux";
 import { useRouter } from "next/router";
-// import { removeToken } from "../../redux/slices/configData";
 import { useTranslation } from "react-i18next";
 import MobileTopMenu from "./MobileTopMenu";
 import { CustomDrawer } from "../../NavBar.style";
-import { setLogoutUser } from "../../../../redux/slices/profileInfo";
 import toast from "react-hot-toast";
 import { logoutSuccessFull } from "../../../../utils/toasterMessages";
-import { clearWishList } from "../../../../redux/slices/wishList";
-import { setClearCart } from "../../../../redux/slices/cart";
+import { clearCustomerSession } from "../../../../utils/clearCustomerSession";
 
 const DrawerMenu = ({ setToggled, openDrawer, setOpenDrawer }) => {
   const { t } = useTranslation();
@@ -31,23 +28,17 @@ const DrawerMenu = ({ setToggled, openDrawer, setOpenDrawer }) => {
   const handleLogout = async () => {
     setIsLogoutLoading(true);
     try {
-      setTimeout(() => {
-        dispatch(setLogoutUser(null));
-        localStorage.removeItem("token");
-        setOpenDrawer(false);
-        toast.success(t(logoutSuccessFull));
-        setOpenModal(false);
-        let a = [];
-        dispatch(clearWishList(a));
-        dispatch(setClearCart());
-        if (router.pathname === "/") {
-          router.push("/", undefined, { shallow: true });
-        } else {
-          router.push("/home", undefined, { shallow: true });
-        }
-      }, 500);
+      clearCustomerSession(dispatch);
+      setOpenDrawer(false);
+      setOpenModal(false);
+      toast.success(t(logoutSuccessFull));
+      await router.push(router.pathname === "/" ? "/" : "/home", undefined, {
+        shallow: true,
+      });
     } catch (err) {
-      console.error(err);
+      console.error("Unable to complete logout", err);
+    } finally {
+      setIsLogoutLoading(false);
     }
   };
   return (
