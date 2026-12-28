@@ -4,8 +4,12 @@ import { dispatchCustomerSessionExpired } from "utils/dispatchCustomerSessionExp
 
 export const handleTokenExpire = (item, status) => {
   if (status === 401) {
-    if (typeof window !== "undefined" && window.localStorage.getItem("token")) {
-      dispatchCustomerSessionExpired();
+    try {
+      if (typeof window !== "undefined" && window.localStorage.getItem("token")) {
+        dispatchCustomerSessionExpired();
+      }
+    } catch (error) {
+      // The application shell will still handle authenticated Axios 401 responses.
     }
   } else {
     toast.error(item?.message || item?.data?.message, {
