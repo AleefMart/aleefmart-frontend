@@ -80,7 +80,7 @@ const ProfileBody = ({
 
           return <AffiliateProgram configData={configData} />
       }
-      if (page === "aleefmart-transaction") {
+      if (page === "aleefmart-transaction" || page === "aleefmart-transactions") {
 
           return <ProTransactionIndex configData={configData} />
       }
