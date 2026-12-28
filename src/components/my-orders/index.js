@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
-import NavigationButtons from "./NavigationButtons";
 import { useTranslation } from "react-i18next";
 import useGetMyOrdersList from "../../api-manage/hooks/react-query/order/useGetMyOrdersList";
 import { useDispatch, useSelector } from "react-redux";
 import {
   CustomBoxFullWidth,
-  CustomPaperBigCard,
   CustomStackFullWidth,
 } from "styled-components/CustomStyles.style";
 import { Grid, Skeleton, useMediaQuery } from "@mui/material";
@@ -17,7 +15,6 @@ import { data_limit } from "api-manage/ApiRoutes";
 import { setCurrentTab, setOrderType } from "redux/slices/utils";
 import { useTheme } from "@mui/material/styles";
 import { toast } from "react-hot-toast";
-import useGetTrackOrderData from "../../api-manage/hooks/react-query/order/useGetTrackOrderData";
 import { Stack } from "@mui/system";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import HistoryRoundedIcon from "@mui/icons-material/HistoryRounded";
