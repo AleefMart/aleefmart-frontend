@@ -28,7 +28,7 @@ const ProfileTab = ({
   setEditProfile,
 }) => {
   const theme = useTheme();
-  const tabMenu = menuData?.filter((item) => item?.id !== 10);
+  const tabMenu = menuData?.filter((item) => !item?.routeOnly);
   const dispatch = useDispatch();
   const router = useRouter();
   const { configData } = useSelector((state) => state.configData);
@@ -72,9 +72,7 @@ const ProfileTab = ({
       >
         {tabMenu?.map((item, index) => {
           if (
-            (configData?.customer_wallet_status === 0 && item.id === 4) ||
-            (configData?.loyalty_point_status === 0 && item.id === 5) ||
-            (configData?.ref_earning_status === 0 && item.id === 6)
+            (item?.featureFlag && Number(configData?.[item.featureFlag]) === 0)
           ) {
             return null;
           } else {
@@ -91,7 +89,7 @@ const ProfileTab = ({
                 >
                   <Typography
                     fontWeight={
-                      item?.name === page.split("?")[0] ? "600" : "400"
+                      (item?.page || item?.name) === page.split("?")[0] ? "600" : "400"
                     }
                     color={
                       item?.name === page.split("?")[0]
