@@ -92,7 +92,7 @@ const ProfileTab = ({
                       (item?.page || item?.name) === page.split("?")[0] ? "600" : "400"
                     }
                     color={
-                      item?.name === page.split("?")[0]
+                      (item?.page || item?.name) === page.split("?")[0]
                         ? theme.palette.primary.main
                         : theme.palette.neutral[400]
                     }
@@ -105,7 +105,7 @@ const ProfileTab = ({
                     fontSize={{
                       xs: "12px",
                       md:
-                        item?.name === page.split("?")[0]
+                        (item?.page || item?.name) === page.split("?")[0]
                           ? "16px"
                           : fontSize
                           ? fontSize
