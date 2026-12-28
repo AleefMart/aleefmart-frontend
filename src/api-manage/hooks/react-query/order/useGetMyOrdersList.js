@@ -1,5 +1,5 @@
 import MainApi from "../../../MainApi";
-import { data_limit, my_orders_api, popular_items } from "../../../ApiRoutes";
+import { data_limit, my_orders_api } from "../../../ApiRoutes";
 import { useQuery } from "react-query";
 import {
   onErrorResponse,
@@ -16,7 +16,7 @@ const getData = async (pageParams) => {
 
 export default function useGetMyOrdersList(pageParams) {
   return useQuery(
-    ["my-orders-list", pageParams?.orderType],
+    ["my-orders-list", pageParams?.orderType, pageParams?.offset],
     () => getData(pageParams),
     {
       staleTime: 60000,
