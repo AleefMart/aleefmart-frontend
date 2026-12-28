@@ -1,29 +1,35 @@
 import toast from "react-hot-toast";
 import { t } from "i18next";
-import Router from "next/router";
+import { dispatchCustomerSessionExpired } from "utils/dispatchCustomerSessionExpired";
 
 export const handleTokenExpire = (item, status) => {
   if (status === 401) {
-    if (window.localStorage.getItem("token")) {
-      toast.error(t("Your account is inactive or Your token has been expired"));
-      window?.localStorage.removeItem("token");
-      Router.push("/home", undefined, { shallow: true });
+    if (typeof window !== "undefined" && window.localStorage.getItem("token")) {
+      dispatchCustomerSessionExpired();
     }
   } else {
-    toast.error(item?.message, {
+    toast.error(item?.message || item?.data?.message, {
       id: "error",
     });
   }
 };
 
 export const onErrorResponse = (error) => {
-  error?.response?.data?.errors?.forEach((item) => {
-    handleTokenExpire(item);
-  });
-};
-export const onSingleErrorResponse = (error) => {
-  toast.error(error?.response?.data?.message, {
+  const status = error?.response?.status;
+  if (status === 401) {
+    handleTokenExpire(error, status);
+    return;
+  }
+  const errors = error?.response?.data?.errors;
+  if (Array.isArray(errors) && errors.length) {
+    errors.forEach((item) => handleTokenExpire(item, status));
+    return;
+  }
+  toast.error(error?.response?.data?.message || t("Something went wrong"), {
     id: "error",
   });
+};
+
+export const onSingleErrorResponse = (error) => {
   handleTokenExpire(error, error?.response?.status);
 };
