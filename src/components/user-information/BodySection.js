@@ -32,11 +32,12 @@ const BodySection = ({
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const { data, isLoading, refetch } = useGetAddressList();
   const handleActivePage = (item) => {
+    if (item?.routeOnly && item?.path) {
+      Router.push(item.path);
+      return;
+    }
     Router.push(
-      {
-        pathname: "/profile",
-        query: { page: item?.name },
-      },
+      { pathname: "/profile", query: { page: item?.page || item?.name } },
       undefined,
       { shallow: true }
     );
