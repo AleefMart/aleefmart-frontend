@@ -60,7 +60,7 @@ const CheckOutPage = () => {
 
       <MainLayout configData={configData} landingPageData={landingPageData}>
         <CustomContainer>
-          <AuthGuard from="checkout">
+          <AuthGuard from="checkout" allowGuest>
             {page === "parcel" && <ParcelCheckout configData={configData} />}
             {page === "prescription" && (
               <PrescriptionCheckout
