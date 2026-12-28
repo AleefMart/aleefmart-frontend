@@ -19,7 +19,9 @@ import nProgress from "nprogress";
 import Router from "next/router";
 import { persistStore } from "redux-persist";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import toast from "react-hot-toast";
+import { clearCustomerSession } from "utils/clearCustomerSession";
 import useScrollRestoration from "api-manage/hooks/custom-hooks/useSCrollRestoration";
 
 Router.events.on("routeChangeStart", nProgress.start);
@@ -37,6 +39,7 @@ function MyApp(props) {
   } = props;
   const getLayout = Component.getLayout ?? ((page) => page);
   const { t } = useTranslation();
+  const sessionExpiryHandled = useRef(false);
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
@@ -56,6 +59,22 @@ function MyApp(props) {
       localStorage.setItem("appVersion", currentVersion); // Update stored version
     }
   }, []);
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      if (sessionExpiryHandled.current) return;
+      sessionExpiryHandled.current = true;
+      clearCustomerSession(store.dispatch);
+      toast.error(t("Your session has expired. Please sign in again."), {
+        id: "customer-session-expired",
+      });
+      Router.replace("/home");
+    };
+
+    window.addEventListener("aleefshop:session-expired", handleSessionExpired);
+    return () => {
+      window.removeEventListener("aleefshop:session-expired", handleSessionExpired);
+    };
+  }, [t]);
   useScrollRestoration();
   return (
     <>
