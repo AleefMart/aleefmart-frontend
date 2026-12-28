@@ -18,10 +18,10 @@ import { setCurrentTab, setOrderType } from "redux/slices/utils";
 import { useTheme } from "@mui/material/styles";
 import { toast } from "react-hot-toast";
 import useGetTrackOrderData from "../../api-manage/hooks/react-query/order/useGetTrackOrderData";
-import TabsTypeOne from "../custom-tabs/TabsTypeOne";
-import active from "./assets/active_image.png";
-import past from "./assets/past_image.png";
 import { Stack } from "@mui/system";
+import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import HistoryRoundedIcon from "@mui/icons-material/HistoryRounded";
+import AleefFeatureButton from "components/common/aleef-feature-button";
 
 const CustomShimmerCard = ({ isXs }) => {
   const theme = useTheme();
@@ -102,17 +102,6 @@ const CustomShimmerCard = ({ isXs }) => {
 };
 
 const MyOrders = (props) => {
-  const tabsData = [
-    {
-      title: "ongoing",
-      img: active,
-    },
-    {
-      title: "previous",
-      img: past,
-    },
-  ];
-
   const theme = useTheme();
   const { configData } = props;
   const { t } = useTranslation();
@@ -122,6 +111,12 @@ const MyOrders = (props) => {
   const dispatch = useDispatch();
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const orderTypeValue = orderType === 0 ? "running-orders" : "list";
+  const activeOrderTab = currentTab || (orderType === 0 ? "ongoing" : "previous");
+  const handleOrderTab = (tab, index) => {
+    setOffSet(1);
+    dispatch(setCurrentTab(tab));
+    dispatch(setOrderType(index));
+  };
 
   const { data, refetch, isFetching } = useGetMyOrdersList({
     orderType: orderTypeValue,
@@ -196,13 +191,26 @@ const MyOrders = (props) => {
         padding: isSmall ? "10px 10px 10px 10px" : "20px 20px 20px 27px",
       }}
     >
-      <TabsTypeOne
-        tabs={tabsData}
-        currentTab={currentTab}
-        t={t}
-        width="33px !important"
-      />
-      {/*<NavigationButtons t={t} setOffset={setOffSet} />*/}
+      <Grid container spacing={1.5}>
+        <Grid item xs={6}>
+          <AleefFeatureButton
+            icon={<ShoppingBagOutlinedIcon />}
+            title={t("Ongoing orders")}
+            description={t("Orders currently being processed")}
+            active={activeOrderTab === "ongoing"}
+            onClick={() => handleOrderTab("ongoing", 0)}
+          />
+        </Grid>
+        <Grid item xs={6}>
+          <AleefFeatureButton
+            icon={<HistoryRoundedIcon />}
+            title={t("Previous orders")}
+            description={t("Your completed order history")}
+            active={activeOrderTab === "previous"}
+            onClick={() => handleOrderTab("previous", 1)}
+          />
+        </Grid>
+      </Grid>
 
       <CustomStackFullWidth spacing={3}>
         {handleInnerContent()}
