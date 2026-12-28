@@ -45,15 +45,13 @@ const Address = (props) => {
 
   const [edit, setEdit] = useState(null);
   useEffect(() => {
-    if (AllSaveAddress?.length === 0) {
-      refetch();
+    if (Array.isArray(data?.addresses)) {
+      dispatch(setAllSaveAddress(data.addresses));
+    } else if (Array.isArray(data?.data?.addresses)) {
+      dispatch(setAllSaveAddress(data.data.addresses));
     }
-  }, []);
-  useEffect(() => {
-    if (data) {
-      dispatch(setAllSaveAddress(data?.addresses));
-    }
-  }, [data]);
+  }, [data, dispatch]);
+  
 
   const handleClick = () => {
     setEditAddress(null);
@@ -107,7 +105,7 @@ const Address = (props) => {
           <NoSsr>
             {isLoading ? (
               <Shimmer />
-            ) : AllSaveAddress && AllSaveAddress?.length > 0 ? (
+            ) : (AllSaveAddress?.length > 0 || data?.addresses?.length > 0 || data?.data?.addresses?.length > 0) ? (
               <Box>
                 <Grid container>
                   {AllSaveAddress?.map((item, index) => {
