@@ -13,7 +13,7 @@ import DeleteAccount from "../user-information/DeleteAccount";
 
 const StyledMenuItem = styled(MenuItem)(({ theme, page, menu }) => ({
   backgroundColor:
-    page === menu?.name && alpha(theme.palette.footer.inputButton, 0.1),
+    page === (menu?.page || menu?.name) && alpha(theme.palette.footer.inputButton, 0.1),
   minHeight: "30px",
   height: "38px",
   lineHeight: "30px",
