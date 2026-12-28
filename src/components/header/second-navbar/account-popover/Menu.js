@@ -57,8 +57,7 @@ const Menu = ({ onClose, cartListRefetch }) => {
           ) {
             return null;
           } else {
-            if (true) {
-              return (
+            return (
                 <MenuItem
                   key={index}
                   onClick={() => handleClick(item)}
@@ -83,7 +82,6 @@ const Menu = ({ onClose, cartListRefetch }) => {
                   </ListItemText>
                 </MenuItem>
               );
-            }
           }
         })}
         <Divider />
