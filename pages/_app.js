@@ -70,9 +70,14 @@ function MyApp(props) {
       Router.replace("/home");
     };
 
+    const handleSessionRestored = () => {
+      sessionExpiryHandled.current = false;
+    };
     window.addEventListener("aleefshop:session-expired", handleSessionExpired);
+    window.addEventListener("aleefshop:session-restored", handleSessionRestored);
     return () => {
       window.removeEventListener("aleefshop:session-expired", handleSessionExpired);
+      window.removeEventListener("aleefshop:session-restored", handleSessionRestored);
     };
   }, [t]);
   useScrollRestoration();
