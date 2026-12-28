@@ -19,6 +19,7 @@ export const profileInfoSlice = createSlice({
     setCouponInfo: (state, action) => {
       state.couponInfo = action.payload;
     },
+    resetProfileForLogout: () => initialState,
     setCouponType: (state, action) => {
       state.couponType = action.payload;
     },
@@ -26,6 +27,6 @@ export const profileInfoSlice = createSlice({
 });
 
 // Action creators are generated for each case reducer function
-export const { setUser, setLogoutUser, setCouponInfo, setCouponType } =
+export const { setUser, setLogoutUser, setCouponInfo, setCouponType, resetProfileForLogout } =
   profileInfoSlice.actions;
 export default profileInfoSlice.reducer;
