@@ -15,7 +15,7 @@ const getData = async (order_id, guestId) => {
 };
 
 export default function useGetOrderDetails(order_id, guestId) {
-  return useQuery("order-details", () => getData(order_id, guestId), {
+  return useQuery(["order-details", order_id, guestId || "customer"], () => getData(order_id, guestId), {
     enabled: false,
     onError: onSingleErrorResponse,
   });
