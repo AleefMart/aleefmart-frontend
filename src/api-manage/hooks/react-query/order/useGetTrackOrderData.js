@@ -23,7 +23,7 @@ export default function useGetTrackOrderData(
   guestId,
   handleSuccess
 ) {
-  return useQuery("track-order-data", () => getData(order_id, phone, guestId), {
+  return useQuery(["track-order-data", order_id, phone || "", guestId || "customer"], () => getData(order_id, phone, guestId), {
     onSuccess: handleSuccess,
     enabled: false,
     retry: 1,
