@@ -1,4 +1,4 @@
-import { Grid, useTheme } from "@mui/material";
+import { Box, Chip, Grid, Stack, Typography, useTheme } from "@mui/material";
 import React from "react";
 import { getAmountWithSign } from "../../helper-functions/CardHelpers";
 import loyaltyImage from "./asset/loyalty.png";
@@ -7,8 +7,23 @@ import orderImage from "./asset/order.png";
 
 import ProfileStatistics from "../profile/ProfileStatistics";
 
+const StatusChip = ({ label, verified }) => (
+  <Chip
+    size="small"
+    label={label}
+    color={verified ? "success" : "warning"}
+    variant="outlined"
+    sx={{ height: 24, fontSize: "0.72rem" }}
+  />
+);
+
 const UserDashBoard = ({ data, configData, isLoading }) => {
   const theme = useTheme();
+  const emailVerificationRequired =
+    configData?.centralize_login?.email_verification_status === 1;
+  const phoneVerificationRequired =
+    configData?.centralize_login?.phone_verification_status === 1;
+
   return (
     <Grid
       container
@@ -59,6 +74,45 @@ const UserDashBoard = ({ data, configData, isLoading }) => {
           pathname="loyalty-points"
           storage={data?.storage}
         />
+      </Grid>
+      <Grid item xs={12}>
+        <Box
+          sx={{
+            width: "100%",
+            p: { xs: 1.5, sm: 2 },
+            border: `1px solid ${theme.palette.divider}`,
+            borderRadius: 2,
+          }}
+        >
+          <Typography fontWeight={700} fontSize="0.95rem" mb={1.25}>
+            Account verification
+          </Typography>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+            {emailVerificationRequired && (
+              <Stack direction="row" alignItems="center" spacing={1}>
+                <Typography variant="body2">Email</Typography>
+                <StatusChip
+                  label={data?.is_email_verified === 1 ? "Verified" : "Pending"}
+                  verified={data?.is_email_verified === 1}
+                />
+              </Stack>
+            )}
+            {phoneVerificationRequired && (
+              <Stack direction="row" alignItems="center" spacing={1}>
+                <Typography variant="body2">Phone</Typography>
+                <StatusChip
+                  label={data?.is_phone_verified === 1 ? "Verified" : "Pending"}
+                  verified={data?.is_phone_verified === 1}
+                />
+              </Stack>
+            )}
+            {!emailVerificationRequired && !phoneVerificationRequired && (
+              <Typography variant="body2" color="text.secondary">
+                No email or phone verification requirement is enabled for this account configuration.
+              </Typography>
+            )}
+          </Stack>
+        </Box>
       </Grid>
     </Grid>
   );
