@@ -18,6 +18,7 @@ import { logoutSuccessFull } from "utils/toasterMessages";
 import { menuData } from "./menuData";
 import { useRouter } from "next/router";
 import { clearCustomerSession } from "utils/clearCustomerSession";
+import AleefFeatureButton from "components/common/aleef-feature-button";
 
 const Menu = ({ onClose, cartListRefetch }) => {
   const { t } = useTranslation();
@@ -40,6 +41,25 @@ const Menu = ({ onClose, cartListRefetch }) => {
       setIsLogoutLoading(false);
     }
   };
+  const descriptions = {
+    "profile-settings": "Your profile and verification",
+    "my-orders": "Orders, delivery and after-sales",
+    wallet: "Your monetary wallet activity",
+    coupons: "Available offers and savings",
+    "loyalty-points": "Points and reward activity",
+    "referral-code": "Invite friends and track referrals",
+    inbox: "Messages and support conversations",
+    settings: "Preferences and account controls",
+    "affiliate-program": "Affiliate links and performance",
+    "aleefmart-transactions": "Your Pro transaction records",
+    "track-order": "Follow an order delivery",
+  };
+  const isActive = (item) =>
+    item?.routeOnly
+      ? router.pathname === item.path
+      : router.query?.page === (item?.page || item?.name) ||
+        (!router.query?.page && item?.page === "profile-settings");
+
   const handleClick = (item) => {
     if (item?.routeOnly && item?.path) {
       router.push(item.path);
@@ -50,41 +70,24 @@ const Menu = ({ onClose, cartListRefetch }) => {
   };
   return (
     <Box>
-      <MenuList>
-        {menuData.map((item, index) => {
-          if (
-            (item?.featureFlag && Number(configData?.[item.featureFlag]) === 0)
-          ) {
+      <MenuList sx={{ display: "grid", gap: 0.75, p: 1.25 }}>
+        {menuData.map((item) => {
+          if (item?.featureFlag && Number(configData?.[item.featureFlag]) === 0) {
             return null;
-          } else {
-            return (
-                <MenuItem
-                  key={index}
-                  onClick={() => handleClick(item)}
-                  sx={{
-                    "&:hover": {
-                      backgroundColor: (theme) =>
-                        theme.palette.primary.semiLight,
-                      color: (theme) =>
-                        theme.palette.mode === "dark"
-                          ? theme.palette.neutral[100]
-                          : theme.palette.neutral[1000],
-                    },
-                  }}
-                >
-                  <ListItemIcon>{item?.icon}</ListItemIcon>
-                  <ListItemText
-                    sx={{
-                      textTransform: "capitalize",
-                    }}
-                  >
-                    {t(item?.name?.replace("-", " "))}
-                  </ListItemText>
-                </MenuItem>
-              );
           }
+          return (
+            <AleefFeatureButton
+              key={item.id}
+              icon={item.icon}
+              title={t(item?.name?.replace(/-/g, " "))}
+              description={descriptions[item?.name]}
+              active={isActive(item)}
+              compact
+              onClick={() => handleClick(item)}
+            />
+          );
         })}
-        <Divider />
+        <Divider sx={{ my: 0.75 }} />
         <MenuItem
           onClick={() => {
             setOpenModal(true);
