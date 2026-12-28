@@ -157,8 +157,10 @@ const SignIn = ({
         } else {
           localStorage.removeItem("rememberedLoginIdentifier");
         }
-        formSubmitHandler({ ...values, login_type: "manual" });
-      } catch (err) {}
+      } catch (error) {
+        // Storage is optional; it must never block authentication.
+      }
+      formSubmitHandler({ ...values, login_type: "manual" });
     },
   });
 
@@ -359,7 +361,11 @@ const SignIn = ({
     const shouldRemember = e.target.checked;
     setIsRemember(shouldRemember);
     if (!shouldRemember) {
-      localStorage.removeItem("rememberedLoginIdentifier");
+      try {
+        localStorage.removeItem("rememberedLoginIdentifier");
+      } catch (error) {
+        // Storage is optional; the sign-in flow remains available.
+      }
     }
   };
 
