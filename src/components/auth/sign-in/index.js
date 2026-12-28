@@ -230,6 +230,7 @@ const SignIn = ({
   const handleTokenAfterSignIn = async (response) => {
     if (response) {
       localStorage.setItem("token", response?.token);
+      window.dispatchEvent(new CustomEvent("aleefshop:session-restored"));
       await wishlistRefetch();
       await profileRefetch();
       await cartListRefetch();
