@@ -29,7 +29,6 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import LoyaltyIcon from '@mui/icons-material/Loyalty';
 import useGetAffiliateLinkList from 'api-manage/hooks/react-query/affiliate-program/useGetAffiliateLinkList';
 import toast from 'react-hot-toast';
-import MainApi from 'api-manage/MainApi';
 
 
 const AffiliateLinkLists = () => {
@@ -37,16 +36,6 @@ const AffiliateLinkLists = () => {
     const [rowsPerPage, setRowsPerPage] = useState(10);
 
     const { data, isLoading, isError, refetch } = useGetAffiliateLinkList({ page, rowsPerPage })
-
-    const toggleLinkStatus = async (id) => {
-        try {
-            await MainApi.post(`/api/v1/customer/affiliate/link/${id}/update`); // Adjust endpoint as necessary
-            toast.success('Successfully Updated');
-            refetch(); // Refresh the table data after status update
-        } catch (error) {
-            toast.error('Failed to update status. Please try again.');
-        }
-    };
 
 
     const copyToClipboard = (link) => {
@@ -105,7 +94,6 @@ const AffiliateLinkLists = () => {
                             <TableCell>Points</TableCell>
                             <TableCell>Commission</TableCell>
                             <TableCell>Status</TableCell>
-                            <TableCell>Actions</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -177,18 +165,6 @@ const AffiliateLinkLists = () => {
                                         size="small"
                                         variant="outlined"
                                     />
-                                </TableCell>
-                                <TableCell>
-                                    <Box sx={{ display: 'flex', gap: 1 }}>
-                                        <Button
-                                            size="small"
-                                            variant="outlined"
-                                            onClick={() => toggleLinkStatus(link.code)}
-                                        >
-                                            {link.status === 1 ? 'Pause' : 'Activate'}
-                                        </Button>
-
-                                    </Box>
                                 </TableCell>
                             </TableRow>
                         ))}
