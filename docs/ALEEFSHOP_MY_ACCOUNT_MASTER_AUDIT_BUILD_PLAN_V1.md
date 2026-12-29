@@ -225,3 +225,15 @@ Target branches are separate working lines. Do not blindly merge feature/aleefsh
 ## 7. Current QA status
 
 This is a source audit only. Local Next.js build, ESLint, automated tests, browser QA and live Laravel API verification have not been executed as part of this document commit. Do not mark them passed until actually run.
+
+## Implementation log — MA-05 foundation / security fix
+
+- Backend branch: `feature/aleefshop-reward-engine-foundation-v1`
+- Commit: `1462b0793ccab7b6787b0b23ae2ca12c339fc6b4`
+- File: `app/Http/Controllers/Api/V1/CustomerController.php`
+- Fixed customer address update ownership: the target address is now queried by both address ID and authenticated user ID. A customer cannot update another customer's address.
+- Fixed zone lookup validation to check the actual single result and return a controlled 403 when the coordinates are outside serviceable zones.
+- Preserved the original address creation timestamp by updating the existing Eloquent record rather than writing a new `created_at`.
+- Existing customer order-details route was inspected in `OrderController`: it already scopes authenticated requests to the authenticated user and excludes guest orders. No redundant rewrite was made.
+- Existing My Account dashboard already displays member age, wallet balance, order count, loyalty points and verification status from the existing customer-info response. Rank journey and capability permissions are not yet supplied by an authoritative backend contract, so they must not be displayed as guessed or fixture data.
+- Validation status: source-level review completed. Automated PHP tests, frontend lint/build and runtime API tests have not yet been executed.
