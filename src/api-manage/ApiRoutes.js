@@ -142,3 +142,5 @@ export const vehicle_list = "/api/v1/get-vehicles";
 export const zone_list = "/api/v1/zone/list";
 export const delivery_man_registaration = "api/v1/auth/delivery-man/store";
 // export const zone_list = "/api/v1/zone/list";
+
+export const CUSTOMER_RANK_PROGRESS = "/api/v1/customer/rank/progress";
