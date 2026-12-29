@@ -131,7 +131,7 @@ const TopDetails = (props) => {
       retry: 1,
     }
   );
-  const { data: cancelReasonsData, refetch } = useGetOrderCancelReason();
+  const { data: cancelReasonsData, refetch, isLoading: cancelReasonsLoading, isError: cancelReasonsError } = useGetOrderCancelReason();
   useEffect(() => {
     refetch().then();
   }, []);
@@ -495,6 +495,9 @@ const TopDetails = (props) => {
           cancelReason={cancelReason}
           setCancelReason={setCancelReason}
           cancelReasonsData={cancelReasonsData}
+          cancelReasonsLoading={cancelReasonsLoading}
+          cancelReasonsError={cancelReasonsError}
+          retryCancelReasons={refetch}
           setModalOpen={setCancelOpenModal}
           handleOnSuccess={handleOnSuccess}
           orderLoading={orderLoading}
