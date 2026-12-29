@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Dialog from "@mui/material/Dialog";
-import { Button, IconButton, Stack } from "@mui/material";
+import { Alert, Button, IconButton, Stack } from "@mui/material";
 import DialogTitle from "@mui/material/DialogTitle";
 import Typography from "@mui/material/Typography";
 import DialogActions from "@mui/material/DialogActions";
@@ -40,7 +40,7 @@ const RefundModal = (props) => {
     formSubmit,
     refundIsLoading,
   } = props;
-  const { data: reasonsData, refetch } = useGetRefundReasons();
+  const { data: reasonsData, refetch, isLoading: reasonsLoading, isError: reasonsError } = useGetRefundReasons();
   const theme = useTheme();
   useEffect(() => {
     if (getToken()) {
@@ -125,6 +125,14 @@ const RefundModal = (props) => {
             <CustomStackFullWidth>
               <form noValidate onSubmit={RefundRequestFormik.handleSubmit}>
                 <Stack spacing={2}>
+                  {reasonsError && (
+                    <Alert severity="error" action={<Button size="small" onClick={() => refetch()}>{t("Retry")}</Button>}>
+                      {t("Unable to load refund reasons.")}
+                    </Alert>
+                  )}
+                  {reasonsLoading ? (
+                    <Typography variant="body2">{t("Loading refund reasons…")}</Typography>
+                  ) : (
                   <CustomStackFullWidth>
                     <CustomSelectWithFormik
                       selectFieldData={reasonsOption}
@@ -137,6 +145,7 @@ const RefundModal = (props) => {
                       )}
                     />
                   </CustomStackFullWidth>
+                  )}
                   <CustomStackFullWidth>
                     <CustomTextFieldWithFormik
                       type="text"
@@ -175,7 +184,8 @@ const RefundModal = (props) => {
                           type="submit"
                           variant="contained"
                           sx={{ width: "100%" }}
-                          loading={refundIsLoading}
+                          loading={refundIsLoading || reasonsLoading || reasonsError || reasonsOption.length === 0}
+                          disabled={refundIsLoading || reasonsLoading || reasonsError || reasonsOption.length === 0}
                         >
                           {t("Submit Refund Request")}
                         </LoadingButton>
