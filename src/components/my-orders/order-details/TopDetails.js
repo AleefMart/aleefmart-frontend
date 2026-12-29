@@ -498,7 +498,10 @@ const TopDetails = (props) => {
           cancelReasonsLoading={cancelReasonsLoading}
           cancelReasonsError={cancelReasonsError}
           retryCancelReasons={refetch}
-          setModalOpen={setCancelOpenModal}
+          setModalOpen={(isOpen) => {
+            setCancelReason(null);
+            setCancelOpenModal(isOpen);
+          }}
           handleOnSuccess={handleOnSuccess}
           orderLoading={orderLoading}
         />
