@@ -1,6 +1,5 @@
 import { useTheme } from "@emotion/react";
 import { Alert, Button, Typography, useMediaQuery } from "@mui/material";
-import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
@@ -20,14 +19,13 @@ import OrderSummery from "./OrderSummery";
 import RefundModal from "./RefundModal";
 import StoreDetails from "./StoreDetails";
 import { useSelector } from "react-redux";
-import { getGuestId, getToken } from "helper-functions/getToken";
+import { getGuestId } from "helper-functions/getToken";
 
 const OtherOrder = (props) => {
   const { configData, data, refetch, id, dataIsLoading } = props;
   const [openModal, setOpenModal] = useState(false);
   const [currentTab, setCurrentTab] = useState(orderDetailsMenuData[0]?.name);
   const [sideDrawerOpen, setSideDrawerOpen] = useState(false);
-  const router = useRouter();
   const { tab } = router.query;
   const { t } = useTranslation();
   const theme = useTheme();
@@ -54,7 +52,7 @@ const OtherOrder = (props) => {
     mutate(tempValue, {
       onSuccess: async (resData) => {
         if (resData) {
-          await refetchTrackOrder();
+          await Promise.all([refetchTrackOrder(), refetch()]);
           toast.success(resData.message || t("Refund request submitted"));
           setOpenModal(false);
         }
