@@ -6,6 +6,7 @@ import wallet from "./asset/newWallet.png";
 import orderImage from "./asset/order.png";
 
 import ProfileStatistics from "../profile/ProfileStatistics";
+import useGetCustomerRankProgress from "../../api-manage/hooks/react-query/user/useGetCustomerRankProgress";
 
 const StatusChip = ({ label, verified }) => (
   <Chip
@@ -19,6 +20,8 @@ const StatusChip = ({ label, verified }) => (
 
 const UserDashBoard = ({ data, configData, isLoading }) => {
   const theme = useTheme();
+  const { data: rankData, isLoading: rankLoading } = useGetCustomerRankProgress();
+  const rankName = (rank) => { const names = rank?.name || {}; return names?.en || names?.[Object.keys(names)[0]] || rank?.key || "Not assigned"; };
   const emailVerificationRequired =
     configData?.centralize_login?.email_verification_status === 1;
   const phoneVerificationRequired =
@@ -74,6 +77,17 @@ const UserDashBoard = ({ data, configData, isLoading }) => {
           pathname="loyalty-points"
           storage={data?.storage}
         />
+      </Grid>
+      <Grid item xs={12}>
+        <Box sx={{ width: "100%", p: 2, border: "1px solid " + theme.palette.divider, borderRadius: 2 }}>
+          <Typography fontWeight={700} mb={1}>Rank progression</Typography>
+          {rankLoading ? <Typography variant="body2">Loading rank status...</Typography> : <>
+            <Typography variant="body2">Current rank: <strong>{rankName(rankData?.current_rank)}</strong></Typography>
+            <Typography variant="body2">Next rank: <strong>{rankName(rankData?.next_rank)}</strong></Typography>
+            {rankData?.progress ? <><Box sx={{ mt: 1, height: 8, bgcolor: "action.hover", borderRadius: 8, overflow: "hidden" }}><Box sx={{ width: Math.min(100, Math.max(0, Number(rankData.progress.progress_percent) || 0)) + "%", height: "100%", bgcolor: "primary.main" }} /></Box><Typography variant="caption" color="text.secondary">{Number(rankData.progress.progress_percent || 0).toFixed(1)}% - {String(rankData.progress.evaluation_status || "").replace(/_/g, " ")}</Typography></> : <Typography variant="caption" color="text.secondary" display="block">Progress appears after the rank engine records an evaluation.</Typography>}
+            {rankData?.pending_request && <Typography variant="caption" display="block">Pending request: {rankName(rankData.pending_request.target_rank)} - {String(rankData.pending_request.status).replace(/_/g, " ")}</Typography>}
+          </>}
+        </Box>
       </Grid>
       <Grid item xs={12}>
         <Box
