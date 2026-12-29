@@ -20,8 +20,16 @@ const StatusChip = ({ label, verified }) => (
 
 const UserDashBoard = ({ data, configData, isLoading }) => {
   const theme = useTheme();
-  const { data: rankData, isLoading: rankLoading } = useGetCustomerRankProgress();
-  const rankName = (rank) => { const names = rank?.name || {}; return names?.en || names?.[Object.keys(names)[0]] || rank?.key || "Not assigned"; };
+  const {
+    data: rankData,
+    isLoading: rankLoading,
+    isError: rankError,
+    refetch: refetchRankProgress,
+  } = useGetCustomerRankProgress();
+  const rankName = (rank) => {
+    const names = rank?.name || {};
+    return names?.en || names?.[Object.keys(names)[0]] || rank?.key || "Not assigned";
+  };
   const emailVerificationRequired =
     configData?.centralize_login?.email_verification_status === 1;
   const phoneVerificationRequired =
@@ -81,12 +89,70 @@ const UserDashBoard = ({ data, configData, isLoading }) => {
       <Grid item xs={12}>
         <Box sx={{ width: "100%", p: 2, border: "1px solid " + theme.palette.divider, borderRadius: 2 }}>
           <Typography fontWeight={700} mb={1}>Rank progression</Typography>
-          {rankLoading ? <Typography variant="body2">Loading rank status...</Typography> : <>
-            <Typography variant="body2">Current rank: <strong>{rankName(rankData?.current_rank)}</strong></Typography>
-            <Typography variant="body2">Next rank: <strong>{rankName(rankData?.next_rank)}</strong></Typography>
-            {rankData?.progress ? <><Box sx={{ mt: 1, height: 8, bgcolor: "action.hover", borderRadius: 8, overflow: "hidden" }}><Box sx={{ width: Math.min(100, Math.max(0, Number(rankData.progress.progress_percent) || 0)) + "%", height: "100%", bgcolor: "primary.main" }} /></Box><Typography variant="caption" color="text.secondary">{Number(rankData.progress.progress_percent || 0).toFixed(1)}% - {String(rankData.progress.evaluation_status || "").replace(/_/g, " ")}</Typography></> : <Typography variant="caption" color="text.secondary" display="block">Progress appears after the rank engine records an evaluation.</Typography>}
-            {rankData?.pending_request && <Typography variant="caption" display="block">Pending request: {rankName(rankData.pending_request.target_rank)} - {String(rankData.pending_request.status).replace(/_/g, " ")}</Typography>}
-          </>}
+          {rankLoading ? (
+            <Typography variant="body2">Loading rank status...</Typography>
+          ) : rankError ? (
+            <Stack spacing={1} alignItems="flex-start">
+              <Typography variant="body2" color="error">
+                Rank status is temporarily unavailable. Your account data has not been changed.
+              </Typography>
+              <Chip
+                size="small"
+                label="Retry"
+                clickable
+                onClick={() => refetchRankProgress()}
+                variant="outlined"
+              />
+            </Stack>
+          ) : (
+            <>
+              <Typography variant="body2">
+                Current rank: <strong>{rankName(rankData?.current_rank)}</strong>
+              </Typography>
+              <Typography variant="body2">
+                Next rank: <strong>{rankName(rankData?.next_rank)}</strong>
+              </Typography>
+              {rankData?.progress ? (
+                <>
+                  <Box sx={{ mt: 1, height: 8, bgcolor: "action.hover", borderRadius: 8, overflow: "hidden" }}>
+                    <Box
+                      sx={{
+                        width: Math.min(100, Math.max(0, Number(rankData.progress.progress_percent) || 0)) + "%",
+                        height: "100%",
+                        bgcolor: "primary.main",
+                      }}
+                    />
+                  </Box>
+                  <Typography variant="caption" color="text.secondary">
+                    {Number(rankData.progress.progress_percent || 0).toFixed(1)}% -{" "}
+                    {String(rankData.progress.evaluation_status || "").replace(/_/g, " ")}
+                  </Typography>
+                  {Array.isArray(rankData.progress.requirement_results) &&
+                    rankData.progress.requirement_results.length > 0 && (
+                      <Stack spacing={0.5} mt={1}>
+                        {rankData.progress.requirement_results.map((requirement, index) => (
+                          <Typography variant="caption" key={requirement.metric || index}>
+                            {String(requirement.metric || "Requirement").replace(/_/g, " ")}:{" "}
+                            {requirement.actual ?? "—"} / {requirement.target ?? "—"}{" "}
+                            {requirement.passed ? "✓" : "•"}
+                          </Typography>
+                        ))}
+                      </Stack>
+                    )}
+                </>
+              ) : (
+                <Typography variant="caption" color="text.secondary" display="block">
+                  No rank evaluation has been recorded yet. Progress will appear after the rank engine evaluates verified business activity.
+                </Typography>
+              )}
+              {rankData?.pending_request && (
+                <Typography variant="caption" display="block" mt={1}>
+                  Pending request: {rankName(rankData.pending_request.target_rank)} -{" "}
+                  {String(rankData.pending_request.status).replace(/_/g, " ")}
+                </Typography>
+              )}
+            </>
+          )}
         </Box>
       </Grid>
       <Grid item xs={12}>
@@ -94,7 +160,7 @@ const UserDashBoard = ({ data, configData, isLoading }) => {
           sx={{
             width: "100%",
             p: { xs: 1.5, sm: 2 },
-            border: `1px solid ${theme.palette.divider}`,
+            border: \`1px solid \${theme.palette.divider}\`,
             borderRadius: 2,
           }}
         >
