@@ -20,6 +20,7 @@ import CustomContainer from "../container";
 import BodySection from "./BodySection";
 import UserDashBoard from "./UserDashBoard";
 import UserDetails from "./UserDetails";
+import KycProfileSection from "../profile/kyc/KycProfileSection";
 
 const UserInformation = ({ page, configData, orderId }) => {
 	const theme = useTheme();
@@ -142,6 +143,7 @@ const UserInformation = ({ page, configData, orderId }) => {
 								setAccountDeleteStatus={setAccountDeleteStatus}
 								isLoadingDelete={isLoadingDelete}
 							/>
+                            {userToken && <KycProfileSection />}
 						</CustomContainer>
 					</Grid>
 				</Grid>
