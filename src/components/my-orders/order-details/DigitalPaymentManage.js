@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 import DialogActions from "@mui/material/DialogActions";
 
 import { t } from "i18next";
-import { useMutation } from "react-query";
+import { useUpdatePaymentMethod } from "../../../api-manage/hooks/react-query/payment-method/useUpdatePaymentMethod";
 
 import { toast } from "react-hot-toast";
 
@@ -15,7 +15,6 @@ import {
   CustomButtonCancel,
   CustomButtonSuccess,
 } from "../../../styled-components/CustomButtons.style";
-import { OrderApi } from "../../../api-manage/another-formated-api/orderApi";
 import { onErrorResponse } from "../../../api-manage/api-error-response/ErrorResponses";
 
 const DigitalPaymentManage = ({
@@ -25,15 +24,11 @@ const DigitalPaymentManage = ({
   id,
   setModalOpen,
 }) => {
-  const { mutate: paymentMethodUpdateMutation, isLoading: orderLoading } =
-    useMutation(
-      "order-payment-method-update",
-      OrderApi.FailedPaymentMethodUpdate
-    );
+  const { mutate: paymentMethodUpdateMutation, isLoading: orderLoading } = useUpdatePaymentMethod();
 
   const handleOnSuccess = () => {
     const handleSuccess = (response) => {
-      toast.success(response.data.message);
+      toast.success(response?.message || t("Payment method updated"));
       refetchOrderDetails();
       refetchTrackData();
       setModalOpenForPayment(false);
