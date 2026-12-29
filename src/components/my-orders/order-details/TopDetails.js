@@ -145,6 +145,7 @@ const TopDetails = (props) => {
       const handleSuccess = (response) => {
         refetchOrderDetails();
         refetchTrackData();
+        setCancelReason(null);
         setCancelOpenModal(false);
         toast.success(response.message);
       };
@@ -427,7 +428,7 @@ const TopDetails = (props) => {
           {trackData && trackData?.order_status === "failed" ? (
             <PaymentUpdate
               id={id}
-              refetchOrderDetails={refetch}
+              refetchOrderDetails={refetchOrderDetails}
               refetchTrackData={refetchTrackData}
               trackData={trackData}
               isSmall={isSmall}
@@ -485,7 +486,10 @@ const TopDetails = (props) => {
       <CustomModal
         openModal={cancelOpenModal}
         setModalOpen={setCancelOpenModal}
-        handleClose={() => setCancelOpenModal(false)}
+        handleClose={() => {
+          setCancelReason(null);
+          setCancelOpenModal(false);
+        }}
       >
         <CancelOrder
           cancelReason={cancelReason}
