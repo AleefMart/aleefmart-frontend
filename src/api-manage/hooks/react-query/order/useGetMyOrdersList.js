@@ -1,27 +1,8 @@
-import MainApi from "../../../MainApi";
-import { data_limit, my_orders_api } from "../../../ApiRoutes";
 import { useQuery } from "react-query";
 import { onSingleErrorResponse } from "../../../api-error-response/ErrorResponses";
-
-const getData = async (pageParams) => {
-  const { orderType, offset } = pageParams;
-  const { data } = await MainApi.get(
-    `${my_orders_api}/${orderType}?limit=${data_limit}&offset=${offset}`
-  );
-  return data;
-};
-
+import customerOrderApi from "../../../adapters/customerOrderApi";
 export default function useGetMyOrdersList(pageParams) {
-  return useQuery(
-    ["my-orders-list", pageParams?.orderType, pageParams?.offset],
-    () => getData(pageParams),
-    {
-      staleTime: 60000,
-      cacheTime: 50000,
-      enabled: Boolean(pageParams?.orderType),
-      keepPreviousData: true,
-      retry: 1,
-      onError: onSingleErrorResponse,
-    }
-  );
+  return useQuery(["my-orders-list", pageParams?.orderType, pageParams?.offset], () => customerOrderApi.list(pageParams), {
+    staleTime: 60000, cacheTime: 50000, enabled: Boolean(pageParams?.orderType), keepPreviousData: true, retry: 1, onError: onSingleErrorResponse,
+  });
 }
