@@ -22,6 +22,11 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+        env:
+          # Legacy packages in this repository declare React 16-only peer ranges,
+          # while the application itself is pinned to React 18. Keep npm ci
+          # deterministic without forcing dependency versions.
+          NPM_CONFIG_LEGACY_PEER_DEPS: "true"
       - name: Build Next.js customer frontend
         run: npm run build
         env:
