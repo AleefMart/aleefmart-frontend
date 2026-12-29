@@ -1,15 +1,6 @@
 import { useQuery } from "react-query";
 import { onErrorResponse } from "../../../api-error-response/ErrorResponses";
-import MainApi from "../../../MainApi";
-import { refund_reasons_api } from "../../../ApiRoutes";
-
-const getData = async () => {
-  const { data } = await MainApi.get(refund_reasons_api);
-  return data;
-};
-export const useGetRefundReasons = () => {
-  return useQuery("get_refund_list", () => getData(), {
-    enabled: false,
-    onError: onErrorResponse,
-  });
-};
+import customerOrderApi from "../../../adapters/customerOrderApi";
+export const useGetRefundReasons = () => useQuery(["refund-reasons", "customer"], customerOrderApi.refundReasons, {
+  enabled: false, retry: 1, staleTime: 300000, onError: onErrorResponse,
+});
