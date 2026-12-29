@@ -111,13 +111,23 @@ const TopDetails = (props) => {
       return theme.palette.error.main;
     }
   };
-  const currentLatLng = JSON.parse(
-    window.localStorage.getItem("currentLatLng")
-  );
+  const currentLatLng = (() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const saved = window.localStorage.getItem("currentLatLng");
+      return saved ? JSON.parse(saved) : null;
+    } catch (error) {
+      return null;
+    }
+  })();
   const { data: zoneData } = useQuery(
     ["zoneId", location],
-    async () => GoogleApi.getZoneId(currentLatLng),
+    async () => {
+      if (!currentLatLng) return null;
+      return GoogleApi.getZoneId(currentLatLng);
+    },
     {
+      enabled: Boolean(currentLatLng),
       retry: 1,
     }
   );
