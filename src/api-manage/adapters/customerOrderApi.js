@@ -10,6 +10,7 @@ const customerOrderApi = {
   },
   cancellationReasons: async () => unwrap(await MainApi.get("api/v1/customer/order/cancellation-reasons?offset=1&limit=10&type=customer")),
   cancel: async (payload) => unwrap(await MainApi.post(order_cancel_api, payload)),
+  updatePaymentMethod: async (payload) => unwrap(await MainApi.post("/api/v1/customer/order/payment-method", payload)),
   refundReasons: async () => unwrap(await MainApi.get(refund_reasons_api)),
   requestRefund: async ({ customer_reason, identity_image, id, customer_note }) => {
     const formData = new FormData();
