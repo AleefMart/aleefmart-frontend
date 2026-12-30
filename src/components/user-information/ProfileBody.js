@@ -31,9 +31,11 @@ const ProfileBody = ({
     const featureForPage = {
       wallet: "customer.wallet",
       "loyalty-points": "customer.points",
-      "referral-code": "customer.referral",
+      "referral-code": "customer.referrals",
       "affiliate-program": "customer.affiliate",
       "aleefmart-transaction": "customer.rewards",
+      "my-orders": "customer.orders",
+      "my-orders": "customer.orders",
     };
     const requiredFeature = featureForPage[page];
     if (requiredFeature && customerFeatures?.[requiredFeature]?.enabled === false) {
