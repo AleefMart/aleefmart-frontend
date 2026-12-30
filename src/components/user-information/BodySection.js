@@ -35,7 +35,7 @@ const BodySection = ({
   const featureForPage = {
     wallet: "customer.wallet",
     "loyalty-points": "customer.points",
-    "referral-code": "customer.referral",
+    "referral-code": "customer.referrals",
     "affiliate-program": "customer.affiliate",
     "aleefmart-transaction": "customer.rewards",
   };
