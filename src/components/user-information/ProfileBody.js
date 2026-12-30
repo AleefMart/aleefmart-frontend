@@ -29,13 +29,16 @@ const ProfileBody = ({
 }) => {
   const activeComponent = () => {
     const featureForPage = {
+      "profile-settings": "account.profile",
+      "my-orders": "customer.orders",
       wallet: "customer.wallet",
       "loyalty-points": "customer.points",
       "referral-code": "customer.referrals",
+      coupons: "customer.coupons",
+      inbox: "customer.messages",
+      settings: "customer.settings",
       "affiliate-program": "customer.affiliate",
-      "aleefmart-transaction": "customer.rewards",
-      "my-orders": "customer.orders",
-      "my-orders": "customer.orders",
+      "aleefmart-transaction": "customer.transactions",
     };
     const requiredFeature = featureForPage[page];
     if (requiredFeature && customerFeatures?.[requiredFeature]?.enabled === false) {
