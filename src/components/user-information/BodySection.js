@@ -33,11 +33,17 @@ const BodySection = ({
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
   const { data, isLoading, refetch } = useGetAddressList();
   const featureForPage = {
+    "profile-settings": "account.profile",
+    coupons: "customer.coupons",
+    inbox: "customer.messages",
+    settings: "customer.settings",
+    "my-orders": "customer.orders",
+    "track-order": "customer.order_tracking",
     wallet: "customer.wallet",
     "loyalty-points": "customer.points",
     "referral-code": "customer.referrals",
     "affiliate-program": "customer.affiliate",
-    "aleefmart-transaction": "customer.rewards",
+    "aleefmart-transaction": "customer.transactions",
   };
   const isPageEnabled = (item) => {
     const key = featureForPage[item?.page || item?.name];
