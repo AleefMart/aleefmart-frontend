@@ -25,8 +25,20 @@ const ProfileBody = ({
   editAddress,
   refetch,
   setEditAddress,
+  customerFeatures,
 }) => {
   const activeComponent = () => {
+    const featureForPage = {
+      wallet: "customer.wallet",
+      "loyalty-points": "customer.points",
+      "referral-code": "customer.referral",
+      "affiliate-program": "customer.affiliate",
+      "aleefmart-transaction": "customer.rewards",
+    };
+    const requiredFeature = featureForPage[page];
+    if (requiredFeature && customerFeatures?.[requiredFeature]?.enabled === false) {
+      return <Profile configData={configData} />;
+    }
     if (page === "profile-settings") {
       return (
         <Profile
