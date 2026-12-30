@@ -10,7 +10,7 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControl from "@mui/material/FormControl";
 import Radio from "@mui/material/Radio";
 import DialogActions from "@mui/material/DialogActions";
-import { Button, Stack } from "@mui/material";
+import { Alert, Button, Stack } from "@mui/material";
 import LoadingButton from "@mui/lab/LoadingButton";
 
 import { WrapperForCustomDialogConfirm } from "../../custom-dialog/confirm/CustomDialogConfirm.style";
@@ -21,6 +21,9 @@ const CancelOrder = ({
   orderLoading,
   setCancelReason,
   cancelReasonsData,
+  cancelReasonsLoading,
+  cancelReasonsError,
+  retryCancelReasons,
   setModalOpen,
   handleOnSuccess,
 }) => {
@@ -46,8 +49,10 @@ const CancelOrder = ({
               <Typography fontWeight="600" variant="h6" paddingY=".5rem">
                 {t("Cancel Reason")}
               </Typography>
+              {cancelReasonsLoading && <Typography variant="body2">{t("Loading cancellation reasons…")}</Typography>}
+              {cancelReasonsError && <Alert severity="error" action={<Button size="small" onClick={retryCancelReasons}>{t("Retry")}</Button>}>{t("Unable to load cancellation reasons.")}</Alert>}
               <RadioGroup
-                aria-label="gender"
+                aria-label="cancellation-reason"
                 name="gender1"
                 value={cancelReason}
                 onChange={handleChange}
@@ -98,6 +103,7 @@ const CancelOrder = ({
             <LoadingButton
               loading={orderLoading}
               onClick={handleOnSuccess}
+              disabled={orderLoading || cancelReasonsLoading || cancelReasonsError || !cancelReasonsData?.data?.length}
               variant="contained"
               sx={{ width: "100%" }}
             >

@@ -1,48 +1,72 @@
 import axios from "axios";
+import { dispatchCustomerSessionExpired } from "utils/dispatchCustomerSessionExpired";
+
 export const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 const MainApi = axios.create({
   baseURL: baseUrl,
-    withCredentials: true
+  withCredentials: true,
 });
+
 MainApi.interceptors.request.use(function (config) {
-  let zoneid = undefined;
-  let token = undefined;
-  let language = undefined;
-  let currentLocation = undefined;
-  let software_id = 33571750;
-  let hostname = process.env.NEXT_CLIENT_HOST_URL;
-  let moduleid = undefined;
+  let zoneid;
+  let token;
+  let language;
+  let currentLocation;
+  let moduleid;
+  const software_id = 33571750;
+  const hostname = process.env.NEXT_CLIENT_HOST_URL;
 
   if (typeof window !== "undefined") {
-    zoneid = localStorage.getItem("zoneid");
-    token = localStorage.getItem("token");
-    language = JSON.parse(localStorage.getItem("language-setting"));
-    currentLocation = JSON.parse(localStorage.getItem("currentLatLng"));
-    moduleid = JSON.parse(localStorage.getItem("module"))?.id;
+    try {
+      zoneid = window.localStorage.getItem("zoneid");
+      token = window.localStorage.getItem("token");
+      language = JSON.parse(window.localStorage.getItem("language-setting"));
+      currentLocation = JSON.parse(window.localStorage.getItem("currentLatLng"));
+      moduleid = JSON.parse(window.localStorage.getItem("module"))?.id;
+    } catch (error) {
+      // Optional browser preferences must not prevent public API requests.
+    }
   }
-  if (currentLocation) config.headers.latitude = currentLocation.lat;
-  if (currentLocation) config.headers.longitude = currentLocation.lng;
+
+  config.headers = config.headers || {};
+  if (currentLocation?.lat != null) config.headers.latitude = currentLocation.lat;
+  if (currentLocation?.lng != null) config.headers.longitude = currentLocation.lng;
   if (zoneid) config.headers.zoneid = zoneid;
   if (moduleid) config.headers.moduleId = moduleid;
-  if (token) config.headers.authorization = `Bearer ${token}`;
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  } else {
+    // Do not allow a stale per-request/default credential to leak into a public request.
+    if (typeof config.headers.delete === "function") {
+      config.headers.delete("Authorization");
+      config.headers.delete("authorization");
+    } else {
+      delete config.headers.Authorization;
+      delete config.headers.authorization;
+    }
+  }
   if (language) config.headers["X-localization"] = language;
-  if (hostname) config.headers["origin"] = hostname;
+  if (hostname) config.headers.origin = hostname;
   config.headers["X-software-id"] = software_id;
-  config.headers["Accept"] = 'application/json'
+  config.headers.Accept = "application/json";
   return config;
 });
-// MainApi.interceptors.response.use(
-//     (response) => response,
-//     (error) => {
-//         if (error.response.status === 401) {
-//             toast.error(t('Your token has been expired.please sign in again'), {
-//                 id: 'error',
-//             })
-//             localStorage.removeItem('token')
-//             store.dispatch(removeToken())
-//         }
-//         return Promise.reject(error)
-//     }
-// )
+
+MainApi.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const requestHadBearerToken =
+      Boolean(error?.config?.headers?.Authorization) ||
+      Boolean(error?.config?.headers?.authorization);
+
+    // A 401 from an authenticated request expires the customer session.
+    // 403 is intentionally not treated as token expiry.
+    if (status === 401 && requestHadBearerToken) {
+      dispatchCustomerSessionExpired();
+    }
+    return Promise.reject(error);
+  }
+);
 
 export default MainApi;

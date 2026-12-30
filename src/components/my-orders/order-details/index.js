@@ -1,3 +1,4 @@
+import { Alert, Button } from "@mui/material";
 import { useRouter } from "next/router";
 import React, { useEffect } from "react";
 import useGetOrderDetails from "../../../api-manage/hooks/react-query/order/useGetOrderDetails";
@@ -8,41 +9,31 @@ import { useSelector } from "react-redux";
 import PushNotificationLayout from "../../PushNotificationLayout";
 
 const OrderDetails = ({ configData, id }) => {
-  const router = useRouter();
   const guestId = getGuestId();
   const { guestUserInfo } = useSelector((state) => state.guestUserInfo);
   const phone = guestUserInfo?.contact_person_number;
-  const {
-    refetch,
-    data,
-    isRefetching,
-    isLoading: dataIsLoading,
-  } = useGetOrderDetails(id, guestId);
-  const { refetch: refetchTrackOrder, data: trackOrderData } =
-    useGetTrackOrderData(id, phone, guestId);
+  const { refetch, data, isLoading: dataIsLoading, isError: dataIsError } = useGetOrderDetails(id, guestId);
+  const { refetch: refetchTrackOrder } = useGetTrackOrderData(id, phone, guestId);
+
   useEffect(() => {
-    refetch();
-    refetchTrackOrder();
+    if (id) {
+      refetch();
+      refetchTrackOrder();
+    }
   }, [id]);
 
   return (
-    <div>
-      <PushNotificationLayout
-        refetchTrackOrder={refetchTrackOrder}
-        pathName="profile"
-      >
-        <OtherOrder
-          configData={configData}
-          data={data}
-          refetch={refetch}
-          id={id}
-          dataIsLoading={dataIsLoading}
-        />
-      </PushNotificationLayout>
-    </div>
+    <PushNotificationLayout refetchTrackOrder={refetchTrackOrder} pathName="profile">
+      {dataIsError ? (
+        <Alert severity="error" action={<Button size="small" onClick={() => refetch()}>{ "Retry" }</Button>}>
+          Unable to load this order. Please check the order number and try again.
+        </Alert>
+      ) : (
+        <OtherOrder configData={configData} data={data} refetch={refetch} id={id} dataIsLoading={dataIsLoading} />
+      )}
+    </PushNotificationLayout>
   );
 };
 
 OrderDetails.propTypes = {};
-
 export default OrderDetails;

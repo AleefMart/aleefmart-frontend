@@ -13,12 +13,12 @@ import { useTranslation } from "react-i18next";
 import LogoutIcon from "@mui/icons-material/Logout";
 import CustomDialogConfirm from "../../../custom-dialog/confirm/CustomDialogConfirm";
 import { useDispatch, useSelector } from "react-redux";
-import { setLogoutUser } from "redux/slices/profileInfo";
 import toast from "react-hot-toast";
 import { logoutSuccessFull } from "utils/toasterMessages";
 import { menuData } from "./menuData";
 import { useRouter } from "next/router";
-import { setWelcomeModal } from "redux/slices/utils";
+import { clearCustomerSession } from "utils/clearCustomerSession";
+import AleefFeatureButton from "components/common/aleef-feature-button";
 
 const Menu = ({ onClose, cartListRefetch }) => {
   const { t } = useTranslation();
@@ -29,90 +29,65 @@ const Menu = ({ onClose, cartListRefetch }) => {
   const router = useRouter();
   const handleLogout = async () => {
     setIsLogoutLoading(true);
-    dispatch(setWelcomeModal(false));
     try {
-      setTimeout(() => {
-        cartListRefetch();
-        dispatch(setLogoutUser(null));
-        localStorage.removeItem("token");
-        onClose?.();
-        toast.success(t(logoutSuccessFull));
-
-        router.push("/home");
-        setOpenModal(false);
-
-        // dispatch(removeToken())
-        // let a = []
-        // dispatch(clearWishList(a))
-        // dispatch(setClearCart())
-        //
-        // toast.success(t(logoutSuccessFull))
-        // onClose?.()
-        // if (router.pathname === '/') {
-        //   router.push('/')
-        // } else {
-        //   router.push('/home')
-        // }
-      }, 500);
+      clearCustomerSession(dispatch);
+      onClose?.();
+      setOpenModal(false);
+      toast.success(t(logoutSuccessFull));
+      await router.push("/home");
     } catch (err) {
-      //   toast.error('Unable to logout.');
+      toast.error(t("Unable to logout."));
+    } finally {
+      setIsLogoutLoading(false);
     }
   };
+  const descriptions = {
+    "profile-settings": "Your profile and verification",
+    "my-orders": "Orders, delivery and after-sales",
+    wallet: "Your monetary wallet activity",
+    coupons: "Available offers and savings",
+    "loyalty-points": "Points and reward activity",
+    "referral-code": "Invite friends and track referrals",
+    inbox: "Messages and support conversations",
+    settings: "Preferences and account controls",
+    "affiliate-program": "Affiliate links and performance",
+    "aleefmart-transactions": "Your Pro transaction records",
+    "track-order": "Follow an order delivery",
+  };
+  const isActive = (item) =>
+    item?.routeOnly
+      ? router.pathname === item.path
+      : router.query?.page === (item?.page || item?.name) ||
+        (!router.query?.page && item?.page === "profile-settings");
+
   const handleClick = (item) => {
-    if (item?.id === 10) {
-      router.push({
-        pathname: "/track-order",
-      });
+    if (item?.routeOnly && item?.path) {
+      router.push(item.path);
     } else {
-      router.push({
-        pathname: "/profile",
-        query: {
-          page: item?.name,
-        },
-      });
+      router.push({ pathname: "/profile", query: { page: item?.page || item?.name } });
     }
+    onClose?.();
   };
   return (
     <Box>
-      <MenuList>
-        {menuData.map((item, index) => {
-          if (
-            (configData?.customer_wallet_status === 0 && item.id === 4) ||
-            (configData?.loyalty_point_status === 0 && item.id === 5) ||
-            (configData?.ref_earning_status === 0 && item.id === 6)
-          ) {
+      <MenuList sx={{ display: "grid", gap: 0.75, p: 1.25 }}>
+        {menuData.map((item) => {
+          if (item?.featureFlag && Number(configData?.[item.featureFlag]) === 0) {
             return null;
-          } else {
-            if (item?.id !== 8) {
-              return (
-                <MenuItem
-                  key={index}
-                  onClick={() => handleClick(item)}
-                  sx={{
-                    "&:hover": {
-                      backgroundColor: (theme) =>
-                        theme.palette.primary.semiLight,
-                      color: (theme) =>
-                        theme.palette.mode === "dark"
-                          ? theme.palette.neutral[100]
-                          : theme.palette.neutral[1000],
-                    },
-                  }}
-                >
-                  <ListItemIcon>{item?.icon}</ListItemIcon>
-                  <ListItemText
-                    sx={{
-                      textTransform: "capitalize",
-                    }}
-                  >
-                    {t(item?.name?.replace("-", " "))}
-                  </ListItemText>
-                </MenuItem>
-              );
-            }
           }
+          return (
+            <AleefFeatureButton
+              key={item.id}
+              icon={item.icon}
+              title={t(item?.name?.replace(/-/g, " "))}
+              description={descriptions[item?.name]}
+              active={isActive(item)}
+              compact
+              onClick={() => handleClick(item)}
+            />
+          );
         })}
-        <Divider />
+        <Divider sx={{ my: 0.75 }} />
         <MenuItem
           onClick={() => {
             setOpenModal(true);

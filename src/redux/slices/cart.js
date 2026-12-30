@@ -237,6 +237,7 @@ export const cartSlice = createSlice({
         (item) => item?.module_type !== currentModule
       );
     },
+    resetCartForLogout: () => initialState,
     setTotalAmount: (state, action) => {
       state.totalAmount = action.payload;
     },
@@ -261,5 +262,6 @@ export const {
   setUpdateVariationToCart,
   setTotalAmount,
   setWalletAmount,
+  resetCartForLogout,
 } = cartSlice.actions;
 export default cartSlice.reducer;

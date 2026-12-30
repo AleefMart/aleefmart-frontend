@@ -4,11 +4,12 @@ import { useDeleteProfile } from "api-manage/hooks/react-query/profile/useDelete
 import { getToken } from "helper-functions/getToken";
 import { t } from "i18next";
 import { useRouter } from "next/router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useDispatch } from "react-redux";
 import { setWalletAmount } from "redux/slices/cart";
 import { setUser } from "redux/slices/profileInfo";
+import { clearCustomerSession } from "utils/clearCustomerSession";
 import {
 	CustomStackFullWidth,
 	UserInfoGrid,
@@ -19,10 +20,13 @@ import CustomContainer from "../container";
 import BodySection from "./BodySection";
 import UserDashBoard from "./UserDashBoard";
 import UserDetails from "./UserDetails";
+import KycProfileSection from "../profile/kyc/KycProfileSection";
+import MainApi from "../../api-manage/MainApi";
 
 const UserInformation = ({ page, configData, orderId }) => {
 	const theme = useTheme();
 	const [accountDeleteStatus, setAccountDeleteStatus] = useState(true);
+	const [customerFeatures, setCustomerFeatures] = useState(null);
 	const isSmall = useMediaQuery(theme.breakpoints.down("md"));
 	const dispatch = useDispatch();
 	const router = useRouter();
@@ -32,15 +36,22 @@ const UserInformation = ({ page, configData, orderId }) => {
 		dispatch(setUser(res));
 	};
 	const userToken = getToken();
+	useEffect(() => {
+		if (!userToken) return;
+		let active = true;
+		MainApi.get("/api/v1/customer/features")
+			.then((response) => { if (active) setCustomerFeatures(response?.data?.features || {}); })
+			.catch(() => { if (active) setCustomerFeatures(null); });
+		return () => { active = false; };
+	}, [userToken]);
 	const { data, refetch, isLoading } = useGetUserInfo(handleSuccess);
 	const onSuccessHandlerForUserDelete = (res) => {
 		if (res?.errors) {
 			// toast.error(res?.errors?.[0]?.message);
 			setAccountDeleteStatus(false);
 		} else {
-			localStorage.removeItem("token");
+			clearCustomerSession(dispatch);
 			toast.success(t("Account has been deleted"));
-			dispatch(setUser(null));
 			router.push("/", undefined, { shallow: true });
 		}
 	};
@@ -112,7 +123,9 @@ const UserInformation = ({ page, configData, orderId }) => {
 									userToken && (
 										<UserDashBoard
 											data={data}
-											isLoading={isLoading}
+											configData={configData}
+                                                isLoading={isLoading}
+                                                customerFeatures={customerFeatures}
 										/>
 									)
 								) : (
@@ -120,7 +133,9 @@ const UserInformation = ({ page, configData, orderId }) => {
 										{userToken && (
 											<UserDashBoard
 												data={data}
-												isLoading={isLoading}
+												configData={configData}
+                                                isLoading={isLoading}
+                                                customerFeatures={customerFeatures}
 											/>
 										)}
 									</>
@@ -139,7 +154,9 @@ const UserInformation = ({ page, configData, orderId }) => {
 								accountDeleteStatus={accountDeleteStatus}
 								setAccountDeleteStatus={setAccountDeleteStatus}
 								isLoadingDelete={isLoadingDelete}
+                                customerFeatures={customerFeatures}
 							/>
+                            {userToken && customerFeatures?.["customer.kyc"]?.enabled !== false && <KycProfileSection />}
 						</CustomContainer>
 					</Grid>
 				</Grid>

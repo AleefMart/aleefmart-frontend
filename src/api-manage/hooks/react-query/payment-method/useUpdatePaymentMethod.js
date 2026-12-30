@@ -1,11 +1,12 @@
-import MainApi from "../../../MainApi";
-import { order_place_api, update_payment_method_api } from "../../../ApiRoutes";
-import { useMutation } from "react-query";
-
-const updateData = async (formData) => {
-  const { data } = await MainApi.post(`${update_payment_method_api}`, formData);
-  return data;
-};
+import { useMutation, useQueryClient } from "react-query";
+import customerOrderApi from "../../../adapters/customerOrderApi";
 export const useUpdatePaymentMethod = () => {
-  return useMutation("update-payment-method", updateData);
+  const queryClient = useQueryClient();
+  return useMutation((payload) => customerOrderApi.updatePaymentMethod(payload), {
+    onSuccess: () => {
+      queryClient.invalidateQueries("my-orders-list");
+      queryClient.invalidateQueries("order-details");
+      queryClient.invalidateQueries("track-order-data");
+    },
+  });
 };

@@ -101,17 +101,31 @@ const SignIn = ({
 
   const [state, loginDispatch] = useReducer(loginReducer, loginInitialState);
   const textColor = theme.palette.whiteContainer.main;
-  let userDatafor = undefined;
+  let rememberedLoginIdentifier = "";
   if (typeof window !== "undefined") {
-    userDatafor = JSON.parse(localStorage.getItem("userDatafor"));
+    try {
+      rememberedLoginIdentifier =
+        localStorage.getItem("rememberedLoginIdentifier") || "";
+    } catch (error) {
+      // Ignore unavailable or blocked browser storage.
+    }
   }
+
+  useEffect(() => {
+    // Remove legacy credentials previously stored in plaintext.
+    try {
+      localStorage.removeItem("userDatafor");
+    } catch (error) {
+      // Authentication must remain usable when browser storage is unavailable.
+    }
+  }, []);
   const getModule = () => {
     return JSON.parse(window.localStorage.getItem("module"));
   };
   const loginFormik = useFormik({
     initialValues: {
-      email_or_phone: "",
-      password: userDatafor ? userDatafor.password : "",
+      email_or_phone: rememberedLoginIdentifier,
+      password: "",
       tandc: false,
     },
     validationSchema: Yup.object({
@@ -136,10 +150,17 @@ const SignIn = ({
     onSubmit: async (values, helpers) => {
       try {
         if (isRemember) {
-          localStorage.setItem("userDatafor", JSON.stringify(values));
+          localStorage.setItem(
+            "rememberedLoginIdentifier",
+            values.email_or_phone
+          );
+        } else {
+          localStorage.removeItem("rememberedLoginIdentifier");
         }
-        formSubmitHandler({ ...values, login_type: "manual" });
-      } catch (err) {}
+      } catch (error) {
+        // Storage is optional; it must never block authentication.
+      }
+      formSubmitHandler({ ...values, login_type: "manual" });
     },
   });
 
@@ -209,6 +230,7 @@ const SignIn = ({
   const handleTokenAfterSignIn = async (response) => {
     if (response) {
       localStorage.setItem("token", response?.token);
+      window.dispatchEvent(new CustomEvent("aleefshop:session-restored"));
       await wishlistRefetch();
       await profileRefetch();
       await cartListRefetch();
@@ -337,10 +359,14 @@ const SignIn = ({
   };
 
   const rememberMeHandleChange = (e) => {
-    if (e.target.checked) {
-      setIsRemember(true);
-    } else {
-      localStorage.removeItem("userDatafor");
+    const shouldRemember = e.target.checked;
+    setIsRemember(shouldRemember);
+    if (!shouldRemember) {
+      try {
+        localStorage.removeItem("rememberedLoginIdentifier");
+      } catch (error) {
+        // Storage is optional; the sign-in flow remains available.
+      }
     }
   };
 

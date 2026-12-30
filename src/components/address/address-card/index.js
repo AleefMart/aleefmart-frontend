@@ -78,9 +78,27 @@ const AddressCard = (props) => {
             borderRadius: "5px 5px 0px 0px",
           }}
         >
-          <Typography fontWeight="500" textTransform="capitalize">
-            {t(address_type)}
-          </Typography>
+          <Stack direction="row" alignItems="center" spacing={1}>
+            <Typography fontWeight="500" textTransform="capitalize">
+              {t(address_type)}
+            </Typography>
+            {(item?.is_default === 1 || item?.is_default === true || item?.default === 1) && (
+              <Typography
+                component="span"
+                sx={{
+                  px: 1,
+                  py: 0.25,
+                  borderRadius: 1,
+                  color: "success.dark",
+                  backgroundColor: "success.light",
+                  fontSize: "0.68rem",
+                  fontWeight: 700,
+                }}
+              >
+                {t("Default")}
+              </Typography>
+            )}
+          </Stack>
           <Stack direction="row" alignItems="center">
             <IconButton onClick={handleClick}>
               <AddressEditSvg />
@@ -106,8 +124,26 @@ const AddressCard = (props) => {
           </Stack>
           <Stack direction="row" gap="15px">
             <AddressTypography>{t("Address")}</AddressTypography>
-            <AddressTypography fontWeight="400"> {address}</AddressTypography>
+            <AddressTypography fontWeight="400" sx={{ overflowWrap: "anywhere" }}>
+              {address || [house, road, floor].filter(Boolean).join(", ")}
+            </AddressTypography>
           </Stack>
+          {(house || road || floor) && (
+            <Stack direction="row" gap="15px">
+              <AddressTypography>{t("Location details")}</AddressTypography>
+              <AddressTypography fontWeight="400">
+                {[house, road, floor].filter(Boolean).join(", ")}
+              </AddressTypography>
+            </Stack>
+          )}
+          {item?.additional_information && (
+            <Stack direction="row" gap="15px">
+              <AddressTypography>{t("Additional information")}</AddressTypography>
+              <AddressTypography fontWeight="400" sx={{ overflowWrap: "anywhere" }}>
+                {item.additional_information}
+              </AddressTypography>
+            </Stack>
+          )}
         </Stack>
       </CustomStackFullWidth>
       {openDelete && (

@@ -13,7 +13,7 @@ import DeleteAccount from "../user-information/DeleteAccount";
 
 const StyledMenuItem = styled(MenuItem)(({ theme, page, menu }) => ({
   backgroundColor:
-    page === menu?.name && alpha(theme.palette.footer.inputButton, 0.1),
+    page === (menu?.page || menu?.name) && alpha(theme.palette.footer.inputButton, 0.1),
   minHeight: "30px",
   height: "38px",
   lineHeight: "30px",
@@ -42,12 +42,11 @@ const ProfileTabPopover = (props) => {
   }
 
   const handleClick = (item) => {
-    router.push({
-      pathname: "/profile",
-      query: {
-        page: item?.name,
-      },
-    });
+    if (item?.routeOnly && item?.path) {
+      router.push(item.path);
+    } else {
+      router.push({ pathname: "/profile", query: { page: item?.page || item?.name } });
+    }
     onClose();
   };
   return (
@@ -86,9 +85,7 @@ const ProfileTabPopover = (props) => {
       >
         {menuData?.map((menu, index) => {
           if (
-            (configData?.customer_wallet_status === 0 && menu?.id === 4) ||
-            (configData?.loyalty_point_status === 0 && menu?.id === 5) ||
-            (configData?.ref_earning_status === 0 && menu?.id === 6)
+            (menu?.featureFlag && Number(configData?.[menu.featureFlag]) === 0)
           ) {
             return null;
           } else {

@@ -111,17 +111,27 @@ const TopDetails = (props) => {
       return theme.palette.error.main;
     }
   };
-  const currentLatLng = JSON.parse(
-    window.localStorage.getItem("currentLatLng")
-  );
+  const currentLatLng = (() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const saved = window.localStorage.getItem("currentLatLng");
+      return saved ? JSON.parse(saved) : null;
+    } catch (error) {
+      return null;
+    }
+  })();
   const { data: zoneData } = useQuery(
     ["zoneId", location],
-    async () => GoogleApi.getZoneId(currentLatLng),
+    async () => {
+      if (!currentLatLng) return null;
+      return GoogleApi.getZoneId(currentLatLng);
+    },
     {
+      enabled: Boolean(currentLatLng),
       retry: 1,
     }
   );
-  const { data: cancelReasonsData, refetch } = useGetOrderCancelReason();
+  const { data: cancelReasonsData, refetch, isLoading: cancelReasonsLoading, isError: cancelReasonsError } = useGetOrderCancelReason();
   useEffect(() => {
     refetch().then();
   }, []);
@@ -135,6 +145,7 @@ const TopDetails = (props) => {
       const handleSuccess = (response) => {
         refetchOrderDetails();
         refetchTrackData();
+        setCancelReason(null);
         setCancelOpenModal(false);
         toast.success(response.message);
       };
@@ -417,7 +428,7 @@ const TopDetails = (props) => {
           {trackData && trackData?.order_status === "failed" ? (
             <PaymentUpdate
               id={id}
-              refetchOrderDetails={refetch}
+              refetchOrderDetails={refetchOrderDetails}
               refetchTrackData={refetchTrackData}
               trackData={trackData}
               isSmall={isSmall}
@@ -475,13 +486,22 @@ const TopDetails = (props) => {
       <CustomModal
         openModal={cancelOpenModal}
         setModalOpen={setCancelOpenModal}
-        handleClose={() => setCancelOpenModal(false)}
+        handleClose={() => {
+          setCancelReason(null);
+          setCancelOpenModal(false);
+        }}
       >
         <CancelOrder
           cancelReason={cancelReason}
           setCancelReason={setCancelReason}
           cancelReasonsData={cancelReasonsData}
-          setModalOpen={setCancelOpenModal}
+          cancelReasonsLoading={cancelReasonsLoading}
+          cancelReasonsError={cancelReasonsError}
+          retryCancelReasons={refetch}
+          setModalOpen={(isOpen) => {
+            setCancelReason(null);
+            setCancelOpenModal(isOpen);
+          }}
           handleOnSuccess={handleOnSuccess}
           orderLoading={orderLoading}
         />

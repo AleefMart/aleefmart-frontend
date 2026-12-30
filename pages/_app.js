@@ -19,7 +19,9 @@ import nProgress from "nprogress";
 import Router from "next/router";
 import { persistStore } from "redux-persist";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
+import { clearCustomerSession } from "utils/clearCustomerSession";
 import useScrollRestoration from "api-manage/hooks/custom-hooks/useSCrollRestoration";
 
 Router.events.on("routeChangeStart", nProgress.start);
@@ -37,14 +39,15 @@ function MyApp(props) {
   } = props;
   const getLayout = Component.getLayout ?? ((page) => page);
   const { t } = useTranslation();
-  const queryClient = new QueryClient({
+  const sessionExpiryHandled = useRef(false);
+  const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
         cacheTime: 1000 * 60 * 5, // 5 minutes
         staleTime: 1000 * 60 * 2, // 2 minutes
       },
     },
-  });
+  }));
   //storing persisted data
   let persistor = persistStore(store);
 
@@ -56,6 +59,32 @@ function MyApp(props) {
       localStorage.setItem("appVersion", currentVersion); // Update stored version
     }
   }, []);
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      if (sessionExpiryHandled.current) return;
+      sessionExpiryHandled.current = true;
+      clearCustomerSession(store.dispatch);
+      toast.error(t("Your session has expired. Please sign in again."), {
+        id: "customer-session-expired",
+      });
+      Router.replace("/home");
+    };
+
+    const handleCustomerSessionCleared = () => {
+      queryClient.clear();
+    };
+    const handleSessionRestored = () => {
+      sessionExpiryHandled.current = false;
+    };
+    window.addEventListener("aleefshop:session-expired", handleSessionExpired);
+    window.addEventListener("aleefshop:session-restored", handleSessionRestored);
+    window.addEventListener("aleefshop:customer-session-cleared", handleCustomerSessionCleared);
+    return () => {
+      window.removeEventListener("aleefshop:session-expired", handleSessionExpired);
+      window.removeEventListener("aleefshop:session-restored", handleSessionRestored);
+      window.removeEventListener("aleefshop:customer-session-cleared", handleCustomerSessionCleared);
+    };
+  }, [t, queryClient]);
   useScrollRestoration();
   return (
     <>
